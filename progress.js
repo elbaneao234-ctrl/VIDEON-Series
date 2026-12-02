@@ -1177,7 +1177,38 @@ const VIDEON_PROGRESS = (() => {
       return;
     }
 
-    const items = await client.getProgress();
+    const identity = window.VIDEON_AUTH.getSessionIdentity();
+    const owner = {
+      userId: identity.userId || user.id,
+      sessionGeneration: Number(identity.generation) || 0
+    };
+
+    if (!isIdentityCurrent(owner)) {
+      return;
+    }
+
+    let items;
+    try {
+      items = await client.getProgress();
+    } catch (error) {
+      if (!isIdentityCurrent(owner)) {
+        return;
+      }
+      profile.innerHTML = `
+        <div class="progress-load-error">
+          <p class="empty-state">No se pudo cargar tu progreso.</p>
+          <button class="continue-button" type="button" data-retry-continue>Reintentar</button>
+        </div>
+      `;
+      profile.querySelector('[data-retry-continue]')?.addEventListener('click', () => {
+        loadContinueWatching();
+      });
+      return;
+    }
+
+    if (!isIdentityCurrent(owner)) {
+      return;
+    }
     const enrichedItems = items.map((item) => {
       const details = getEpisodeDetails(item.episode_id);
       const duration = Number(item.duration || 0);
@@ -1299,13 +1330,84 @@ const VIDEON_PROGRESS = (() => {
       return;
     }
 
-    const user = await window.VIDEON_AUTH.getCurrentUser();
+    const auth = window.VIDEON_AUTH;
+    const user = await auth.getCurrentUser();
     if (!user) {
       container.innerHTML = '<p class="empty-state">No has iniciado sesión.</p>';
       return;
     }
 
-    const progress = (await client.getProgress()).map((item) => {
+    let identity = auth.getSessionIdentity();
+    if (identity.userId !== user.id) {
+      await auth.renderAccountState();
+      identity = auth.getSessionIdentity();
+    }
+
+    if (identity.userId !== user.id) {
+      return;
+    }
+
+    const owner = {
+      userId: user.id,
+      sessionGeneration: Number(identity.generation) || 0
+    };
+
+    container.innerHTML = '<p class="empty-state profile-loading">Cargando perfil…</p>';
+
+    let profile;
+    try {
+      profile = await client.getOwnProfile(owner.userId, owner.sessionGeneration);
+    } catch (error) {
+      if (!isIdentityCurrent(owner)) {
+        return;
+      }
+      console.error('[VIDEON PROGRESS] no se pudo cargar el nombre del perfil:', error);
+      container.innerHTML = `
+        <div class="profile-load-error">
+          <p class="empty-state">No se pudo cargar tu perfil.</p>
+          <button class="continue-button" type="button" data-retry-profile>Reintentar</button>
+        </div>
+      `;
+      container.querySelector('[data-retry-profile]')?.addEventListener('click', () => {
+        renderProfile();
+      });
+      return;
+    }
+
+    if (!isIdentityCurrent(owner)) {
+      return;
+    }
+
+    if (!profile) {
+      container.innerHTML = '<p class="empty-state">El perfil todavía no está disponible.</p>';
+      return;
+    }
+
+    let progressItems;
+    try {
+      progressItems = await client.getProgress();
+    } catch (error) {
+      if (!isIdentityCurrent(owner)) {
+        return;
+      }
+      console.error('[VIDEON PROGRESS] no se pudieron cargar las estadísticas:', error);
+      container.innerHTML = `
+        <div class="profile-load-error">
+          <p class="empty-state">No se pudieron cargar las estadísticas de progreso.</p>
+          <button class="continue-button" type="button" data-retry-profile>Reintentar</button>
+        </div>
+      `;
+      container.querySelector('[data-retry-profile]')?.addEventListener('click', () => {
+        renderProfile();
+      });
+      return;
+    }
+
+    if (!isIdentityCurrent(owner)) {
+      return;
+    }
+
+    const mappedProgress = progressItems.map((item) => {
       const details = getEpisodeDetails(item.episode_id);
       const duration = Number(item.duration || 0);
       const progressSeconds = Number(item.progress_seconds || 0);
@@ -1315,14 +1417,18 @@ const VIDEON_PROGRESS = (() => {
         percentage: duration ? Math.min((progressSeconds / duration) * 100, 100) : 0
       };
     });
-    const seen = progress.filter((item) => item.completed);
-    const pending = progress.filter((item) => !item.completed && (item.type === 'iframe' || item.percentage > 0));
+    const seen = mappedProgress.filter((item) => item.completed);
+    const pending = mappedProgress.filter((item) => !item.completed && (item.type === 'iframe' || item.percentage > 0));
+
+    if (!isIdentityCurrent(owner)) {
+      return;
+    }
 
     container.innerHTML = `
       <div class="profile-grid">
         <div class="profile-box">
           <span class="mini-label">Usuario</span>
-          <h3>${user.email}</h3>
+          <h3 data-profile-username>${profile.username ? '' : 'Completa tu perfil'}</h3>
         </div>
         <div class="profile-box">
           <span class="mini-label">Vistos</span>
@@ -1334,7 +1440,7 @@ const VIDEON_PROGRESS = (() => {
         </div>
         <div class="profile-box">
           <span class="mini-label">Último episodio</span>
-          <h3>${progress[0]?.episode || 'Sin registros'}</h3>
+          <h3>${mappedProgress[0]?.episode || 'Sin registros'}</h3>
         </div>
       </div>
       <div class="profile-list">
@@ -1342,6 +1448,8 @@ const VIDEON_PROGRESS = (() => {
         ${seen.length ? seen.map((item) => `<div class="profile-row"><span>${item.series}</span><strong>${item.episode}</strong><small>${Math.round(item.percentage || 100)}%</small></div>`).join('') : '<p class="empty-state">Todavía no has marcado episodios como vistos.</p>'}
       </div>
     `;
+
+    container.querySelector('[data-profile-username]').textContent = profile.username || 'Completa tu perfil';
   };
 
   document.addEventListener('DOMContentLoaded', async () => {

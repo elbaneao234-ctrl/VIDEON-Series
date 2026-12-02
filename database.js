@@ -11,39 +11,100 @@ const VIDEON_DB = (() => {
 
   const isMissingProgressTableError = (error) => error?.code === 'PGRST205';
 
-  const ensureProfile = async () => {
+  const createProfileError = (code, message, cause) => {
+    const error = new Error(message);
+    error.name = 'ProfileError';
+    error.code = code;
+    if (cause) {
+      error.cause = cause;
+    }
+    return error;
+  };
+
+  const isExpectedSession = (userId, generation) => {
+    const current = window.VIDEON_AUTH?.getSessionIdentity?.();
+    return current?.userId === userId && Number(current?.generation) === Number(generation);
+  };
+
+  const getOwnProfile = async (expectedUserId, expectedGeneration) => {
     const client = getClient();
+    const auth = window.VIDEON_AUTH;
 
-    if (!client || !window.VIDEON_AUTH || !window.VIDEON_AUTH.isSetupReady()) {
-      return null;
+    if (!client || !auth || !auth.isSetupReady()) {
+      throw createProfileError('PROFILE_SETUP_ERROR', 'Supabase no está disponible para cargar el perfil.');
     }
 
-    const user = await window.VIDEON_AUTH.getCurrentUser();
-
-    if (!user) {
-      return null;
+    if (!expectedUserId || !Number.isFinite(Number(expectedGeneration))) {
+      throw createProfileError('PROFILE_IDENTITY_REQUIRED', 'Se requiere una identidad de sesión para cargar el perfil.');
     }
 
-    const { data, error } = await client.from('profiles').select('id').eq('id', user.id).maybeSingle();
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('PROFILE_SESSION_CHANGED', 'La sesión cambió antes de cargar el perfil.');
+    }
 
-    if (error && error.code !== 'PGRST116') {
-      console.error('Error al comprobar perfil:', error);
-      return null;
+    const user = await auth.getCurrentUser();
+    if (!user || user.id !== expectedUserId || !isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('PROFILE_SESSION_CHANGED', 'La sesión actual no corresponde al perfil solicitado.');
+    }
+
+    const { data, error } = await client
+      .from('profiles')
+      .select('id, username, created_at, updated_at')
+      .eq('id', expectedUserId)
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('PROFILE_SESSION_CHANGED', 'La sesión cambió mientras se cargaba el perfil.');
+    }
+
+    return data || null;
+  };
+
+  const ensureProfile = async (expectedUserId, expectedGeneration) => {
+    return getOwnProfile(expectedUserId, expectedGeneration);
+  };
+
+  const updateUsername = async (username, expectedUserId, expectedGeneration) => {
+    const normalizedUsername = String(username || '').trim();
+
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(normalizedUsername)) {
+      throw createProfileError('USERNAME_INVALID', 'El nombre debe tener entre 3 y 20 caracteres: letras inglesas, números o guion bajo.');
+    }
+
+    const profile = await getOwnProfile(expectedUserId, expectedGeneration);
+    if (!profile) {
+      throw createProfileError('PROFILE_NOT_FOUND', 'No se encontró el perfil de esta cuenta.');
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('PROFILE_SESSION_CHANGED', 'La sesión cambió antes de guardar el nombre.');
+    }
+
+    const client = getClient();
+    const { data, error } = await client
+      .from('profiles')
+      .update({ username: normalizedUsername })
+      .eq('id', expectedUserId)
+      .select('id, username, created_at, updated_at')
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('PROFILE_SESSION_CHANGED', 'La sesión cambió mientras se guardaba el perfil.');
     }
 
     if (!data) {
-      const { error: insertError } = await client.from('profiles').insert({
-        id: user.id,
-        email: user.email
-      });
-
-      if (insertError) {
-        console.error('Error al crear perfil:', insertError);
-        return null;
-      }
+      throw createProfileError('PROFILE_UPDATE_REJECTED', 'No se pudo actualizar el perfil de esta cuenta.');
     }
 
-    return user;
+    return data;
   };
 
   const upsertProgress = async ({
@@ -319,6 +380,8 @@ const VIDEON_DB = (() => {
 
   const api = {
     ensureProfile,
+    getOwnProfile,
+    updateUsername,
     upsertProgress,
     getProgress,
     getEpisodeProgress,

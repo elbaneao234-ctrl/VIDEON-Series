@@ -705,6 +705,7 @@ const aoashiSeason2Episodes = [
     ['https://mega.nz/embed/QN0DwahT#Sn72EPCMmgq0ENmRMGDGNOhLtMpEH5sRqUdNUacIl6g', 'Episodio 6', 'Enséñame', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/FUllHADa#n9X5l5L7aOQNpw2UZ0awvTrHGWfRABH4vh-bpRr61e4', 'Episodio 7', 'Cuaderno', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/1AMyCBBb#2tlh8OIiqJnFsFYU4pDAmtMMJtxskUIOPjKPvYXtlds', 'Episodio 8', 'Aspira a llegar alto', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4EtCwKKR#5yNrcJNgeZTe83CxIZsqLFOFms2t9j7t2KVmLz1_lzY', 'Episodio 9', 'Fecha 13 de la Premier League contra el Tokyo VANS', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -1133,6 +1134,7 @@ const cloverSeason5Episodes = [
     ['https://mega.nz/embed/FIkCkSAS#FYoKo1zXsT7_OVvOLKk0yqer72TmKapWSZ-6t3MyhTU', 'Episodio 176', 'La valquiria sagrada', 'https://m.media-amazon.com/images/M/MV5BZmRjM2ZkY2EtYWQ2MC00Nzg5LTlmNDktZTQ4NTZhNTlkNWE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/IJsijCAL#ZtiHZeYaVisE3vqNgTqsNdr51yRKndNkSddYfppzNTU', 'Episodio 177', 'Al no rendirnos', 'https://m.media-amazon.com/images/M/MV5BMGI5NDUwZjctNGUxNy00YWZkLWExNmUtNzFiMTFjN2ZhYzMyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/YAEyRBwZ#AvNBrIazT-jCl6WCVfnwXTxJ-2evdXEyF0I3uns1-ho', 'Episodio 178', 'El corazón del demonio', 'https://m.media-amazon.com/images/M/MV5BMWFjYzI3MzEtNGNhNS00ZmVmLWI4NjAtM2MzNDg0MWYzNDUxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/IA12VZgK#kjprmKEIWInDcszf53_pytIM33G2KBkbgLpdWlhqTKg', 'Episodio 179', 'Yuno Grinberryall', 'https://m.media-amazon.com/images/M/MV5BMWU3OGQzOTktYWU5ZC00NWZjLWFlOTYtYjUwNWM5MjE0NDA5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -5777,6 +5779,25 @@ const renderContentTags = (tags = []) => {
     return badges ? `<span class="content-badges">${badges}</span>` : '';
 };
 
+const createContentTags = (tags = []) => {
+    const validTags = tags.map((tag) => contentTagLabels[tag]).filter(Boolean);
+    if (!validTags.length) {
+        return null;
+    }
+
+    const container = document.createElement('span');
+    container.className = 'content-badges';
+    validTags.forEach((contentTag) => {
+        const badge = document.createElement('span');
+        badge.className = `content-badge content-badge--${contentTag.className}`;
+        badge.setAttribute('aria-label', contentTag.accessibleName);
+        badge.title = contentTag.accessibleName;
+        badge.textContent = contentTag.label;
+        container.appendChild(badge);
+    });
+    return container;
+};
+
 const createGenreTags = (catalogKey) => {
     const genreIds = getAnimeGenres(catalogKey);
     if (!genreIds.length) {
@@ -5816,8 +5837,11 @@ const renderGenreTags = (info, catalogKey) => {
 
 const videoGrid = document.querySelector('#video-grid');
 const seasonGrid = document.querySelector('#season-grid');
-const catalogKey = new URLSearchParams(window.location.search).get('catalogo');
-const selectedCatalog = catalogData[catalogKey] || catalogData.aventuras;
+const rawCatalogKey = new URLSearchParams(window.location.search).get('catalogo');
+const catalogKey = Object.prototype.hasOwnProperty.call(catalogData, rawCatalogKey || '')
+	? rawCatalogKey
+	: 'aventuras';
+const selectedCatalog = catalogData[catalogKey];
 const animeSearch = document.querySelector('#anime-search');
 
 const renderBreadcrumbs = (items) => {
@@ -5887,22 +5911,42 @@ if (seasonGrid) {
 	document.querySelector('#catalog-label').textContent = selectedCatalog.label;
 	document.querySelector('#catalog-title').textContent = selectedCatalog.title;
 	document.querySelector('#catalog-description').textContent = selectedCatalog.description;
-	const currentCatalogKey = catalogKey || 'aventuras';
+	const currentCatalogKey = catalogKey;
 	document.querySelector('.back-link').href = 'catalogo.html';
 	renderBreadcrumbs([
 		{ label: 'Inicio', href: 'index.html' },
 		{ label: 'Catálogo', href: 'catalogo.html' },
-		{ label: selectedCatalog.title, href: `temporadas.html?catalogo=${currentCatalogKey}` }
+		{ label: selectedCatalog.title, href: `temporadas.html?catalogo=${encodeURIComponent(currentCatalogKey)}` }
 	]);
 
 	selectedCatalog.seasons.forEach((season, index) => {
-        const seasonTags = renderContentTags(season.tags);
-		seasonGrid.insertAdjacentHTML('beforeend', `
-			<a class="catalog-card" href="categoria.html?catalogo=${currentCatalogKey}&temporada=${index}">
-				<div class="catalog-cover catalog-cover-season"><img src="${season.cover}" alt="Portada de ${selectedCatalog.title}, ${season.title}"></div>
-                <div class="video-info"><div class="episode-heading"><h3>${season.title}</h3>${seasonTags}</div><p>${season.description}</p></div>
-			</a>
-		`);
+		const card = document.createElement('a');
+		card.className = 'catalog-card';
+		card.href = `categoria.html?catalogo=${encodeURIComponent(currentCatalogKey)}&temporada=${index}`;
+
+		const cover = document.createElement('div');
+		cover.className = 'catalog-cover catalog-cover-season';
+		const image = document.createElement('img');
+		image.src = season.cover;
+		image.alt = `Portada de ${selectedCatalog.title}, ${season.title}`;
+		cover.appendChild(image);
+
+		const info = document.createElement('div');
+		info.className = 'video-info';
+		const heading = document.createElement('div');
+		heading.className = 'episode-heading';
+		const title = document.createElement('h3');
+		title.textContent = season.title;
+		heading.appendChild(title);
+		const seasonTags = createContentTags(season.tags);
+		if (seasonTags) {
+			heading.appendChild(seasonTags);
+		}
+		const description = document.createElement('p');
+		description.textContent = season.description;
+		info.append(heading, description);
+		card.append(cover, info);
+		seasonGrid.appendChild(card);
 	});
 }
 
@@ -5911,19 +5955,29 @@ if (videoGrid) {
 	document.querySelector('#category-title').textContent = selectedCatalog.title;
 	document.querySelector('#category-description').textContent = selectedCatalog.description;
 
-	const seasonIndex = Number(new URLSearchParams(window.location.search).get('temporada')) || 0;
-	const selectedSeason = selectedCatalog.seasons[seasonIndex] || selectedCatalog.seasons[0];
-	const currentCatalogKey = catalogKey || 'aventuras';
-	const seasonUrl = `temporadas.html?catalogo=${currentCatalogKey}`;
+	const rawSeasonIndex = Number(new URLSearchParams(window.location.search).get('temporada'));
+	const seasonIndex = Number.isInteger(rawSeasonIndex)
+		&& rawSeasonIndex >= 0
+		&& rawSeasonIndex < selectedCatalog.seasons.length
+		? rawSeasonIndex
+		: 0;
+	const selectedSeason = selectedCatalog.seasons[seasonIndex];
+	const currentCatalogKey = catalogKey;
+	const seasonUrl = `temporadas.html?catalogo=${encodeURIComponent(currentCatalogKey)}`;
 	document.querySelector('.back-link').href = seasonUrl;
-    document.querySelector('#category-label').innerHTML = `${selectedCatalog.label} · ${selectedSeason.title}${renderContentTags(selectedSeason.tags)}`;
+	document.querySelector('#category-label').textContent = `${selectedCatalog.label} · ${selectedSeason.title}`;
+	const categoryLabel = document.querySelector('#category-label');
+	const categoryTags = createContentTags(selectedSeason.tags);
+	if (categoryTags) {
+		categoryLabel.appendChild(categoryTags);
+	}
 	document.querySelector('#category-title').textContent = selectedCatalog.title;
 	document.querySelector('#category-description').textContent = selectedSeason.description;
 	renderBreadcrumbs([
 		{ label: 'Inicio', href: 'index.html' },
 		{ label: 'Catálogo', href: 'catalogo.html' },
 		{ label: selectedCatalog.title, href: seasonUrl },
-		{ label: selectedSeason.title, href: `categoria.html?catalogo=${currentCatalogKey}&temporada=${seasonIndex}` }
+		{ label: selectedSeason.title, href: `categoria.html?catalogo=${encodeURIComponent(currentCatalogKey)}&temporada=${seasonIndex}` }
 	]);
 
 	const seasonSwitcher = document.querySelector('#season-switcher');
@@ -5936,11 +5990,14 @@ if (videoGrid) {
             const label = document.createElement('span');
             label.textContent = season.title;
             item.appendChild(label);
-            item.insertAdjacentHTML('beforeend', renderContentTags(season.tags));
+            const seasonTags = createContentTags(season.tags);
+            if (seasonTags) {
+                item.appendChild(seasonTags);
+            }
 			if (isCurrent) {
 				item.setAttribute('aria-current', 'page');
 			} else {
-				item.href = `categoria.html?catalogo=${currentCatalogKey}&temporada=${index}`;
+				item.href = `categoria.html?catalogo=${encodeURIComponent(currentCatalogKey)}&temporada=${index}`;
 			}
 			seasonSwitcher.appendChild(item);
 		});
@@ -5951,22 +6008,49 @@ if (videoGrid) {
 		}
 	}
 
-    selectedSeason.videos.forEach(([video, title, description, thumbnail, type = 'video', tags = [], displayTitle = title], episodeIndex) => {
+	selectedSeason.videos.forEach(([video, title, description, thumbnail, type = 'video', tags = [], displayTitle = title], episodeIndex) => {
 		const episodeId = generateEpisodeId(selectedCatalog.title, selectedSeason.title, title);
-        const tagMarkup = renderContentTags(tags);
+		const card = document.createElement('article');
+		card.className = 'video-card';
+		card.dataset.video = video;
+		card.dataset.type = type;
+		card.dataset.title = title;
+		card.dataset.episodeId = episodeId;
+		card.dataset.catalogKey = currentCatalogKey;
+		card.dataset.seasonIndex = String(seasonIndex);
+		card.dataset.episodeIndex = String(episodeIndex);
+		card.setAttribute('role', 'button');
+		card.tabIndex = 0;
+		card.setAttribute('aria-label', `Reproducir ${displayTitle}`);
 
-		videoGrid.insertAdjacentHTML('beforeend', `
-            <article class="video-card" data-video="${video}" data-type="${type}" data-title="${title}" data-episode-id="${episodeId}" data-catalog-key="${catalogKey || 'aventuras'}" data-season-index="${seasonIndex}" data-episode-index="${episodeIndex}" role="button" tabindex="0" aria-label="Reproducir ${displayTitle}">
-				<div class="thumbnail">
-                    <img src="${thumbnail}" alt="Portada de ${displayTitle}">
-					<span class="play-button" aria-hidden="true">▶</span>
-				</div>
-				<div class="video-info">
-                    <div class="episode-heading"><h3>${displayTitle}</h3>${tagMarkup}</div>
-					<p>${description}</p>
-				</div>
-			</article>
-		`);
+		const thumbnailContainer = document.createElement('div');
+		thumbnailContainer.className = 'thumbnail';
+		const coverImage = document.createElement('img');
+		coverImage.src = thumbnail;
+		coverImage.alt = `Portada de ${displayTitle}`;
+		const playButton = document.createElement('span');
+		playButton.className = 'play-button';
+		playButton.setAttribute('aria-hidden', 'true');
+		playButton.textContent = '▶';
+		thumbnailContainer.append(coverImage, playButton);
+
+		const info = document.createElement('div');
+		info.className = 'video-info';
+		const heading = document.createElement('div');
+		heading.className = 'episode-heading';
+		const headingTitle = document.createElement('h3');
+		headingTitle.textContent = displayTitle;
+		heading.appendChild(headingTitle);
+		const tagMarkup = createContentTags(tags);
+		if (tagMarkup) {
+			heading.appendChild(tagMarkup);
+		}
+		const episodeDescription = document.createElement('p');
+		episodeDescription.textContent = description;
+		info.append(heading, episodeDescription);
+
+		card.append(thumbnailContainer, info);
+		videoGrid.appendChild(card);
 	});
 }
 
