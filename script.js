@@ -5842,7 +5842,6 @@ const catalogKey = Object.prototype.hasOwnProperty.call(catalogData, rawCatalogK
 	? rawCatalogKey
 	: 'aventuras';
 const selectedCatalog = catalogData[catalogKey];
-const animeSearch = document.querySelector('#anime-search');
 
 const renderBreadcrumbs = (items) => {
 	const breadcrumbContainer = document.querySelector('#breadcrumbs');
@@ -5875,37 +5874,622 @@ const renderBreadcrumbs = (items) => {
 	breadcrumbContainer.replaceChildren(list);
 };
 
-if (animeSearch) {
-	const animeGrid = animeSearch.closest('.videos-section')?.querySelector('.catalog-grid');
-	const emptyState = document.querySelector('#anime-search-empty');
-	const normalizeSearchText = (text) => text
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLocaleLowerCase();
+const bindFavoriteCatalogCards = () => {
+	const animeGrid = document.querySelector('.catalog-page .catalog-grid');
+	if (!animeGrid) {
+		return;
+	}
 
-	if (animeGrid && emptyState) {
-		animeGrid.querySelectorAll('.catalog-card').forEach((card) => {
-			const cardKey = new URL(card.getAttribute('href') || '', window.location.href).searchParams.get('catalogo');
-			if (cardKey) {
-				renderGenreTags(card.querySelector('.video-info'), cardKey);
+    const categoryTabs = [...document.querySelectorAll('[data-catalog-filter]')];
+    const favoritesStatus = document.querySelector('#catalog-favorites-status');
+    const searchInput = document.querySelector('#anime-search');
+    const searchEmpty = document.querySelector('#anime-search-empty');
+    const continueSection = document.querySelector('#catalog-continue-section');
+    const continueGrid = document.querySelector('#catalog-continue-grid');
+    const recommendationsSection = document.querySelector('#catalog-recommendations-section');
+    const recommendationsGrid = document.querySelector('#catalog-recommendations-grid');
+    const recommendationsEmpty = document.querySelector('#catalog-recommendations-empty');
+    const originalCards = [...animeGrid.querySelectorAll('.catalog-card')];
+    const cardByAnimeId = new Map();
+    const catalogStates = new Map();
+    const episodeById = new Map();
+	let favoriteAnimeIds = new Set();
+	let favoriteLoadVersion = 0;
+    let progressLoadVersion = 0;
+    let progressRows = [];
+    let currentOwner = null;
+    let activeCatalogFilter = 'all';
+    let favoriteAccess = 'loading';
+
+    const normalizeSearchText = (text) => text
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLocaleLowerCase();
+
+    let episodeOrder = 0;
+    Object.entries(catalogData).forEach(([animeId, anime], animeOrder) => {
+        const state = {
+            animeId,
+            anime,
+            animeOrder,
+            genres: Array.isArray(anime.genres) ? anime.genres : [],
+            episodes: [],
+            catalogEpisodeCount: 0,
+            completionSafe: true,
+            progressByEpisode: new Map(),
+            started: false,
+            finished: false,
+            lastActivity: 0
+        };
+        catalogStates.set(animeId, state);
+
+        (anime.seasons || []).forEach((season, seasonIndex) => {
+            const videos = Array.isArray(season.videos) ? season.videos : [];
+            state.catalogEpisodeCount += videos.length;
+            if (!videos.length) {
+                state.completionSafe = false;
+            }
+            videos.forEach((video, episodeIndex) => {
+                const title = video?.[1];
+                const episodeId = title && window.generateEpisodeId?.(anime.title, season.title, title);
+                if (!episodeId) {
+                    state.completionSafe = false;
+                    return;
+                }
+                const episode = {
+                    animeId,
+                    seasonIndex,
+                    episodeIndex,
+                    episodeId,
+                    title: video[6] || title,
+                    stream: video[0],
+                    type: video[4] || 'video',
+                    order: episodeOrder++
+                };
+                if (!episode.stream || episodeById.has(episodeId)) {
+                    state.completionSafe = false;
+                }
+                state.episodes.push(episode);
+                episodeById.set(episodeId, episode);
+            });
+        });
+    });
+
+    originalCards.forEach((card) => {
+        const cardUrl = new URL(card.getAttribute('href') || '', window.location.href);
+        const animeId = cardUrl.searchParams.get('catalogo');
+        if (animeId) {
+            cardByAnimeId.set(animeId, card);
+            renderGenreTags(card.querySelector('.video-info'), animeId);
+        }
+    });
+
+    const setFavoriteButtonState = (button, isFavorite) => {
+        button.classList.toggle('is-favorite', isFavorite);
+        button.setAttribute('aria-pressed', String(isFavorite));
+        button.setAttribute('aria-label', isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos');
+        button.textContent = isFavorite ? '♥' : '♡';
+        button.title = isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos';
+    };
+
+    const isOwnerCurrent = (owner) => {
+        const identity = window.VIDEON_AUTH?.getSessionIdentity?.();
+        return Boolean(owner?.userId)
+            && identity?.userId === owner.userId
+            && Number(identity.generation) === Number(owner.sessionGeneration);
+    };
+
+    const applyCatalogFilters = () => {
+        const query = normalizeSearchText(searchInput?.value.trim() || '');
+        let visibleCards = 0;
+        animeGrid.querySelectorAll('.catalog-card').forEach((card) => {
+            const animeId = card.querySelector('.favorite-toggle')?.dataset.animeId;
+            const title = normalizeSearchText(card.querySelector('h3')?.textContent || '');
+            const matchesCategory = activeCatalogFilter === 'all' || favoriteAnimeIds.has(animeId);
+            const matchesSearch = title.includes(query);
+            const isVisible = matchesCategory && matchesSearch;
+            card.hidden = !isVisible;
+            visibleCards += Number(isVisible);
+        });
+        if (searchEmpty) {
+            searchEmpty.textContent = activeCatalogFilter === 'favorites' && query
+                ? 'No se encontraron animes favoritos con esa búsqueda.'
+                : 'No se encontraron animes.';
+            searchEmpty.hidden = visibleCards > 0;
+        }
+        if (!favoritesStatus) {
+            return;
+        }
+        favoritesStatus.hidden = true;
+        if (activeCatalogFilter !== 'favorites'
+            || (favoriteAccess === 'authenticated' && favoriteAnimeIds.size > 0)) {
+            return;
+        }
+        const messages = {
+            loading: 'Cargando tus favoritos…',
+            anonymous: 'Inicia sesión para consultar tus favoritos.',
+            error: 'No se pudieron cargar tus favoritos. Inténtalo de nuevo más tarde.'
+        };
+        favoritesStatus.textContent = favoriteAccess === 'authenticated'
+            ? 'Todavía no tienes animes favoritos.'
+            : messages[favoriteAccess] || '';
+        favoritesStatus.hidden = false;
+        if (favoriteAccess !== 'loading' && searchEmpty) {
+            searchEmpty.hidden = true;
+        }
+    };
+
+    const clearPersonalizedSections = () => {
+        continueSection.hidden = true;
+        continueGrid.replaceChildren();
+        recommendationsSection.hidden = true;
+        recommendationsGrid.replaceChildren();
+        recommendationsEmpty.hidden = true;
+        originalCards.forEach((card) => animeGrid.appendChild(card));
+    };
+
+    const createPersonalCard = (state, href, className) => {
+        const link = document.createElement('a');
+        link.className = `catalog-personal-card ${className}`;
+        link.href = href;
+        const image = document.createElement('img');
+        image.src = state.anime.seasons?.[0]?.cover || '';
+        image.alt = `Portada de ${state.anime.title}`;
+        image.loading = 'lazy';
+        const body = document.createElement('div');
+        body.className = 'catalog-personal-card__body';
+        const title = document.createElement('h3');
+        title.textContent = state.anime.title;
+        body.appendChild(title);
+        link.append(image, body);
+        return { link, body };
+    };
+
+    const renderCatalogPersonalization = () => {
+        if (!currentOwner || !isOwnerCurrent(currentOwner)) {
+            clearPersonalizedSections();
+            return;
+        }
+
+        catalogStates.forEach((state) => {
+            state.progressByEpisode.clear();
+            state.started = false;
+            state.finished = false;
+            state.lastActivity = 0;
+        });
+        progressRows.forEach((row) => {
+            const episode = episodeById.get(row.episode_id);
+            const state = episode && catalogStates.get(episode.animeId);
+            if (!state) {
+                return;
+            }
+            state.progressByEpisode.set(episode.episodeId, row);
+            const updatedAt = Date.parse(row.updated_at || '') || 0;
+            state.lastActivity = Math.max(state.lastActivity, updatedAt);
+            const hasActivity = Boolean(row.completed)
+                || Number(row.progress_seconds || 0) > 0
+                || episode.type === 'iframe';
+            state.started ||= hasActivity;
+        });
+
+        catalogStates.forEach((state) => {
+            state.finished = state.completionSafe
+                && state.episodes.length > 0
+                && state.episodes.length === state.catalogEpisodeCount
+                && state.episodes.every((episode) => state.progressByEpisode.get(episode.episodeId)?.completed === true);
+        });
+
+        const startedStates = [...catalogStates.values()]
+            .filter((state) => state.started)
+            .sort((left, right) => right.lastActivity - left.lastActivity || left.animeOrder - right.animeOrder);
+        const continueItems = startedStates.flatMap((state) => {
+            if (state.finished) {
+                return [];
+            }
+            const pendingEpisodes = state.episodes.filter((episode) =>
+                episode.stream && state.progressByEpisode.get(episode.episodeId)?.completed !== true);
+            const activePending = pendingEpisodes
+                .filter((episode) => {
+                    const row = state.progressByEpisode.get(episode.episodeId);
+                    return row && (Number(row.progress_seconds || 0) > 0 || episode.type === 'iframe');
+                })
+                .sort((left, right) => {
+                    const leftTime = Date.parse(state.progressByEpisode.get(left.episodeId)?.updated_at || '') || 0;
+                    const rightTime = Date.parse(state.progressByEpisode.get(right.episodeId)?.updated_at || '') || 0;
+                    return rightTime - leftTime || right.order - left.order;
+                });
+            const touchedEpisodes = state.episodes
+                .filter((episode) => state.progressByEpisode.has(episode.episodeId))
+                .sort((left, right) => {
+                    const leftTime = Date.parse(state.progressByEpisode.get(left.episodeId)?.updated_at || '') || 0;
+                    const rightTime = Date.parse(state.progressByEpisode.get(right.episodeId)?.updated_at || '') || 0;
+                    return rightTime - leftTime || right.order - left.order;
+                });
+            const lastTouchedOrder = touchedEpisodes[0]?.order ?? -1;
+            const resumeEpisode = activePending[0]
+                || pendingEpisodes.find((episode) => episode.order > lastTouchedOrder)
+                || pendingEpisodes[0];
+            if (!resumeEpisode) {
+                return [];
+            }
+            return [{ state, episode: resumeEpisode }];
+        });
+
+        continueGrid.replaceChildren();
+        continueItems.forEach(({ state, episode }) => {
+            const row = state.progressByEpisode.get(episode.episodeId);
+            const duration = Number(row?.duration || 0);
+            const seconds = Number(row?.progress_seconds || 0);
+            const percentage = duration > 0 ? Math.min(100, Math.round((seconds / duration) * 100)) : 0;
+            const query = new URLSearchParams({
+                catalogo: state.animeId,
+                temporada: String(episode.seasonIndex),
+                episodio: episode.episodeId
+            });
+            const { link, body } = createPersonalCard(
+                state,
+                `categoria.html?${query.toString()}`,
+                'catalog-continue-card'
+            );
+            const episodeTitle = document.createElement('p');
+            episodeTitle.textContent = episode.title;
+            const progress = document.createElement('div');
+            progress.className = 'catalog-continue-progress';
+            progress.setAttribute('role', 'progressbar');
+            progress.setAttribute('aria-valuemin', '0');
+            progress.setAttribute('aria-valuemax', '100');
+            progress.setAttribute('aria-valuenow', String(percentage));
+            progress.setAttribute('aria-label', `Progreso de ${episode.title}`);
+            const fill = document.createElement('span');
+            fill.style.width = `${percentage}%`;
+            progress.appendChild(fill);
+            const progressLabel = document.createElement('small');
+            progressLabel.className = 'catalog-continue-progress__label';
+            progressLabel.textContent = duration > 0 ? `${percentage}% del episodio` : 'Listo para continuar';
+            body.append(episodeTitle, progress, progressLabel);
+            link.setAttribute('aria-label', `Continuar ${state.anime.title}: ${episode.title}`);
+            continueGrid.appendChild(link);
+        });
+        continueSection.hidden = continueItems.length === 0;
+
+        const favoriteStates = [...catalogStates.values()].filter((state) => favoriteAnimeIds.has(state.animeId));
+        const favoriteGenreWeights = new Map();
+        favoriteStates.forEach((state) => state.genres.forEach((genre) => {
+            favoriteGenreWeights.set(genre, (favoriteGenreWeights.get(genre) || 0) + 1);
+        }));
+        const historyGenreWeights = new Map();
+        startedStates.forEach((state, index) => {
+            const recencyWeight = (state.finished ? 0.7 : 1) * (2.2 / (index + 1));
+            state.genres.forEach((genre) => {
+                historyGenreWeights.set(genre, (historyGenreWeights.get(genre) || 0) + recencyWeight);
+            });
+        });
+        const recentStates = new Set(startedStates.slice(0, 3));
+        const intersectsGenres = (left, right) => left.some((genre) => right.includes(genre));
+        const activityThresholdReached = startedStates.length >= 3;
+        const recommendations = [];
+        if (activityThresholdReached) {
+            catalogStates.forEach((state) => {
+                if (favoriteAnimeIds.has(state.animeId) || state.finished) {
+                    return;
+                }
+                const favoriteMatches = favoriteStates.filter((favorite) => intersectsGenres(state.genres, favorite.genres));
+                const historyMatches = startedStates.filter((started) => intersectsGenres(state.genres, started.genres));
+                if (!((favoriteMatches.length > 0 && historyMatches.length > 0) || historyMatches.length >= 2)) {
+                    return;
+                }
+                const favoriteAffinity = state.genres.reduce((score, genre) =>
+                    score + (favoriteGenreWeights.get(genre) || 0) * 4.5, 0);
+                const historyAffinity = state.genres.reduce((score, genre) =>
+                    score + (historyGenreWeights.get(genre) || 0), 0);
+                const recentAffinity = historyMatches.filter((started) => recentStates.has(started)).length * 1.2;
+                const score = favoriteAffinity + historyAffinity + recentAffinity
+                    + (state.started ? -3 : 1.5);
+                recommendations.push({ state, score });
+            });
+        }
+
+        const selectedRecommendations = [];
+        const selectedGenreCounts = new Map();
+        while (recommendations.length && selectedRecommendations.length < 8) {
+            let bestIndex = 0;
+            let bestScore = -Infinity;
+            recommendations.forEach(({ state, score }, index) => {
+                const repetitionPenalty = state.genres.reduce((sum, genre) =>
+                    sum + (selectedGenreCounts.get(genre) || 0) * 1.35, 0);
+                const diverseScore = score - repetitionPenalty;
+                if (diverseScore > bestScore) {
+                    bestScore = diverseScore;
+                    bestIndex = index;
+                }
+            });
+            const [selected] = recommendations.splice(bestIndex, 1);
+            selectedRecommendations.push(selected.state);
+            selected.state.genres.forEach((genre) => {
+                selectedGenreCounts.set(genre, (selectedGenreCounts.get(genre) || 0) + 1);
+            });
+        }
+
+        recommendationsGrid.replaceChildren();
+        selectedRecommendations.forEach((state) => {
+            const { link, body } = createPersonalCard(
+                state,
+                `temporadas.html?catalogo=${encodeURIComponent(state.animeId)}`,
+                'catalog-recommendation-card'
+            );
+            const genres = document.createElement('p');
+            genres.className = 'catalog-personal-card__genres';
+            genres.textContent = state.genres.map((genre) => genreLabels[genre]).filter(Boolean).join(' · ');
+            body.appendChild(genres);
+            recommendationsGrid.appendChild(link);
+        });
+        recommendationsSection.hidden = !activityThresholdReached;
+        recommendationsEmpty.hidden = !activityThresholdReached || selectedRecommendations.length > 0;
+        recommendationsEmpty.textContent = 'Sigue explorando el catálogo para ampliar tus recomendaciones.';
+
+        if (!activityThresholdReached) {
+            originalCards.forEach((card) => animeGrid.appendChild(card));
+            return;
+        }
+        const scoreState = (state) => state.genres.reduce((score, genre) =>
+            score + (favoriteGenreWeights.get(genre) || 0) * 4.5 + (historyGenreWeights.get(genre) || 0), 0)
+            + (state.started ? -2.5 : 1.5)
+            + (state.finished ? -5 : 0);
+        const rankedStates = [...catalogStates.values()].sort((left, right) =>
+            scoreState(right) - scoreState(left) || left.animeOrder - right.animeOrder);
+        const discoveryOrder = rankedStates.filter((state) => !favoriteAnimeIds.has(state.animeId));
+        const favoriteOrder = rankedStates.filter((state) => favoriteAnimeIds.has(state.animeId));
+        const orderedStates = [];
+        while (discoveryOrder.length || favoriteOrder.length) {
+            for (let index = 0; index < 4 && discoveryOrder.length; index += 1) {
+                orderedStates.push(discoveryOrder.shift());
+            }
+            if (favoriteOrder.length) {
+                orderedStates.push(favoriteOrder.shift());
+            }
+        }
+        orderedStates.forEach((state) => {
+            const card = cardByAnimeId.get(state.animeId);
+            if (card) {
+                animeGrid.appendChild(card);
+            }
+        });
+        originalCards.filter((card) => !cardByAnimeId.has(new URL(card.href).searchParams.get('catalogo')))
+            .forEach((card) => animeGrid.appendChild(card));
+    };
+
+    const refreshCatalogProgress = async (owner) => {
+        const version = ++progressLoadVersion;
+        try {
+            const items = await window.VIDEON_DB.getProgress();
+            if (version !== progressLoadVersion || currentOwner !== owner || !isOwnerCurrent(owner)) {
+                return;
+            }
+            progressRows = items;
+            renderCatalogPersonalization();
+        } catch (error) {
+            if (isOwnerCurrent(owner)) {
+                console.error('[VIDEON CATALOG] no se pudo actualizar el progreso:', error);
+            }
+        }
+    };
+
+    categoryTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            activeCatalogFilter = tab.dataset.catalogFilter;
+            categoryTabs.forEach((categoryTab) => {
+                const isActive = categoryTab === tab;
+                categoryTab.classList.toggle('is-active', isActive);
+                categoryTab.setAttribute('aria-pressed', String(isActive));
+            });
+            applyCatalogFilters();
+        });
+    });
+    searchInput?.addEventListener('input', applyCatalogFilters);
+
+	animeGrid.querySelectorAll('.catalog-card').forEach((card) => {
+		const cardUrl = new URL(card.getAttribute('href') || '', window.location.href);
+		const rawAnimeId = cardUrl.searchParams.get('catalogo');
+		const animeId = Object.prototype.hasOwnProperty.call(catalogData, rawAnimeId || '')
+			? rawAnimeId
+			: null;
+		if (!animeId) {
+			return;
+		}
+
+		card.classList.add('catalog-card--favoriteable');
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'favorite-toggle';
+		button.dataset.animeId = animeId;
+		setFavoriteButtonState(button, favoriteAnimeIds.has(animeId));
+
+		button.addEventListener('click', async (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+
+			const auth = window.VIDEON_AUTH;
+			const db = window.VIDEON_DB;
+			if (!auth || !db) {
+				return;
+			}
+
+			const user = await auth.getCurrentUser();
+			if (!user) {
+				if (typeof auth.openAuthModal === 'function') {
+					auth.openAuthModal('login');
+				}
+				button.classList.add('needs-auth');
+				button.setAttribute('aria-label', 'Inicia sesión para guardar favoritos');
+				return;
+			}
+
+			const identity = auth.getSessionIdentity();
+			const owner = {
+				userId: identity.userId || user.id,
+				sessionGeneration: Number(identity.generation) || 0
+			};
+			if (owner.userId !== user.id) {
+				return;
+			}
+
+			button.disabled = true;
+			try {
+				const isFavorite = await db.toggleFavorite(animeId, owner.userId, owner.sessionGeneration);
+				const currentIdentity = auth.getSessionIdentity();
+				if (currentIdentity.userId !== owner.userId
+					|| Number(currentIdentity.generation) !== owner.sessionGeneration) {
+					return;
+				}
+
+				if (isFavorite) {
+					favoriteAnimeIds.add(animeId);
+				} else {
+					favoriteAnimeIds.delete(animeId);
+				}
+                favoriteAccess = 'authenticated';
+                currentOwner = owner;
+                favoriteLoadVersion += 1;
+				setFavoriteButtonState(button, isFavorite);
+                renderCatalogPersonalization();
+                applyCatalogFilters();
+                refreshCatalogProgress(owner);
+			} catch (error) {
+				if (error?.code === '23505') {
+					favoriteAnimeIds.add(animeId);
+                    favoriteAccess = 'authenticated';
+                    currentOwner = owner;
+                    favoriteLoadVersion += 1;
+					setFavoriteButtonState(button, true);
+                    renderCatalogPersonalization();
+                    applyCatalogFilters();
+                    refreshCatalogProgress(owner);
+				} else {
+					console.error('[VIDEON FAVORITES] error al cambiar favorito:', error);
+					button.setAttribute('aria-label', 'No se pudo guardar el favorito');
+					button.title = 'No se pudo guardar el favorito';
+				}
+			} finally {
+				button.disabled = false;
 			}
 		});
 
-		animeSearch.addEventListener('input', () => {
-			const query = normalizeSearchText(animeSearch.value.trim());
-			let visibleCards = 0;
+		card.appendChild(button);
+	});
 
-			animeGrid.querySelectorAll('.catalog-card').forEach((card) => {
-				const title = normalizeSearchText(card.querySelector('h3')?.textContent || '');
-				const matches = title.includes(query);
-				card.hidden = !matches;
-				visibleCards += Number(matches);
+	const loadFavorites = async () => {
+		const loadVersion = ++favoriteLoadVersion;
+		const auth = window.VIDEON_AUTH;
+		const db = window.VIDEON_DB;
+		if (!auth || !db) {
+			return;
+		}
+
+        let user;
+        try {
+            user = await auth.getCurrentUser();
+        } catch (error) {
+            if (loadVersion !== favoriteLoadVersion) {
+                return;
+            }
+            favoriteAccess = 'error';
+            clearPersonalizedSections();
+            applyCatalogFilters();
+            return;
+        }
+		if (!user) {
+			if (loadVersion !== favoriteLoadVersion) {
+				return;
+			}
+			favoriteAnimeIds = new Set();
+            favoriteAccess = 'anonymous';
+            currentOwner = null;
+            progressRows = [];
+            progressLoadVersion += 1;
+            clearPersonalizedSections();
+			animeGrid.querySelectorAll('.favorite-toggle').forEach((button) => {
+				setFavoriteButtonState(button, false);
+				button.classList.remove('needs-auth');
+				button.removeAttribute('title');
 			});
+            applyCatalogFilters();
+			return;
+		}
 
-			emptyState.hidden = visibleCards > 0;
+		const identity = auth.getSessionIdentity();
+		const owner = {
+            userId: identity.userId || user.id,
+			sessionGeneration: Number(identity.generation) || 0
+		};
+        if (owner.userId !== user.id) {
+            return;
+        }
+        currentOwner = owner;
+        const progressVersion = ++progressLoadVersion;
+
+        const [favoritesResult, progressResult] = await Promise.allSettled([
+            db.getFavorites(owner.userId, owner.sessionGeneration),
+            db.getProgress()
+        ]);
+        if (loadVersion !== favoriteLoadVersion || !isOwnerCurrent(owner)) {
+            return;
+        }
+        if (favoritesResult.status === 'fulfilled') {
+            favoriteAnimeIds = new Set(favoritesResult.value.map((favorite) => favorite.anime_id));
+            favoriteAccess = 'authenticated';
+        } else {
+            favoriteAnimeIds = new Set();
+            favoriteAccess = 'error';
+            console.error('[VIDEON FAVORITES] no se pudieron cargar favoritos:', favoritesResult.reason);
+        }
+        if (progressResult.status === 'fulfilled' && progressVersion === progressLoadVersion) {
+            progressRows = progressResult.value;
+        } else if (progressResult.status === 'rejected') {
+            progressRows = [];
+            console.error('[VIDEON CATALOG] no se pudo cargar el progreso:', progressResult.reason);
+        }
+        animeGrid.querySelectorAll('.favorite-toggle').forEach((button) => {
+            setFavoriteButtonState(button, favoriteAnimeIds.has(button.dataset.animeId));
+            button.classList.remove('needs-auth');
+        });
+        renderCatalogPersonalization();
+        applyCatalogFilters();
+	};
+
+	loadFavorites();
+
+    document.addEventListener('videon:session-change', () => {
+        favoriteLoadVersion += 1;
+        progressLoadVersion += 1;
+        currentOwner = null;
+        progressRows = [];
+        favoriteAnimeIds = new Set();
+        favoriteAccess = 'loading';
+        clearPersonalizedSections();
+        animeGrid.querySelectorAll('.favorite-toggle').forEach((button) => {
+            setFavoriteButtonState(button, false);
+        });
+        applyCatalogFilters();
+		loadFavorites();
+		animeGrid.querySelectorAll('.favorite-toggle').forEach((button) => {
+			button.classList.remove('needs-auth');
 		});
-	}
-}
+	});
+
+    window.addEventListener('videon:progress-updated', () => {
+        if (currentOwner && isOwnerCurrent(currentOwner)) {
+            refreshCatalogProgress(currentOwner);
+        }
+    });
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted && currentOwner && isOwnerCurrent(currentOwner)) {
+            refreshCatalogProgress(currentOwner);
+        }
+    });
+};
+
+bindFavoriteCatalogCards();
 
 if (seasonGrid) {
 	document.querySelector('#catalog-label').textContent = selectedCatalog.label;
@@ -6302,3 +6886,12 @@ document.addEventListener('keydown', (event) => {
 		}
 	}
 });
+
+const resumeEpisodeId = new URLSearchParams(window.location.search).get('episodio');
+if (videoGrid && resumeEpisodeId) {
+    const resumeCard = [...videoGrid.querySelectorAll('.video-card')]
+        .find((card) => card.dataset.episodeId === resumeEpisodeId);
+    if (resumeCard) {
+        openVideo(resumeCard);
+    }
+}

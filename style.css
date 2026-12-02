@@ -328,7 +328,6 @@ body.video-is-open {
 
 .auth-modal[aria-busy="true"] {
     cursor: wait;
-}
     line-height: 1.5;
 }
 
@@ -1238,10 +1237,110 @@ footer {
     font-size: 24px;
 }
 
+.username-form {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.username-form__controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.username-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #fff;
+    font: inherit;
+}
+
+.username-form input:focus-visible {
+    outline: 2px solid #f04444;
+    outline-offset: 2px;
+}
+
+.username-form__submit {
+    min-height: 44px;
+}
+
+.username-form__submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.username-form__help,
+.username-form__feedback {
+    display: block;
+    margin: 10px 0 0;
+    color: #aaa6aa;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.username-form__feedback:empty {
+    display: none;
+}
+
 .profile-list {
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid rgba(255, 255, 255, 0.08);
     padding: 18px;
+}
+
+.profile-favorites {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.profile-favorites h4 {
+    margin-bottom: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+}
+
+.favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.favorite-anime-card {
+    min-width: 0;
+    color: white;
+    text-decoration: none;
+}
+
+.favorite-anime-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.favorite-anime-card span {
+    display: block;
+    margin-top: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.profile-load-error,
+.progress-load-error {
+    display: grid;
+    gap: 12px;
 }
 
 .profile-list h4 {
@@ -1424,6 +1523,142 @@ footer {
     padding: 0 7%;
 }
 
+.catalog-personal-section {
+    padding: 42px 7% 0;
+}
+
+.catalog-personal-section[hidden],
+.catalog-personal-empty[hidden] {
+    display: none;
+}
+
+.catalog-personal-heading {
+    margin-bottom: 18px;
+}
+
+.catalog-personal-heading p {
+    margin: 0 0 8px;
+    color: #f04444;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+}
+
+.catalog-personal-heading h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 30px;
+}
+
+.catalog-horizontal-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(230px, 280px);
+    gap: 16px;
+    overflow-x: auto;
+    padding: 2px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: rgba(240, 68, 68, 0.65) rgba(255, 255, 255, 0.06);
+}
+
+.catalog-personal-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.035);
+    color: #fff;
+    text-decoration: none;
+    scroll-snap-align: start;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.catalog-personal-card:hover,
+.catalog-personal-card:focus-visible {
+    border-color: rgba(240, 68, 68, 0.75);
+    transform: translateY(-3px);
+}
+
+.catalog-personal-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #171719;
+}
+
+.catalog-personal-card__body {
+    min-width: 0;
+    padding: 12px 14px 14px;
+}
+
+.catalog-personal-card__body h3 {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.catalog-personal-card__body p {
+    margin: 6px 0 0;
+    color: #aaa6aa;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.catalog-continue-progress {
+    height: 5px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.catalog-continue-progress span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f04444, #ff9292);
+}
+
+.catalog-continue-progress__label {
+    display: block;
+    margin-top: 6px;
+    color: #c9c5c9;
+    font-size: 11px;
+}
+
+.catalog-recommendations-section {
+    margin-top: 34px;
+    padding-top: 30px;
+    padding-bottom: 22px;
+    border-top: 1px solid rgba(240, 68, 68, 0.24);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(100deg, rgba(240, 68, 68, 0.07), transparent 62%);
+}
+
+.catalog-recommendations-grid {
+    grid-auto-columns: minmax(175px, 210px);
+}
+
+.catalog-recommendations-grid .catalog-personal-card img {
+    aspect-ratio: 3 / 4;
+}
+
+.catalog-personal-card__genres {
+    display: block;
+    min-height: 30px;
+    color: #d3ced3;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.catalog-personal-empty {
+    margin: 4px 0 8px;
+    color: #aaa6aa;
+    font-size: 13px;
+}
+
 .catalog-header h1 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: clamp(55px, 8vw, 105px);
@@ -1502,11 +1737,94 @@ footer {
     display: none;
 }
 
+.catalog-filters {
+    display: flex;
+    gap: 8px;
+    margin: -8px 0 24px;
+}
+
+.catalog-filter {
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 2px;
+    background: transparent;
+    color: #aaa;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.catalog-filter:hover,
+.catalog-filter.is-active {
+    border-color: #f04444;
+    color: #fff;
+}
+
+.catalog-filter.is-active {
+    background: rgba(240, 68, 68, 0.12);
+}
+
+.catalog-filter:focus-visible {
+    outline: 2px solid #f04444;
+    outline-offset: 2px;
+}
+
+.catalog-favorites-status {
+    margin-top: -6px;
+}
+
 .catalog-card {
     min-width: 0;
     color: white;
     text-decoration: none;
     transition: transform 0.4s ease;
+}
+
+.catalog-card[hidden] {
+    display: none;
+}
+
+.catalog-card--favoriteable {
+    position: relative;
+}
+
+.favorite-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    background: rgba(11, 11, 12, 0.82);
+    color: #d8d4d8;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.favorite-toggle:hover,
+.favorite-toggle:focus-visible {
+    color: white;
+    border-color: rgba(240, 68, 68, 0.7);
+    transform: scale(1.06);
+}
+
+.favorite-toggle.is-favorite {
+    color: #ff8585;
+    border-color: rgba(240, 68, 68, 0.68);
+    background: rgba(240, 68, 68, 0.18);
+}
+
+.favorite-toggle:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 .catalog-card:hover {
@@ -1902,6 +2220,37 @@ footer {
     .continue-button {
         min-height: 42px;
         padding: 9px 10px;
+    }
+
+    .username-form {
+        padding: 14px;
+    }
+
+    .username-form__controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-personal-section {
+        padding: 34px 6% 0;
+    }
+
+    .catalog-recommendations-section {
+        margin-top: 26px;
+        padding-top: 24px;
+        padding-bottom: 16px;
+    }
+
+    .catalog-personal-heading h2 {
+        font-size: 25px;
+    }
+
+    .catalog-horizontal-grid {
+        grid-auto-columns: minmax(220px, 78vw);
+        gap: 12px;
+    }
+
+    .catalog-recommendations-grid {
+        grid-auto-columns: minmax(160px, 48vw);
     }
 
     .discovery-section {

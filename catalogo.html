@@ -37,6 +37,23 @@
             <p class="hero-description">Elige un ánime y disfruta de su contenido.</p>
         </section>
 
+        <section id="catalog-continue-section" class="catalog-personal-section" aria-labelledby="catalog-continue-title" hidden>
+            <div class="catalog-personal-heading">
+                <p>PARA RETOMAR</p>
+                <h2 id="catalog-continue-title">Seguir viendo</h2>
+            </div>
+            <div id="catalog-continue-grid" class="catalog-horizontal-grid catalog-continue-grid"></div>
+        </section>
+
+        <section id="catalog-recommendations-section" class="catalog-personal-section catalog-recommendations-section" aria-labelledby="catalog-recommendations-title" hidden>
+            <div class="catalog-personal-heading">
+                <p>SELECCIÓN PERSONAL</p>
+                <h2 id="catalog-recommendations-title">Recomendados para ti</h2>
+            </div>
+            <div id="catalog-recommendations-grid" class="catalog-horizontal-grid catalog-recommendations-grid"></div>
+            <p id="catalog-recommendations-empty" class="catalog-personal-empty" role="status" hidden></p>
+        </section>
+
         <section class="videos-section" aria-labelledby="catalog-title">
             <div class="section-header">
                 <p>COLECCIÓN</p>
@@ -47,6 +64,11 @@
                 <span class="sr-only">Buscar anime</span>
                 <input id="anime-search" type="search" placeholder="Buscar anime..." autocomplete="off" aria-label="Buscar anime">
             </label>
+            <div class="catalog-filters" role="group" aria-label="Filtrar catálogo">
+                <button class="catalog-filter is-active" type="button" data-catalog-filter="all" aria-pressed="true">Todos</button>
+                <button class="catalog-filter" type="button" data-catalog-filter="favorites" aria-pressed="false">Favoritos</button>
+            </div>
+            <p id="catalog-favorites-status" class="catalog-search-empty catalog-favorites-status" role="status" hidden></p>
             <p id="anime-search-empty" class="catalog-search-empty" role="status" hidden>No se encontraron animes.</p>
 
             <div class="catalog-grid">

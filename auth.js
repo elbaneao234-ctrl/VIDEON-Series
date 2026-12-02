@@ -746,6 +746,8 @@ const VIDEON_AUTH = (() => {
           submitButton.disabled = true;
           submitButton.setAttribute('aria-busy', 'true');
         }
+        form.setAttribute('aria-busy', 'true');
+        modal.setAttribute('aria-busy', 'true');
         inputs.forEach((input) => { input.disabled = true; });
 
         const email = form.querySelector('#auth-email').value.trim();
@@ -758,6 +760,8 @@ const VIDEON_AUTH = (() => {
             submitButton.disabled = false;
             submitButton.removeAttribute('aria-busy');
           }
+          form.removeAttribute('aria-busy');
+          modal.removeAttribute('aria-busy');
           inputs.forEach((input) => { input.disabled = false; });
           alert('Debes introducir correo y contraseña.');
           return;
@@ -775,6 +779,8 @@ const VIDEON_AUTH = (() => {
             submitButton.disabled = false;
             submitButton.removeAttribute('aria-busy');
           }
+          form.removeAttribute('aria-busy');
+          modal.removeAttribute('aria-busy');
           inputs.forEach((input) => { input.disabled = false; });
         }
       });
@@ -864,6 +870,7 @@ const VIDEON_AUTH = (() => {
     const feedback = document.querySelector('[data-auth-feedback]');
 
     if (!client || !isSetupReady()) {
+      authSubmitting = false;
       if (feedback) {
         feedback.textContent = 'El acceso con Google no está disponible ahora.';
         feedback.hidden = false;
@@ -891,6 +898,11 @@ const VIDEON_AUTH = (() => {
       if (error) {
         throw error;
       }
+      authSubmitting = false;
+      button.disabled = false;
+      button.textContent = originalText;
+      button.disabled = false;
+      button.textContent = originalText;
     } catch {
       authSubmitting = false;
       console.warn('No se pudo iniciar sesión con Google.');

@@ -68,6 +68,127 @@ const VIDEON_DB = (() => {
     return getOwnProfile(expectedUserId, expectedGeneration);
   };
 
+  const getFavorites = async (expectedUserId, expectedGeneration) => {
+    const client = getClient();
+    const auth = window.VIDEON_AUTH;
+
+    if (!client || !auth || !auth.isSetupReady()) {
+      throw createProfileError('FAVORITES_SETUP_ERROR', 'Supabase no está disponible para cargar los favoritos.');
+    }
+
+    if (!expectedUserId || !Number.isFinite(Number(expectedGeneration))) {
+      throw createProfileError('FAVORITES_IDENTITY_REQUIRED', 'Se requiere una identidad de sesión para cargar favoritos.');
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió antes de cargar los favoritos.');
+    }
+
+    const user = await auth.getCurrentUser();
+    if (!user || user.id !== expectedUserId || !isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión actual no corresponde a los favoritos solicitados.');
+    }
+
+    const { data, error } = await client
+      .from('favorites')
+      .select('anime_id, created_at')
+      .eq('user_id', expectedUserId)
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      throw error;
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió mientras se cargaban los favoritos.');
+    }
+
+    return data || [];
+  };
+
+  const addFavorite = async (animeId, expectedUserId, expectedGeneration) => {
+    const normalizedAnimeId = String(animeId || '').trim();
+
+    if (!/^[a-z0-9_-]{1,80}$/.test(normalizedAnimeId)) {
+      throw createProfileError('FAVORITE_INVALID', 'El identificador del anime no es válido.');
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió antes de guardar el favorito.');
+    }
+
+    const auth = window.VIDEON_AUTH;
+    const user = await auth?.getCurrentUser();
+    if (!user || user.id !== expectedUserId || !isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión actual no corresponde al favorito solicitado.');
+    }
+
+    const client = getClient();
+    const { data, error } = await client
+      .from('favorites')
+      .insert({ user_id: expectedUserId, anime_id: normalizedAnimeId })
+      .select('anime_id, created_at')
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió mientras se guardaba el favorito.');
+    }
+
+    return data;
+  };
+
+  const removeFavorite = async (animeId, expectedUserId, expectedGeneration) => {
+    const normalizedAnimeId = String(animeId || '').trim();
+
+    if (!/^[a-z0-9_-]{1,80}$/.test(normalizedAnimeId)) {
+      throw createProfileError('FAVORITE_INVALID', 'El identificador del anime no es válido.');
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió antes de quitar el favorito.');
+    }
+
+    const auth = window.VIDEON_AUTH;
+    const user = await auth?.getCurrentUser();
+    if (!user || user.id !== expectedUserId || !isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión actual no corresponde al favorito solicitado.');
+    }
+
+    const client = getClient();
+    const { error } = await client
+      .from('favorites')
+      .delete()
+      .eq('user_id', expectedUserId)
+      .eq('anime_id', normalizedAnimeId);
+
+    if (error) {
+      throw error;
+    }
+
+    if (!isExpectedSession(expectedUserId, expectedGeneration)) {
+      throw createProfileError('FAVORITES_SESSION_CHANGED', 'La sesión cambió mientras se quitaba el favorito.');
+    }
+
+    return true;
+  };
+
+  const toggleFavorite = async (animeId, expectedUserId, expectedGeneration) => {
+    const favorites = await getFavorites(expectedUserId, expectedGeneration);
+    const exists = favorites.some((favorite) => favorite.anime_id === animeId);
+
+    if (exists) {
+      await removeFavorite(animeId, expectedUserId, expectedGeneration);
+      return false;
+    }
+
+    await addFavorite(animeId, expectedUserId, expectedGeneration);
+    return true;
+  };
+
   const updateUsername = async (username, expectedUserId, expectedGeneration) => {
     const normalizedUsername = String(username || '').trim();
 
@@ -185,7 +306,15 @@ const VIDEON_DB = (() => {
     }
 
     console.log('[VIDEON PROGRESS] guardado correctamente');
-    return data?.[0] || null;
+    const savedProgress = data?.[0] || null;
+    const sessionIdentity = window.VIDEON_AUTH?.getSessionIdentity?.();
+    const sameOwner = sessionIdentity?.userId === expectedUserId
+      && (expectedGeneration === undefined
+        || Number(sessionIdentity.generation) === Number(expectedGeneration));
+    if (savedProgress && sameOwner) {
+      window.dispatchEvent(new Event('videon:progress-updated'));
+    }
+    return savedProgress;
   };
 
   const getProgress = async () => {
@@ -381,6 +510,10 @@ const VIDEON_DB = (() => {
   const api = {
     ensureProfile,
     getOwnProfile,
+    getFavorites,
+    addFavorite,
+    removeFavorite,
+    toggleFavorite,
     updateUsername,
     upsertProgress,
     getProgress,

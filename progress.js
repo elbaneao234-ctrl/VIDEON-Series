@@ -1450,6 +1450,120 @@ const VIDEON_PROGRESS = (() => {
     `;
 
     container.querySelector('[data-profile-username]').textContent = profile.username || 'Completa tu perfil';
+
+    const usernameForm = document.createElement('form');
+    usernameForm.className = 'username-form';
+
+    const usernameLabel = document.createElement('label');
+    usernameLabel.className = 'mini-label';
+    usernameLabel.htmlFor = 'account-username-input';
+    usernameLabel.textContent = 'Cambiar nombre de usuario';
+
+    const usernameControls = document.createElement('div');
+    usernameControls.className = 'username-form__controls';
+
+    const usernameInput = document.createElement('input');
+    usernameInput.id = 'account-username-input';
+    usernameInput.name = 'username';
+    usernameInput.type = 'text';
+    usernameInput.autocomplete = 'username';
+    usernameInput.minLength = 3;
+    usernameInput.maxLength = 20;
+    usernameInput.pattern = '[A-Za-z0-9_]{3,20}';
+    usernameInput.required = true;
+    usernameInput.setAttribute('aria-describedby', 'profile-username-help profile-username-feedback');
+    usernameInput.placeholder = 'Nuevo nombre';
+
+    const usernameButton = document.createElement('button');
+    usernameButton.className = 'continue-button username-form__submit';
+    usernameButton.type = 'submit';
+    usernameButton.textContent = 'Guardar';
+
+    usernameControls.append(usernameInput, usernameButton);
+
+    const usernameHelp = document.createElement('small');
+    usernameHelp.id = 'profile-username-help';
+    usernameHelp.className = 'username-form__help';
+    usernameHelp.textContent = 'De 3 a 20 caracteres: letras, números o guion bajo.';
+
+    const usernameFeedback = document.createElement('p');
+    usernameFeedback.id = 'profile-username-feedback';
+    usernameFeedback.className = 'username-form__feedback';
+    usernameFeedback.setAttribute('role', 'status');
+    usernameFeedback.setAttribute('aria-live', 'polite');
+
+    usernameInput.addEventListener('invalid', () => {
+      usernameFeedback.textContent = 'El nombre no cumple el formato permitido.';
+    });
+    usernameInput.addEventListener('input', () => {
+      usernameInput.setCustomValidity('');
+      usernameFeedback.textContent = '';
+    });
+
+    usernameForm.append(usernameLabel, usernameControls, usernameHelp, usernameFeedback);
+    container.appendChild(usernameForm);
+
+    let isSavingUsername = false;
+    usernameForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (isSavingUsername) {
+        return;
+      }
+
+      const newUsername = usernameInput.value.trim();
+      if (!/^[A-Za-z0-9_]{3,20}$/.test(newUsername)) {
+        usernameInput.setCustomValidity('Usa de 3 a 20 caracteres: letras, números o guion bajo.');
+        usernameInput.reportValidity();
+        usernameFeedback.textContent = 'El nombre no cumple el formato permitido.';
+        return;
+      }
+      usernameInput.setCustomValidity('');
+
+      if (newUsername === profile.username) {
+        usernameFeedback.textContent = 'Ese ya es tu nombre de usuario actual.';
+        return;
+      }
+
+      isSavingUsername = true;
+      usernameButton.disabled = true;
+      usernameInput.disabled = true;
+      usernameFeedback.textContent = 'Guardando nombre de usuario…';
+
+      try {
+        const updatedProfile = await client.updateUsername(
+          newUsername,
+          owner.userId,
+          owner.sessionGeneration
+        );
+        if (!isIdentityCurrent(owner)) {
+          return;
+        }
+
+        profile.username = updatedProfile.username;
+        container.querySelector('[data-profile-username]').textContent = updatedProfile.username;
+        usernameInput.value = '';
+        usernameFeedback.textContent = 'Nombre de usuario actualizado.';
+      } catch (error) {
+        if (!isIdentityCurrent(owner)) {
+          return;
+        }
+
+        if (error?.code === '23505') {
+          usernameFeedback.textContent = 'Ese nombre de usuario ya está en uso. Elige otro.';
+        } else if (error?.code === 'USERNAME_INVALID') {
+          usernameFeedback.textContent = 'El nombre no cumple el formato permitido.';
+        } else if (error?.code === 'PROFILE_SESSION_CHANGED') {
+          usernameFeedback.textContent = 'La sesión cambió. Vuelve a intentarlo.';
+        } else {
+          usernameFeedback.textContent = 'No se pudo actualizar el nombre. Inténtalo de nuevo.';
+        }
+      } finally {
+        isSavingUsername = false;
+        usernameButton.disabled = false;
+        usernameInput.disabled = false;
+      }
+    });
+
   };
 
   document.addEventListener('DOMContentLoaded', async () => {
