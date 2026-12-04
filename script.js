@@ -2747,6 +2747,40 @@ const fireforceSeason2Episodes = [
     'iframe'
 ]);
 
+const fireforceSeason3Episodes = [
+    ['https://mega.nz/embed/pXNmxIia#_JizmzfhhrIquHYtDXgRnpwJYY913x6tKoF1cT6v_WQ', 'Episodio 1', 'Convicción', 'https://m.media-amazon.com/images/M/MV5BOGIyNWQ2YjctMzc4NC00MzQzLTgxZmUtYWM3MzY5NTI5YjdiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/zvo3hDjT#U4d1X_QBvGD52FcuXTZF_wmgWtvBuY34fmk54XR-Em4', 'Episodio 2', 'Cautivo', 'https://m.media-amazon.com/images/M/MV5BYTYwZWViNmQtNWZjMC00NTdmLWI4ZGMtMmJhNGRjMDVjYWZmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/xHUXCbJB#5bGMDTy7KBkJeeZHB6gAQIsDeTTrG6JSVBHTgG1GI1Q', 'Episodio 3', 'Avatar de fuego', 'https://m.media-amazon.com/images/M/MV5BZGUxZDYxMzgtNThkYi00MDY0LTllNzgtMzQ0MGEyYWQ0M2E4XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/I1RgRRpT#EqEsB1td7p_tMiPEirTWIDZKAJTEZH37wPgCHqcqgz4', 'Episodio 4', 'El secreto del oro', 'https://m.media-amazon.com/images/M/MV5BNGFmODg5NTgtMmI1Zi00NTkyLWFlNjMtNDg0MTZlYWQyOWE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=Rjhua1YyMTkzcXpKdTR2elB5MFl3bVVIbjBEOFBxYUtJZHBMN0FscjJJQ0FrRzBtSXVIRHRFQWZoZ0g3d280NGYwbXBmVjA0QmprSUxHUWFscHhkUUhoc1VnMXY0b09uWThTWnRMQno2a3M9OjqKMq5JzivDJp.ePCXLq0H.&t=102f33021526c6f4dee88ffe787955f6&op=NjI5ODQ=', 'Episodio 5', 'Encuentro con un antiguo enemigo', 'https://m.media-amazon.com/images/M/MV5BMmRmMDg4MTMtZTgwNy00ODM1LWFiNTItNGE2NzlhYWUzZmQ2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=OHVkUGZ3TVFKRlJ4Sy9oZzlFS014SjFnVjRrRG5jczE2VGFLMnk4bHBqSjJSVGVyVkNIdUtSUTd1cE5QZ0tBRzVFNWs3KytTZllUejluSThTdjFrWHNFVWNlYy9xbmY0aExNSXRGWVAwQzA9OjrEm1x_Tr7.AyUAToTAbKlh&t=edbc10213cdc603cd1cd872babd04a5a&op=NjMwNzY=', 'Episodio 6', 'El resultado de una plegaria', 'https://m.media-amazon.com/images/M/MV5BMzQ5YTAwMmUtNTI4Yi00MjlmLWIxNDQtYzgwYTI3MWQzOWI2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/GQFD1Q6T#QVpEy46r-gsrz0Ku6zyI7ep8-bAIEDkVUEWc9rx_Aq0', 'Episodio 7', 'La verdad durmiente', 'https://m.media-amazon.com/images/M/MV5BZWMyMDFjN2UtNjU5NC00NzU4LTk2NDAtZWI0OTU2NWVjMmQxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/btJXGAIR#FaAKc5epqVIdSeZt-bAgLL9ySGBHwIVir7vsWWchYlw', 'Episodio 8', 'La virgen oscura', 'https://m.media-amazon.com/images/M/MV5BMzY5YWE3NGYtMTkxZC00ZTNjLWIzYTgtMzViNTYyOTc5OTVmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/kA5QSYjL#HlJbXcXN7dojN0QFKAPHsa3fFWZsSo_hTTWLoMx37GE', 'Episodio 9', 'Renace la espada sagrada', 'https://m.media-amazon.com/images/M/MV5BYjEwYmFkMTUtMjQzYS00YTYwLThjZDYtMWE3MDc2MjJiYzU2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=anpnYVljN3d4c3g3MFFidkhWRVNDRkkyWGVoekQxS2g5VWhqcUpQN05aTkYvT2ltOXdNL3FNSDl0dklQSmkvL0FtRW9JQ1h4eHdvQkpTMndOa1doQ0VMSm8wOXA1V3l3Z1J2U0kreUQ4L3c9Ojo6G2eyonZCTpeubPErU9y6&t=b8468a80abd5c0c91d054e24dfb6908b&op=NjM0Mzc=', 'Episodio 10', 'Aparición', 'https://m.media-amazon.com/images/M/MV5BYzFlYTk0OTEtMWZiNC00OWNmLTkyZWQtYzNkOTBhMzM2NTU3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/J1ZQFZQb#HK8quvN6nlEgN5kl-gGd1sDfaYyM3347CgQs7no_eRw', 'Episodio 11', 'Frente monstruoso', 'https://m.media-amazon.com/images/M/MV5BMzE5OTA4OWQtOGEyOS00ZDk4LTk5NTQtMDQwNTVlMTNmNWVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=M2FOWFhlSWJpMkRQN1Y3UHVOYXBZS0puM241WHlZNzFpamtlKys0c1Q0Vmpta3R1Qlg0MW5GdVUvdW9Va1VYUHhkT0RCTGVZMDZPYkpmSzBjOTFtM1g4L0tENjZmdGZuS0EzdGdYQVhwclU9OjqvkL0ethGiHtGuxm5Q8gxJ&t=32f3304c6a06c7ef9111eb853bd1ef3c&op=NjM1ODM=', 'Episodio 12', 'Demencia vetusta', 'https://m.media-amazon.com/images/M/MV5BNzgzMGU3YzItYzBhYS00MmI4LTg5N2YtNjg4MTQwOThmZjI2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=RCtkM056cWE5RlZ1L0gxZnhHRk1BK05Cd1piZFcvMTFmcmtLeWNvTm9TZnMwS3NFYW52V3N2Z2hZSFRwR2YyS0tia0xCV1UxUTFwTTdDL2RZZ1VsTzhvM1U0eWFzUUltSTJaS0VOVWpsWXM9OjoDmz14SC6xEVXSdYn1BMkW&t=66018c25c879dc4cd822bcebf3bcc20a&op=NzA3NDY=', 'Episodio 13', 'Inconscientemente', 'https://m.media-amazon.com/images/M/MV5BZDA5M2M4NzAtMjM3Yy00MTJhLWE2ZTktNDcxNDVkMzlkNTM3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'], 
+	['https://jkanime.net/jkplayer/um?e=Vkpta1pkVXVpOUdrbmp3NGNkNkZ0ZG9XRnBMOXN6MFJ1M1dJTHR0L0RZY3lNQTlzaFdmVldMZFZtSFk3WGRaenA1K0tBQTZ1NUtHOW5lL0tvSkJjNTdCRXVidXBubjRrT05vRmtqUVEwWkk9OjoO38RcJaeRxklvGqbvt.BX&t=eb9fb7849dad37606de16c450d1def37&op=NzA4NDI=', 'Episodio 14', 'Con el sol a la espalda', 'https://m.media-amazon.com/images/M/MV5BNGJlZGUzYTYtNzE1MS00OWMyLThiNDctMjA2NGEzZWQ3ODc2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=dUI3SjNBRVY3ZE1BbUU3RmlCWHg4K2FyOVhLRk52NzlnWWQxYTRuZnVKOVErQkkxaDhUaTVLSzBJRlVwbE4vVENqOFh4Z1BhM21DZlFKb1ZSeWJJUDRFYzRHK3RKUEw5VkNZQnl1VjI0MGs9OjpJTFpNm6cbtbvoesTA8f0V&t=b38e95f866c32783b1d5408d85d3fbc4&op=NzA5ODg=', 'Episodio 15', 'Parto', 'https://m.media-amazon.com/images/M/MV5BODFiMTA3NTktMzA3MS00ODFmLTg1ZjMtMDFlMWRkZGEyMGEwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=dTRKMWJOV3Jqd1hPVlhTbGxLek1GTVk2eHVObjVoUVdHR1hZL2NvcVZ2YkFGOCtWc2w5VjFSWGQ2NEU3L3ZuUS9kZHdOQXIwVXYzZTc0eURxVkU0dE5HS2Z2MHNJMmhlNXhXdUV1K2Q5QTg9OjoxeJjiMf2DZPXsximRs22Z&t=754d3baac4c04883e73ecfe43099d6b1&op=NzExMTQ=', 'Episodio 16', 'Salvador', 'https://m.media-amazon.com/images/M/MV5BMjRjODkxYTAtMjljNy00YmY1LThjODgtMWI2ZGVmOGU4Nzc3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=VmpWekJxcnVRNkVVdmdGVmRtakg1dXRFdVVVaFlPSWRBWm90OTk0WTBVYWFwUkUxcUFUQkRjVWhBTDJkcFpPem5xRmhsSURkVXVESHhsVWt4c1FUMlVLZk8xOFN2WlFUSVNjZU0zMDU0aU09Ojr_rc5Xqu9vIHRCklIoHpAX&t=c73b230f037f2ff41e1118d1ef970745&op=NzEzNjM=', 'Episodio 17', 'En el centro del mundo', 'https://m.media-amazon.com/images/M/MV5BYjY5NjgzNzgtNmI5Ny00ZTIwLWIwYWYtZmQyMGIwZWQ3NjY5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=bk9tRGhTSTJXOW0zTlJQQnJ2aS9DQVAraWlnN2hrbGFvWVZXdjZNWWd2d1J0Ui9nNWkybndLa3VTV2ZURFZ2YS9YbGZqS09lUlF3RjlyU1FReTlnTXVHNFBkUkorM0lwVWhzQzNDU3hmd289Ojq8upmogGijUP4XxIygYNA4&t=19daa6659010e2c3781bd3957c13aa52&op=NzE0Nzk=', 'Episodio 18', 'El conjuro de la ruina', 'https://m.media-amazon.com/images/M/MV5BYTJhMzRkMjktZjE5OC00NzA3LTg3YmUtYjJjZmE2ZTZjMjZmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/6QlXySDB#S1ZlR3qsR0X-rQ2kU3-wCbKmmOUmjfzTm9D_LBFtOJg', 'Episodio 19', 'Los que se resisten', 'https://m.media-amazon.com/images/M/MV5BYjFkNTBmOTktOWFlMy00NmQ1LTg3YzgtZTY4NmRlZGJkMDQ5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/ypoylTyZ#0VvmED1H82zdcDVUzXy4ryHPziNzjjuj1l-ghWJq900', 'Episodio 20', 'La ubicación de la esperanza', 'https://m.media-amazon.com/images/M/MV5BMjA5NzQyZGItNzk0MS00NmM1LTk5ZjYtZTY2MTdlMDIyZThmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=VUNabCtmNTM1NWVhTFBZZTBiNFpzQ2dqWXpiOUFCdHQ0REJiK0RPUUJ4ekI0U0NzeXprcDRHUDBDS21CNWdkYnJmMEhlbTVSK3ZhOFFpYU5vTmVMUllRaUhQK0pBOU9IL0NCNWl0ZHlpVUE9OjqMgfRbth1YrQnLXXWF3sKd&t=43c45f19bbf5a60c90aa65bc4f8310fe&op=NzE5NTY=', 'Episodio 21', 'Dragón y caballero, exultantes', 'https://m.media-amazon.com/images/M/MV5BYmE4MGFlZDctMjBmZi00MGY0LWI1YzQtNzkzNTgxMzBjZmY5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=cUJSTjh1cjYzbHZ0bURyRFVvclRPc3dTVkEwNDhISlNJYXFzZ09CYjZCSDBTSVdxNm5JUVU4YWQxd0ZWYlA2ZjYwcmpxOW14Y0trb1BvUWxWUkpMYWpENlk4NzlGY0RLc3ZtTFYxbFVVTWc9OjqGRrxJZPhr5hK5A.swSVwT&t=75c535f7974beb8be5c03415318a1046&op=NzIwODM=', 'Episodio 22', 'El retorno del héroe', 'https://m.media-amazon.com/images/M/MV5BYjg2MzQ1MGQtYWM3MC00NTk0LWE5OGItMTA4MmQ4OWZjNjUzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=N29ieUorTVI0dWcwdWVjbm1uWWtnNjMwTVUyQ1BnUjJvMzhUM2djM2lPbjBBOW9UMTB0akQxK2Y1cXhPOTVrdld3aC9sZHdyZGNoTjJ3NlhKbE4ycVhjTEt6b2tXYTdHRStUSmdBaWVFWVU9OjryhodhX.vlRCFVGvVz.QR7&t=86fa062fd46e17e82928ce95d5cdbd8b&op=NzIxNzk=', 'Episodio 23', 'La Santa de la desesperación', 'https://m.media-amazon.com/images/M/MV5BZjY1MmVmYTktOWZiMS00NzVlLWEzNWItYWUyMTVlZTE5MjM2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=SEVJUGNpN1NjcGpvTkF2YXJKSmxMWU5rUXNkbk1HOHhTOU1NZnlVQWVneVBsUDIyd1AwczJiSitndzNIZ1NaZmVMMHNtc1lXNzQ5T2Jla2NwblRFZXhOVHJ0dmRpc0R5ZmRkMVdMdEZ6S0E9Ojo.1hNVi7KnCFIdIX3OLR3h&t=7f376e62a2ed8146e744c3fe69bce4ed&op=NzIyODM=', 'Episodio 24', 'Respuesta', 'https://m.media-amazon.com/images/M/MV5BMmJmMmUzMmUtNzZkMS00MTc4LThmZDctOWU4ZjQyOTZlYjJiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/OiYD2I4Q#4gbAccO_IUsdiPqLw7kCdE3Kytt4-YzSPXQlGKDekXk', 'Episodio 25', 'La historia de héroe', 'https://m.media-amazon.com/images/M/MV5BNzEwNzYwOTItOTYwMS00OTEzLTg5ZGMtMGI5MmMyYzRkZGFhXkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
 const chihiroSeason1Episodes = [
     ['https://mega.nz/embed/HloDWJBC#Wic3Cnkg26Bhu_60z8GWmilSkJiQKFiCp4xHIGnBcfg', 'Episodio 1', 'El viaje de Chihiro']
 ].map(([url, title, description], index) => [
@@ -3395,7 +3429,7 @@ const tokyorevengersSeason2Episodes = [
     ['https://mega.nz/embed/teE3xahL#iAkuxmPeGRDfJ8g2RleFKcSJrAeQ_WPbQgmooohsSrU', 'Episodio 13', 'Cuando llueve, llovizna']
 ].map(([url, title, description], index) => [
     url,
-    `Episodio ${index + 1}`,
+    title,
     description,
     `img/TokyoRevengers/Portada-Tmp2-Cap${index + 1}-TokyoRevengers.jpg`,
     'iframe'
@@ -3417,23 +3451,28 @@ const tokyorevengersSeason3Episodes = [
     ['https://mega.nz/embed/gucAgC6Q#XLvv7syyG5j-iOCOFjgaCwbx7d3SK-gK8CFApvnM8uQ', 'Episodio 13', 'Cumplir su destino']
 ].map(([url, title, description], index) => [
     url,
-    `Episodio ${index + 1}`,
+    title,
     description,
     `img/TokyoRevengers/Portada-Tmp3-Cap${index + 1}-TokyoRevengers.jpg`,
     'iframe'
 ]);
 
 const tokyorevengersSeason4Episodes = [
-    ['https://mega.nz/embed/HK5gFCgS#tAFI8fPWetg177p4DYl5A0smfpHPeGi7g3XgQO4Ybok', 'Episodio 1', 'Ruptura'],
-    ['https://jkanime.net/jkplayer/um?e=cjZib21VWllEemJTR0JGQ24zdmhUS0dOejNlcXpvZEJQWnNiYkV6S1V5czFtdWYxdTJsbU1CN1hURXdOaFFlc1FpQXNFa21uZ0RUZDl1T3EzdWVVUGtHMmd5c1YxMUlTU0hCcWg1REgyejg9OjoY0LcsLRYobmfXfBx5k_XW&t=b8e9b180932efe4e6ee14ca880a167e0&op=Nzg0NTA=', 'Episodio 2', 'Un enfrentamiento inevitable'],
-    ['https://mega.nz/embed/1BwXFTCI#qdcAcLxFgp0MpEsSox68QD6Oh1DE0XzaGa_4QkD9VPk', 'Episodio 3', 'Choque de titanes'],
-    ['https://mega.nz/embed/52sCEBBY#vIFGy-TEAb0ftEpb8sVq4t0liPxM_8GAwRjlrc2IR2M', 'Episodio 4', 'Échame una mano'],
-	['https://mega.nz/embed/z65xyAAb#KwuTNwdvpWuVBrcyxMInwxpeQRGw2xTjJhAqFfzyYPk', 'Episodio 5', 'Periodo Turbulento'],
-].map(([url, title, description], index) => [
+    ['https://mega.nz/embed/HK5gFCgS#tAFI8fPWetg177p4DYl5A0smfpHPeGi7g3XgQO4Ybok', 'Episodio 1', 'Ruptura', 'https://m.media-amazon.com/images/M/MV5BMzY5YWE1ZWYtODJhNC00OWE4LWIxMjgtNDBjZDE5MzllY2NiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=cjZib21VWllEemJTR0JGQ24zdmhUS0dOejNlcXpvZEJQWnNiYkV6S1V5czFtdWYxdTJsbU1CN1hURXdOaFFlc1FpQXNFa21uZ0RUZDl1T3EzdWVVUGtHMmd5c1YxMUlTU0hCcWg1REgyejg9OjoY0LcsLRYobmfXfBx5k_XW&t=b8e9b180932efe4e6ee14ca880a167e0&op=Nzg0NTA=', 'Episodio 2', 'Un enfrentamiento inevitable', 'https://m.media-amazon.com/images/M/MV5BZjY5ZTc3NWItODJiMS00MmEzLWIyYTAtMmZhNjAzZjQxYjY0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/1BwXFTCI#qdcAcLxFgp0MpEsSox68QD6Oh1DE0XzaGa_4QkD9VPk', 'Episodio 3', 'Choque de titanes', 'https://m.media-amazon.com/images/M/MV5BZDcwYjFhYWYtOTVkMi00YjljLWI2N2EtNGY0N2E5M2Q2ZDY2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/52sCEBBY#vIFGy-TEAb0ftEpb8sVq4t0liPxM_8GAwRjlrc2IR2M', 'Episodio 4', 'Échame una mano', 'https://m.media-amazon.com/images/M/MV5BOWNjMzUzNzItZmYwOS00NzU4LTk0MTQtNDRmOWE1MTliMzE2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+	['https://mega.nz/embed/z65xyAAb#KwuTNwdvpWuVBrcyxMInwxpeQRGw2xTjJhAqFfzyYPk', 'Episodio 5', 'Periodo Turbulento', 'https://m.media-amazon.com/images/M/MV5BMzc0YjY1YzUtYTA5Ni00YTVmLTlkZDYtY2EzYmNjZTExOTYyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8jogELrL#je84N30UIuzDH5uNphSkfj_Tg-TvJmUJdrbY2DA3D1U', 'Episodio 6', 'Muestra su color', 'https://m.media-amazon.com/images/M/MV5BMGZjNzU4NWMtZmQ1Ny00ZWJiLWFhYmItZTk0MGEwMTQ1MzM0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4A91ka4T#inxuwZjOcuFMnu_XuEGmhn_hpNQbokCal9jVA9yEQxE', 'Episodio 7', 'Una sensación de presentimiento', 'https://m.media-amazon.com/images/M/MV5BZDg0YjVlOGYtYTAyYi00NWIzLWIzYzctN2UwMTY0ZTYyNjFkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/XpYkwD6B#yS76KJK2AKjuNvzxnFmFvE6iQT5BW-fI7HcWioeobhY', 'Episodio 8', 'Devuelve', 'https://m.media-amazon.com/images/M/MV5BOTliZTdmYmItYTg3ZC00NjhjLWI5ZDItZDIwYTZhMTE4MzQ0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/aHIW0LSQ#CmBf3ITwDVDQZtKxgqA9QgmRBw9skjqUUvBsjr2uXGk', 'Episodio 9', 'Gangster', 'https://m.media-amazon.com/images/M/MV5BM2YzMWRlZjYtMzNjOS00Nzk5LWFjZTctOTQ1MmVlMjE4YmJiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+	['https://mega.nz/embed/DeIBkYxB#RL6UR7TrzXYIcN127s_HneWIYTsH6c7EOY2XPvIWM30', 'Episodio 10', 'Escalofriante', 'https://m.media-amazon.com/images/M/MV5BNGU3YzdhMWEtMGRkMC00MzY2LThkOGEtMDFmZDE0NGQxYzFjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+].map(([url, title, description, image]) => [
     url,
-    `Episodio ${index + 1}`,
+    title,
     description,
-    `img/TokyoRevengers/Portada-Tmp4-Cap${index + 1}-TokyoRevengers.jpg`,
+    image,
     'iframe'
 ]);
 
@@ -5220,7 +5259,104 @@ const jojosSeason7Episodes = [
     ['https://mega.nz/embed/zzQC0Z5Z#E4RgmsMMNvka4eGLprk7P0DEJ_YoSyGeTEF2jhLVIOQ', 'Episodio 7', 'Tusk, parte 1', 'https://m.media-amazon.com/images/M/MV5BZmU1NGRkNjgtMmFjOC00YTEyLTkxZWItMDYyYTJiN2MzNmVlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/lv4lRaJQ#mSt9rCWolN1UmfJ4NqgJwWHVOKZNv3zrw9AnWEJU6bA', 'Episodio 8', 'Tusk, parte 2', 'https://m.media-amazon.com/images/M/MV5BY2RmMzlmMWQtOGMxYS00NGVhLWE4YmYtMmQzNTY3NzZmOGJiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/IIt3UTjD#l33YzOdjIJVaukIaAYqGFSL3OIyNu1ngU907WxNQyDs', 'Episodio 9', 'Frightening Monsters, parte 1', 'https://m.media-amazon.com/images/M/MV5BOTUwZjE1OGUtNTJjMC00NjMwLWE5MmUtZmU5OTMyZDU5ZTNkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
-    ['https://mega.nz/embed/HlQC1aBQ#7DZn-gXNW71WIiAG8YdTseewEFmPQwyQbhEi7gMeTSA', 'Episodio 10', 'Frightening Monsters, parte 2', 'https://m.media-amazon.com/images/M/MV5BNzcxOWU1YTMtMTRmZi00Y2ZjLWJjOTUtNDk4OGFlYTlhZDg5XkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+    ['https://mega.nz/embed/HlQC1aBQ#7DZn-gXNW71WIiAG8YdTseewEFmPQwyQbhEi7gMeTSA', 'Episodio 10', 'Frightening Monsters, parte 2', 'https://m.media-amazon.com/images/M/MV5BNzcxOWU1YTMtMTRmZi00Y2ZjLWJjOTUtNDk4OGFlYTlhZDg5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/nCJXHYCD#lDLkAhnPq2ArYf9glBeXiqZQ7Kw5pYkndNxN3tIyFxY', 'Episodio 11', 'Frightening Monsters, parte 3', 'https://m.media-amazon.com/images/M/MV5BNjI3ODYyZjYtODNiYi00OTllLWEzNzctZDdmYTM5NGRkOTAyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/2HInUKzK#zwfDUSv58x4AgzPUaPszO0IXtUFvkJT_mGMXcsz6m1s', 'Episodio 12', 'La Meta De La 3.ª Etapa: Cañon City', 'https://m.media-amazon.com/images/M/MV5BYjU4YjFiNDItYWI3Zi00MjRiLTgyZjYtZTZhNWFjY2Q5MGQ0XkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const steinsSeason1Episodes = [
+    ['https://mega.nz/embed/V6lS2ZYL#xl7W8KDqdEBB_WfZ1KrVrbGIlL2O4zZkbHP8rHXUTPI', 'Episodio 1', 'Prólogo del principio y el fin', 'https://m.media-amazon.com/images/M/MV5BMmY4NjhkZjItZDhjZC00MDY3LTkyZTMtYjVlZTFlYTE4NzYxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/FvFFzSQR#tG9wz6RFDdI395hXHtKIbHFZWSprXuiqF16EtbZG2n8', 'Episodio 2', 'Paranoia de viajes en el tiempo', 'https://m.media-amazon.com/images/M/MV5BNjM5ZTMzNTAtNmQwNi00ODlmLThlNzgtZjJjM2U2M2Y0OWEzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/821FUIgb#T9jb6Lp7HUcsZfp7MsNLUcHY6oTvWI9JC5VmUsDnGAQ', 'Episodio 3', 'Paranoia de procesos paralelos', 'https://m.media-amazon.com/images/M/MV5BOWQ5MGI5ZmItMmIxMi00Mzc4LTlkOTMtNzk0Njk1OGVmNWRhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/1jtVCSaD#YqFQ38dRm2bL0vi0DwKARabNP1lBJmvFWC2_nuXPP6M', 'Episodio 4', 'Encuentro de fluctuaciones abstractas', 'https://m.media-amazon.com/images/M/MV5BMWRlYTQ1MjEtZDBiZi00OGJmLThlNGQtYTMwZTQxNWQ3MGM1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/YiNykARD#uMo-wLLBpezE-UyDrTTt3hevgLvLBcPO3E82z9jX2H0', 'Episodio 5', 'Encuentro de cargas eléctricas en conflicto', 'https://m.media-amazon.com/images/M/MV5BN2VlNmJlOTEtODg5ZS00NzAyLWEwY2UtNWI3MjIxZDczNDFmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/c68GFS7J#dLHwMK6FmiAg5SNV9LdZ2BpHq68Red0ZQTlb2QNJoZw', 'Episodio 6', 'Divergencia del efecto mariposa', 'https://m.media-amazon.com/images/M/MV5BY2NmMzA5ZmItM2M5OS00NmVkLTllYjctZjlhMTczZDNkNTk0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/RiUHVTSB#5c5qz8zsEUBpCLZIXMlPwGkR-OF5-lHifxPHc1-LDkY', 'Episodio 7', 'Divergencia de la singularidad', 'https://m.media-amazon.com/images/M/MV5BZDI4YTlhZmMtZGU0OC00ODAwLWIwYjctOGE4YmY2ZTVkZTExXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/xj8GUIgY#3vOy6kowubbO0MY1KWz9G9Pmc_3dS2R4AOqkSbkRT9M', 'Episodio 8', 'Homeoestasis de la teoría del caos', 'https://m.media-amazon.com/images/M/MV5BZjQxODU2OWItNjJiYy00MGE0LWJjNTUtYTgyM2EzM2MyMWEwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/A6lgRTpa#Dp4m71K_ZX1SuxQ9L9GwLakCh5rOLiCsUJTT_ifR_nc', 'Episodio 9', 'Homeostasis de ilusiones', 'https://m.media-amazon.com/images/M/MV5BNTliYmRkY2MtMWQ5Yy00NTJmLThjMmMtN2UyMzYxMTU2YjJhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/grMXmSpR#TdVeA0UfeFgi-NYa9n_I8hNm2lvx8WsEeE_4Yobjsq4', 'Episodio 10', 'Homeostasis de complementos', 'https://m.media-amazon.com/images/M/MV5BYmMyMDA3MTktZDRjZS00OGQwLTljNTQtZGFkNjVmYmQ5OWE2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/9j8GySgT#LC7UMs4dwsXvzVZ0pdL5q2EzXEFT8gd5qVvTWsn-QBo', 'Episodio 11', 'Dogma de las fronteras espacio-tiempo', 'https://m.media-amazon.com/images/M/MV5BN2FhYmRiNDQtZDU2ZS00ZDY0LWI5YzctYjQzODQ3ZjUzMDFhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/E3NhnQaa#u_sZSDbI2_zWOKjGxpIBnRsZJ77X-yEjJ2UnU-RBcII', 'Episodio 12', 'Dogma de límites estáticos', 'https://m.media-amazon.com/images/M/MV5BOTA3NGMzMmQtODViNi00NTUxLTgwYzEtYjlhMzliNDQyNGMwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Vnl3lSKQ#5s6kSUIFsTkqgS_zb5BEZ_IU1tLrDwLnyojNqIeNM8M', 'Episodio 13', 'Necrosis metafísica', 'https://m.media-amazon.com/images/M/MV5BZGFjOGMwN2UtYTM5OS00OGU0LWE3YzMtMDg5M2EzODM2NTVmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/pvd21aSA#kr501-3dm2-h7cpNPmooa7aP3IsjzdAAcAEdtMvo9Is', 'Episodio 14', 'Necrosis física', 'https://m.media-amazon.com/images/M/MV5BYmRkZDNmMGMtNWRlZi00M2QyLTkyYjctYmMwMzAyNWFmZjI2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Z78XQByK#p6n_o5lk0D_cu6U-Yaabo2mklC5SHXedFlNR9HLs5no', 'Episodio 15', 'Necrosis del eslabón perdido', 'https://m.media-amazon.com/images/M/MV5BMjlhYjE1YWQtZDQ3OC00Nzk2LWI3YzctMjg1YTM5Yzk4OWRlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/widg3JaR#fWVkeFcqrueyOuQb2anx8cMA4DqnhEYszR_Yos0lSWs', 'Episodio 16', 'Necrosis irreversible', 'https://m.media-amazon.com/images/M/MV5BYzZjOTk0M2EtMzFiZC00YTg4LTg2NzAtMWUzODk1YzA0ZTM3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/YitlVBpb#hZXKz28DZ4HHYqVtAicuAbq9mELTMIHAN0dhIFyDC-g', 'Episodio 17', 'Pretensión de distorsión compleja', 'https://m.media-amazon.com/images/M/MV5BY2M5MGNmN2UtOGQ1NS00MjU1LWEyNWUtODg5NGE4MGUwMmJkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/tiszHRIZ#-cFUkst5ufZ-ubROtTdRV40SCW6WNZggbZQrjkjom1Y', 'Episodio 18', 'Andrógino de autosemejanza', 'https://m.media-amazon.com/images/M/MV5BY2IwZDJhZjItNDQyYi00NDVlLWJlYzctYmEwMTQ0MmJkYzBkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/hqlSBYQL#xPfLieBzbMAYol_fVcm82NnZ5EZNf44ERCPRl_etnXg', 'Episodio 19', 'Apoptosis de cadena infinita', 'https://m.media-amazon.com/images/M/MV5BMTc4YWIyODYtMzAxYS00ZDNlLWJjZmQtZTliNzZiNDVjOGFmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/cvFRiYQJ#pJJyHk_LTCecXFSEpQVIAthYGSIgJSTC770JUYadHJQc', 'Episodio 20', 'Apoptosis de extinción', 'https://m.media-amazon.com/images/M/MV5BNjNkYTc4MzUtMjBjMS00MmZlLWE2OTUtNzg2NGVmMDhjODkyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/EuMRVZiL#fU04oiiIqT0Bk0LFPLYu4ZP-8zsMUekkVmwLjUN9rvQ', 'Episodio 21', 'Fundición de la paradoja', 'https://m.media-amazon.com/images/M/MV5BZjE5YWFjNjUtNmIzMS00YjJmLTliOWQtZDU3NjZmZmQ0MmYyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/oz0BUIrA#o-owkv13dFDhE1UegeldKtzPc2p21O5p9Ms-tY4gFR8', 'Episodio 22', 'Fundición de la comprensión existencial', 'https://m.media-amazon.com/images/M/MV5BY2M5MjQ4ZmMtNmM0ZS00ZWJhLWE1ZTEtNjU2ODM2NzliOTdjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/d3ERmAbD#sewyv-pe7QhI5g_v7uThgY2haG2woMLajHi-jylC2Eo', 'Episodio 23', 'Steins Gate en el límite', 'https://m.media-amazon.com/images/M/MV5BNTFiMjg0ZmEtYzBjMS00MmUzLTg0ZGItNTNlOWQ4NTU5Mjc3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/R7sBkT6Y#2WzVZhsisXF5TAooTvShRwLHVvTxLy49unJWtD96e0c', 'Episodio 24', 'Prólogo del fin y el principio', 'https://m.media-amazon.com/images/M/MV5BZGM0NGUwZWYtMzRkNi00NjE3LWI3YjYtNDUxY2RkMTU3YmE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const steinsOVA1Episodes = [
+    ['https://mega.nz/embed/cbNXSRxD#xhEGLtvjNey5dRcSL1rXzmHnvCwOZcHUmePY5uGNmeU', 'OVA 1', 'Egoistic Poriomania', 'https://m.media-amazon.com/images/M/MV5BYWY4YjE4YWMtOWEzZi00M2E4LThiOGItZjllMjNlODcxOGQ4XkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const steinsMovie1Episodes = [
+    ['https://mega.nz/embed/NLkw1A4b#CI782GKJNTunoBlFoSTA3wPEmH3jN74cBA_uOp1bZhM', 'Película 1', ' Load Region of Déjà Vu', 'https://m.media-amazon.com/images/M/MV5BMTMyNjRjOTUtZTM0OC00NjUwLTgzMzEtODZmZDNmZmRlZWU2XkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const steinsOVA2Episodes = [
+    ['https://mega.nz/embed/NGlmxRxL#DGGo41Of5T4eS_rVrC9FTwYREtchyoZOIrKC1cJj5ko', 'OVA 1', 'Episodio 23β (Divide by Zero)', 'https://m.media-amazon.com/images/M/MV5BNzk1N2VhY2MtZGM4Ni00NTY3LThkM2QtMzRhMjQ5ZWIwMzU5XkEyXkFqcGc@._V1_QL75_UX379_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const steinsSeason0Episodes = [
+    ['https://mega.nz/embed/dmsXzIDJ#uP2ATCIij86lQkJnIH0x5wUEm27LIjLjdtxj5MP6GtI', 'Episodio 1', 'Enlace perdido del Aniquilador: Cero Absoluto', 'https://m.media-amazon.com/images/M/MV5BNzIxMjk0YzUtZGU2Ni00NmM5LWI4ZGYtYzM0NzQ4MjZlZjRlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/96M31QbL#JH-KwrBZGZHyipgLlwOo2eFTp1TwQVkzF3lDjpR2lUY/AuthToken/M31QbL/JH-KwrBZGZHyipgLlwOo2eFTp1TwQVkzF3lDjpR2lUY/-11', 'Episodio 2', 'Epígrafe de la Curva Cerrada: Epígrafe Cerrado', 'https://m.media-amazon.com/images/M/MV5BOGQ5YmFmMGUtZTJhZS00ZmEyLTliZGItMjg0Y2YyMDUzNWZiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/UyUFQSyb#BydEOGq0JMRetOewda2pjQku-_szYd7pjugDtGIMrMc', 'Episodio 3', 'Protocolo del Evangelio bilateral: protocolo X-day', 'https://m.media-amazon.com/images/M/MV5BNjY0Nzg2ZTEtODFjNC00ZTgxLWFmYzUtNTc2ZmEyZjVkNjhhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/ZyMmGTJD#-Q6sv4jojXVGZPc0ByROlWHEVpS-1citW6mpD45UHM8', 'Episodio 4', 'La soledad del flujo lúgubre: una oveja perdida', 'https://m.media-amazon.com/images/M/MV5BMWI5MGUwMGQtMTk0MS00NjI2LWE3OTYtZjgyYmExZjQ2MjRmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/IjVGDKQC#7XhKaEvxCjo_TxgaUz8CCYKGSnAkznHFb1vqNbNEbt0', 'Episodio 5', 'La soledad del astigmatismo: Ovejas enredadas', 'https://m.media-amazon.com/images/M/MV5BZTEyNzJhNWUtZDQxZi00MTY5LWI2OGUtNDIyNWY3MzU5NzMzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/ou8QkCIR#xVRJt-Ft9dm1-hAL6eFmujK8htT0vDK4gIztuuhnevg', 'Episodio 6', 'Eclipse de orden Orbital: El Eclipse Orbital', 'https://m.media-amazon.com/images/M/MV5BOGFmMzljYmUtNjFjOS00NTRlLTllNzctMDgzOGEyMmM4YjJlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/12dUQTKD#R7to9h-3Q6l_tadg_1G_IKUg6tFBXlfwr5ZGLwu2fiU', 'Episodio 7', 'Eclipse de Transición Vibrónica: Transición Vibrónica', 'https://m.media-amazon.com/images/M/MV5BOGQwNTA2ZTMtNDk3Ny00YzNkLTg4MmMtZTZkOGExZTg2MTE2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/w7lmnYhZ#o7C4kw6QQ8owu4-bXjfvJBLk8U5L-gnZBVovijcSJMM', 'Episodio 8', 'Antinomia Dual: Dual Antinómico', 'https://m.media-amazon.com/images/M/MV5BZDliOWE2ZGMtZjQyNi00ZjM1LThiYjYtODIzNTNhMDdkNjE1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/dit22RZA#9d9PMPqi89GvPxLe7XC_0gH9C49ZAGDXmdR6apL2KJc', 'Episodio 9', 'Pandora de Eterno Retorno: Caja de Pandora', 'https://m.media-amazon.com/images/M/MV5BYmY3OTY5MDAtOWM0My00N2M4LThiN2QtNDhkNDJhOGIwYWY2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/h20hkZLC#GNsvqLBKEkSoaQbXrPzaI4BD58Plryj6HFjnLBWs2R0', 'Episodio 10', 'Pandora de existencia comprobable: Cubículo Prohibido', 'https://m.media-amazon.com/images/M/MV5BMTg1MzZjNzgtYTQ1NC00ZDNlLWJkMGMtYWE5NmQ0NmY3NTMxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/RjlVxKwa#ajnTRbanr6q-OV2z2c-s70o-umldBCZPDoPgarHhTQ0', 'Episodio 11', 'Pandora de existencia olvidada: Relicario Sellado', 'https://m.media-amazon.com/images/M/MV5BMTlmMmZiZDUtMzczMC00ZmUwLTkzMDEtM2NkNzZiODZiOTg5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/FzUijZiI#VieMbkZwv8Cyg9X_NTFnLJ7JvOWvM5OHW3FxLkqkfkw', 'Episodio 12', 'Mamá Oca de Recursión Mutua: Mamá Ganso Recursiva', 'https://m.media-amazon.com/images/M/MV5BZDZlZDE2Y2MtNDUxMS00OGUxLWJlMjctYzg2NTUyNmRlOTZhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Vit2wSrY#xc5Ws1vVYCB5MhpxtcXQq1YPvg__fWrlVz5Y1-qqY0Y', 'Episodio 13', 'Mamá Oca de la Difracción Recitativa: Difracción de Mamá Oca', 'https://m.media-amazon.com/images/M/MV5BOTJjNjRjYjAtN2ZhYS00ZWRlLWEwNzctYTFlOTk3YzkyNjY4XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/M21DAB6I#QjRBEO3AA_lXJE-GoBPD6D4TE5QrpyKXWw7I58WAgdQ', 'Episodio 14', 'Reconocimiento del Límite Elástico: Presagiar o Reconocer', 'https://m.media-amazon.com/images/M/MV5BNTQ4ZTE1NzQtMjBiZS00OGVmLWIyYjMtYWExMDMzZmViOGY1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/FyVCCCLQ#iEJg4tgI4J_KXPIO3ajHsbFDnmMLayqdEBEn8VbWAzI', 'Episodio 15', 'Reconocimiento de la Línea Asintótica: Reconocer la Asíntota', 'https://m.media-amazon.com/images/M/MV5BZWVmOTQ5OTQtNGZiNC00NDc5LTlkZjgtZjBlZjUyYzllMGYxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/orEwlCgA#q2B-Xyzk9Pwjjz9-GsdltNxAFeG1ag1ZdCOj8Xsjl_E', 'Episodio 16', 'Altair del Punto del Infinito: Vega y Altair', 'https://m.media-amazon.com/images/M/MV5BYzE4ODY0YWYtZTAyYS00NTRjLTk3ZjgtYjkwMTEyNjcxODFmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/pvNVDZpL#tQfVXKyS68j_zP0QHBO4Z_AScw2_aP8Yaswb_dIkZ58', 'Episodio 17', 'Altair del Plano Hiperbólico: la Pseudoesfera de Beltrami', 'https://m.media-amazon.com/images/M/MV5BY2IzZGM2N2MtM2ZjYy00NzVhLTlhYTItODgyMzE4NGRiYThlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/t7MCACyK#wOT8zkxjL7pOSngNV3P-0GRIbO1hhy7Gc5z-5xymlK4', 'Episodio 18', 'Altair de Simetría Traslacional: Simetría Traslacional', 'https://m.media-amazon.com/images/M/MV5BN2E4MWUwOGEtMWE3MC00NDU4LTlkMWUtNTEwMzdlYWI4YTQ3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4q8CGB7T#N4jNiZHYFf6VY-XoCBVmrAHFsnpnsSdsZnXVpQePDoA', 'Episodio 19', 'Altair de la Coordenada Cíclica: Máquina de Salto de Tiempo', 'https://m.media-amazon.com/images/M/MV5BOTU2MmJhMTMtOTM5YS00NzgzLWIxMmUtNjkxMThkZGQzNDJhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/djMlTIQD#Nghm-AgHrDm4x_O1_Bu7_ur6owLCDZqzOs2PBNuWi4g', 'Episodio 20', 'Renacimiento de la Promesa Inquebrantable: Renacimiento Prometido', 'https://m.media-amazon.com/images/M/MV5BMTgyZjczMjctN2QyYi00Nzc0LTg2NTktM2I5Y2RhNmIzNDBhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/kvFFmKQa#aN1mvPxMp05oP2DHUdgpXJG6OuIUYzZxAZJgv9sBadM', 'Episodio 21', 'Renacimiento de la Formación de Imágenes: El Retorno del Fénix', 'https://m.media-amazon.com/images/M/MV5BZDBjNWEwYmUtNDM0MS00M2Y2LTg5OTItZDc4YTdjZTUzMGU5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/l71kxZrT#_EeY71G4VbEt4Sq5fFPa-aIYV038jva0GTEx4NnQeqo', 'Episodio 22', 'Renacimiento de Proyección: Proyecto Amadeus', 'https://m.media-amazon.com/images/M/MV5BODgwMjEwMzYtZDg0Mi00ZDU5LTg0MjAtOWRjMTQyZGNiNmE3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4jcGSRoR#8YiVk_ZCEjt-rT8diVpK0Z9jzyky1OZ4rQlRoO5y9Y0', 'Episodio 23', 'Arclight del Punto del Infinito: Arclight del Cielo', 'https://m.media-amazon.com/images/M/MV5BMDBmNDEyODctZjVjNi00NDY5LThkYzAtNzExZjY4MDNkOTdmXkEyXkFqcGc@._V1_QL75_UX800_.jpg']
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -5498,7 +5634,7 @@ const catalogData = {
 		seasons: [
 			{ title: 'Temporada 1', description: '24 Episodios', cover: 'img/Temp1-FireForce.jpg', videos: fireforceSeason1Episodes },
 			{ title: 'Temporada 2', description: '24 Episodios', cover: 'img/Temp2-FireForce.jpg', videos: fireforceSeason2Episodes },
-			/*{ title: 'Temporada 3', description: '25 Episodios', cover: 'img/Temp3-FireForce.webp', videos: fireforceSeason3Episodes }*/
+			{ title: 'Temporada 3', description: '25 Episodios', cover: 'img/Temp3-FireForce.webp', videos: fireforceSeason3Episodes }
 		]
 	},
 	chihiro: {
@@ -5625,6 +5761,16 @@ const catalogData = {
             { title: 'JoJos Bizarre Adventure: Steel Ball Run', description: 'En emisión', cover: 'https://m.media-amazon.com/images/M/MV5BZDFmY2JjYmYtNjZhOC00ODJkLTliMjYtM2Y4YzBjMWE0ZGZjXkEyXkFqcGc@._V1_.jpg', videos: jojosSeason7Episodes },
 		]
 	},
+    steins: {
+		label: 'CATÁLOGO 50', title: 'Steins;Gate', description: 'Rintaro Okabe es un autoproclamado "científico loco" atormentado por delirios paranoicos relacionados con una organización nefasta conocida como SERN. Impulsados ​​por su imaginación, Okabe y sus amigos forman un laboratorio secreto y buscan desentrañar los misterios de los viajes en el tiempo. Sin ser conscientes de las consecuencias de sus actos, Okabe y compañía no están preparados para afrontar los efectos secundarios de alterar el pasado.',
+		seasons: [
+			{ title: 'Temporada 1', description: '24 Episodios', cover: 'https://m.media-amazon.com/images/M/MV5BZjI1YjZiMDUtZTI3MC00YTA5LWIzMmMtZmQ0NTZiYWM4NTYwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', videos: steinsSeason1Episodes },
+            { title: 'Episodio 25 OVA: Egoistic Poriomania', description: '1 OVA', cover: 'https://m.media-amazon.com/images/M/MV5BZTQ4ZTNiZmUtZmYyMC00NDhlLWE1YzctZmRkMWFkZGZkZjY5XkEyXkFqcGc@._V1_QL75_UX388_.jpg', videos: steinsOVA1Episodes },
+			{ title: 'Película: Steins;Gate: The Movie - Load Region of Déjà Vu', description: '1 Película', cover: 'https://m.media-amazon.com/images/M/MV5BYzczNzdhYWItNmJhZi00NmMxLTk4ZWQtMzdhYjZmYzk3NWUyXkEyXkFqcGc@._V1_.jpg', videos: steinsMovie1Episodes },
+			{ title: 'Episodio 23β (Divide by Zero)', description: '1 OVA', cover: 'https://m.media-amazon.com/images/M/MV5BYzdlZTI4ODgtN2RiMy00OTQ2LTliYzUtZDRiYzQxYmRlZDE2XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg', videos: steinsOVA2Episodes },
+            { title: 'Steins;Gate 0', description: '23 Episodios', cover: 'https://m.media-amazon.com/images/M/MV5BNTgzZWY0YmEtNTNlMy00YzU1LWI4NTUtYzBlNzQ0ODkzNzAwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', videos: steinsSeason0Episodes }
+		]
+	},
 };
 
 const genreLabels = {
@@ -5701,7 +5847,8 @@ const animeGenres = {
     onepiece: ['accion', 'aventura', 'fantasia', 'comedia'],
     oshinoko: ['drama', 'misterio', 'suspense', 'psicologico'],
     rezero: ['isekai', 'fantasia', 'drama', 'suspense'],
-    jojos: ['accion', 'aventura', 'sobrenatural', 'comedia']
+    jojos: ['accion', 'aventura', 'sobrenatural', 'comedia'],
+    steins: ['ciencia-ficcion', 'suspense', 'psicologico', 'drama', 'misterio']
 };
 
 Object.entries(animeGenres).forEach(([catalogKey, genreIds]) => {
