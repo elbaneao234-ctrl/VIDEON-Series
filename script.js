@@ -704,8 +704,9 @@ const aoashiSeason2Episodes = [
 	['https://mega.nz/embed/AJEg1ZaR#1iWPV9bbWWKinEK6UpzU_hc61eUVcCdLear-S3DWowY', 'Episodio 5', 'No dejes de pensar', 'https://m.media-amazon.com/images/M/MV5BZjg5NGM5YTUtNmIwYy00ZjcxLTk0MWMtNjJiYWU5YTI1ZTQxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/QN0DwahT#Sn72EPCMmgq0ENmRMGDGNOhLtMpEH5sRqUdNUacIl6g', 'Episodio 6', 'Enséñame', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/FUllHADa#n9X5l5L7aOQNpw2UZ0awvTrHGWfRABH4vh-bpRr61e4', 'Episodio 7', 'Cuaderno', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
-    ['https://mega.nz/embed/1AMyCBBb#2tlh8OIiqJnFsFYU4pDAmtMMJtxskUIOPjKPvYXtlds', 'Episodio 8', 'Aspira a llegar alto', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
-    ['https://mega.nz/embed/4EtCwKKR#5yNrcJNgeZTe83CxIZsqLFOFms2t9j7t2KVmLz1_lzY', 'Episodio 9', 'Fecha 13 de la Premier League contra el Tokyo VANS', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/1AMyCBBb#2tlh8OIiqJnFsFYU4pDAmtMMJtxskUIOPjKPvYXtlds', 'Episodio 8', 'Aspira a llegar alto', 'https://m.media-amazon.com/images/M/MV5BMTE5MDU2MDktODUwZC00ZThhLTliMWMtMGVhMjQzYWNkYWE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4EtCwKKR#5yNrcJNgeZTe83CxIZsqLFOFms2t9j7t2KVmLz1_lzY', 'Episodio 9', 'Fecha 13 de la Premier League contra el Tokyo VANS', 'https://m.media-amazon.com/images/M/MV5BYzIyNTkzYTQtNjdiYS00NjY4LThmNDgtMGQ1MGI1MTNmMGNhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/hM8mzKiD#p6VMnBwnSEBNAu0ssgVOdvgBQT3Xil3U9r6VHTOt1X0', 'Episodio 10', 'Derrumbe', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -1135,6 +1136,7 @@ const cloverSeason5Episodes = [
     ['https://mega.nz/embed/IJsijCAL#ZtiHZeYaVisE3vqNgTqsNdr51yRKndNkSddYfppzNTU', 'Episodio 177', 'Al no rendirnos', 'https://m.media-amazon.com/images/M/MV5BMGI5NDUwZjctNGUxNy00YWZkLWExNmUtNzFiMTFjN2ZhYzMyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/YAEyRBwZ#AvNBrIazT-jCl6WCVfnwXTxJ-2evdXEyF0I3uns1-ho', 'Episodio 178', 'El corazón del demonio', 'https://m.media-amazon.com/images/M/MV5BMWFjYzI3MzEtNGNhNS00ZmVmLWI4NjAtM2MzNDg0MWYzNDUxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/IA12VZgK#kjprmKEIWInDcszf53_pytIM33G2KBkbgLpdWlhqTKg', 'Episodio 179', 'Yuno Grinberryall', 'https://m.media-amazon.com/images/M/MV5BMWU3OGQzOTktYWU5ZC00NWZjLWFlOTYtYjUwNWM5MjE0NDA5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/pc9DmajR#yPQWY3fFgYzq-_mRRLwDDnfQwzXQS4CGxdr1zBrNYfw', 'Episodio 180', 'La espada del que no fue elegido', 'https://m.media-amazon.com/images/M/MV5BZmZkZjNhMWMtM2U0Mi00MjdlLTk3NmMtMTMwZjgwOTJmODMzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -5365,6 +5367,124 @@ const steinsSeason0Episodes = [
     'iframe'
 ]);
 
+const darlingSeason1Episodes = [
+    ['https://mega.nz/embed/VmU0TJxT#X3ZgPZy8kN-qADMZA5ZcpcUd9P2YYfasSc10Esaofa8', 'Episodio 1', 'Sola y solitario', 'https://m.media-amazon.com/images/M/MV5BZTc2ZThlY2EtZTEwOC00NWU3LTgzMmEtZmIwNWQxNzM3MzM3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/FysDGA7B#48ueEUahg61F-B3SkBe6t5MvvLybeKYKWb-vx7C0jPo', 'Episodio 2', 'Lo que significa conectarse', 'https://m.media-amazon.com/images/M/MV5BOGFjOGNlMmMtZGIwNC00Njg4LThhNWQtZjY5ZGZmNDViZGQ2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/J7dwDCZY#9crJSpT-6jIYBXFF2ZHrbKJ7jvfoek5Xn3UV70w1XyY', 'Episodio 3', 'Títere de combate', 'https://m.media-amazon.com/images/M/MV5BNjg2MTE2MzEtYmJlNi00MzViLWE5ZjctNjUwM2YxN2RhNTIzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/w2cGkCxS#lwu81ZQduM8wYtMeC0umHyFmiK5-0VeSyz-6A_t4-LI', 'Episodio 4', 'Flap Flap', 'https://m.media-amazon.com/images/M/MV5BZTk1MjE5YmMtZWZjOC00Y2Q5LTkxYTEtM2JhMzg4OGRkOThkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/0usCGYLA#JbHN8x0waiyifWsz6WW46cNVnrtfpVpd-0IULyZUzhE', 'Episodio 5', 'Tu espina, mi insignia', 'https://m.media-amazon.com/images/M/MV5BNDcxOWU4MmMtZTFlMS00Y2U4LThlNDItOGIxODVkMmJiNmE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/RzFyAYjI#aXM3y7OCahhFVrkI9s9ZHPf2NxO7QJ7OF3gE9jPDO9I', 'Episodio 6', 'Darling in the FRANXX', 'https://m.media-amazon.com/images/M/MV5BNTY5MzdkMjgtODQxZS00ZWRkLWJmZjYtYjEzNjgxNmYyOWRjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/I3lHXaBK#5MZVGv1CDE2VrL2fiKfhLgt77EY5MTJD0j9pyUgWdJ0', 'Episodio 7', 'Moratoria de estrellas fugaces', 'https://m.media-amazon.com/images/M/MV5BMTc2ZDFhZDQtYmU3Yy00NzI3LWEyN2MtNWIxNjU2NTA5ZDkxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8r8FTILC#IWZE0YbG7Lg3yvqKxuBRLEyEc5PCjS1vbY598SaLOio', 'Episodio 8', 'Chicos X Chicas', 'https://m.media-amazon.com/images/M/MV5BZDgzM2QxZmQtZjdkZC00NGJlLWI5NmQtNDc2MDUxNGQ4MTkwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/A7EQ2J5a#tUrMwvRxKVMcyDcG-mStueGx7Fr7wHJkurzQMNYMiDE', 'Episodio 9', 'Bomba triangular', 'https://m.media-amazon.com/images/M/MV5BOTU2ODM5ZDktMzk2Yi00YmI4LWI4YTAtM2IyMzdjNWQ2OWY1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=N2JCOXVRM2JrZ2tWYWxYK2VpWW1BeU56alhKblQrRjBEUG1zVThJVGFhVXNNcFRnZTRKQU1tUmpld0NTZGppUEJySUk3TUR6ZGNCUDVrem1FSHZSU3c9PTo6Q9YknrukJvJlnIyws0zbaQ--&t=a708e6694d15c224ba99ec44b5879802&op=MzY4NTQ=', 'Episodio 10', 'La ciudad de la eternidad', 'https://m.media-amazon.com/images/M/MV5BNDcxNDNiMDgtZDk4Ni00ODNlLWFlNjEtYzg1MWI2ZDhhN2RmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Q6FAQZpZ#stc_Uj1OwfJRPrFdb9APl0gWC6pb_aruwLY35gCjPeA', 'Episodio 11', 'Cambio de compañeros', 'https://m.media-amazon.com/images/M/MV5BMWYzMzA5ZjMtOTFlZS00NTc3LWEwZmQtNmY5ODYwOTE0NWQxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/B20mUA7A#gZUm5UySCDOY1qv8FcaAaDJlfKgXry7Z8KMp310R9Ck', 'Episodio 12', 'El jardín donde todo empezó', 'https://m.media-amazon.com/images/M/MV5BNWZlZjA4OTQtNDgzZS00YjA1LTliY2MtNzg0ZWZiODlmZmIxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/MjcEwBLZ#XxphA2k3mDE7qm3Ta2DLlwDgkowU1uLX2TC8eXEsjVM', 'Episodio 13', 'La bestia y el príncipe', 'https://m.media-amazon.com/images/M/MV5BMTYyYTQ1NzQtYTU5ZC00NWU5LTk3MDAtOTM2MjdlNWFhZjgzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/9ydA1ZgA#KPUcQ23W7nXlprxRPJGYefY57KaGMrsD-uZF1Arnn0w', 'Episodio 14', 'Castigo y confesión', 'https://m.media-amazon.com/images/M/MV5BZTZlZTM2MGItODQ4Yy00NmZiLWFiNzAtMTA1OTZmMGFjNGQ0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/oiUV1aKb#m5vIQkMrZCDtcS62iglCRDZzGvTA_cgDzkDkrTJp5MA', 'Episodio 15', 'Jian', 'https://m.media-amazon.com/images/M/MV5BYmVmYTcwN2EtZjg2ZS00OWQ5LTlkNjAtNWM5NDM3ZDA2MGJjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/VjlS1KJI#dxyIKmhea9XV9fCNoMgL4cqP-UT17W9hc_XMsj7Vl2E', 'Episodio 16', 'Los días de nuestras vidas', 'https://m.media-amazon.com/images/M/MV5BODIwZGRiMDgtMGMyYy00MjgyLTgxMjYtMjM4YWFmNjUwOWQzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Q2F1lTiK#YJ7hm1Zk-vW5aZ_4967A61NiMA8YITHigboYYCMPXJg', 'Episodio 17', 'Edén', 'https://m.media-amazon.com/images/M/MV5BZWJhZDY2OTktMTUwOC00NjhkLTg0YjAtODJmYmVmZDA1MWQ2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/wqtGmJLS#OOCLUxoLJ-oJ9pRguzXJh4d0BSrnm0sqWqUxNTuJM7Y', 'Episodio 18', 'Cuando florecen los cerezos', 'https://m.media-amazon.com/images/M/MV5BNjgxZjRiZmUtODhiYi00YWNmLTgyODQtOTdjMjgzNjdjZjg0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/tn1AWBqD#gvUP6X_W1OKnnxkW5VfuBtAcO1GUjEZJ6JKOop84L4M', 'Episodio 19', 'Inhumanidad', 'https://m.media-amazon.com/images/M/MV5BM2NmMDdiMDAtNzQ1OS00MWJjLTg4Y2YtZDJlNjNjMThkZTA3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/FzsHQIJD#c-7yRaWyNA_hZ7N2F5jHQxl2bVFyShRGcknWcAkNUDA', 'Episodio 20', 'Un nuevo mundo', 'https://m.media-amazon.com/images/M/MV5BMDQ0NTQ0NTgtYmFhYS00NTI3LTlhYmItYTNhNGJhOWFiYzBiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/d6EjTRQD#7DKl2OJjk5jCzlddUDTylz3MyOl1miAvtwjUWK2bUDs', 'Episodio 21', 'Por ti, mi amor', 'https://m.media-amazon.com/images/M/MV5BZjliNThjZDctMWRkZC00OGI0LWJhNTQtMTBiNjNjYzU0Yjk1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/RnFxxYwC#UGUDTf30VFAEUTcXeQ1mboalv8Yudb677anlbBiE3Rk', 'Episodio 22', 'Pioneros', 'https://m.media-amazon.com/images/M/MV5BOTliZjIzYzQtMDg1Yi00ZmM5LWFhNGMtZWFlOGM1YjkzNGNlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/h2cQUSbQ#8Fu4VUfkrMnh0j76pb7Yy70Z4t25zIP-BDeY8gFpeBc', 'Episodio 23', 'Darling in the FRANXX', 'https://m.media-amazon.com/images/M/MV5BNDM5M2RkYWMtMWE1Mi00MDhlLWIyNGEtYmNmMWQ0MzRlMDIwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/MyMRybRI#8AClSyXLT7dydpj632LCVlI0t2FfVaMNBJdM3CtrX7w', 'Episodio 24', 'Nunca me dejes ir', 'https://m.media-amazon.com/images/M/MV5BMTZlOGY3MmMtODBjNS00MzFjLWI1ZTMtZTVjNzQzNjQ4NmQ2XkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionSeason1Episodes = [
+    ['https://mega.nz/embed/xy0hAQSS#RzcpRno6IiYlw4DxSL7s3bXcjWohuyQN6nLH3WvgJIc', 'Episodio 1', 'El ataque del ángel', 'https://m.media-amazon.com/images/M/MV5BYmNjYjc1YTYtYTFmMi00NWYzLWEwMDUtOWRjZDE4Y2NkOTBmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/E6UQzYZB#-cOwgpM51HNqp3Sq0n6QuFp4XfxWaxLu8yTWfXXCKb4', 'Episodio 2', 'Un techo desconocido', 'https://m.media-amazon.com/images/M/MV5BYzI5YzNhZjItNDMzZC00ZmY3LTlmOWYtZjI4Y2EzNTI2MGY5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Ii0y3LKR#jXn4FZ_rXfU0tHMIF2b9cplskDQMVXrHLi4dqJw6zSc', 'Episodio 3', 'El teléfono que nunca suena', 'https://m.media-amazon.com/images/M/MV5BNmE5ZGYzMGYtMGJjZS00OWJiLThmNmUtNWEyMWFmNTMxZjliXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/YyESCA7I#qRvooWwTz6wiDO795hd0igPK8MNPGSLu5c3iHBqMrf4', 'Episodio 4', 'Lluvia, después de la huida', 'https://m.media-amazon.com/images/M/MV5BNWM5ZmY3YmMtZTFkMy00ZTgyLWJjMzUtZDc5OGEyMWEyOWI0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/d70HlCBD#nI_QbD_n6nhSEwbqd6IAm9miK7IpAKvfB97Agn6W1Ok', 'Episodio 5', 'Rei, al otro lado de su corazón', 'https://m.media-amazon.com/images/M/MV5BYzRkYjlmZjctZmJkMS00ZTdjLTlhNzgtMmQxNTAzYzdiM2I2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/g6cRXQBB#D4O7LBZ3a_-_FkZRyE7CCfecI7mKA8op02QPTNipVP8', 'Episodio 6', 'Distrito 3 de Nuevo Tokio - Rei II', 'https://m.media-amazon.com/images/M/MV5BMmUwZWM3NGEtY2NhMC00MGE1LTk2NzctZTM5MjU3NWIyYjU3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/AiFnxaAY#CBwRBX4QpzUi6MfIl-BM6p5RnpaBuWOAR__G-zk7UxE', 'Episodio 7', 'Construido por los hombres', 'https://m.media-amazon.com/images/M/MV5BMWM4NWRmNjMtNzc1MC00MTVmLWI3MGMtNWJhOTQ1M2ViN2E5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Jn0jVThT#BAkOBXbjbs96XQhR-JC6xM9qA-yq69FCNG7IO2d_NQc', 'Episodio 8', 'Asuka llega a Japón', 'https://m.media-amazon.com/images/M/MV5BZmJhNWI0MWUtNzdhOS00MGRjLWIxYmUtMTU3OGQwMDY0OGQ1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/dq0xWKyB#oJ4eM-UCLVXaywkQ_4I3fqN_J_WizwUe3xsExnKUNzA', 'Episodio 9', 'Un instante, una mente al unísono', 'https://m.media-amazon.com/images/M/MV5BMGM4YjM1MmUtNjlmMS00ZjdiLTllYWYtODVlMGUyMGJiMDc1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/028QDbKA#Bt5so013wK34bWGYzColKE1FHwCFuPnJ-7nSek5EkzI', 'Episodio 10', 'Sumergida en el magma', 'https://m.media-amazon.com/images/M/MV5BOTc4YzM1MzQtZjg3Yi00YWEyLWFmMzYtYzU4NThlOGY0MzZmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/UiU1lLzQ#POTyi9ZTDpRNjfBiA1JdHLgDPon8XitXBXnRx5pVx6k', 'Episodio 11', 'Más allá de la oscuridad', 'https://m.media-amazon.com/images/M/MV5BMTQzODUyNDUtOWMxZS00ODQxLTllNjgtZWU3ZjkxNTQ3Yjk1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/ImtEBBZD#cYm3GT78tKQpKUbcZf4So-OtxhfvbvZaVz5TxBd-mSc', 'Episodio 12', 'El valor de un milagro', 'https://m.media-amazon.com/images/M/MV5BMDE0MGQxNjQtMjU0Ni00YWUzLTg2OWEtOTI5YWFmYjIzYzFkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/hu8A3JyK#BFk75-xAz9hwmkfdkSutFbE-P9xJXta6tPpE-20ukkc', 'Episodio 13', 'La invasión del ángel', 'https://m.media-amazon.com/images/M/MV5BZjExMzE2ZmUtMjYyMy00ODhhLWJjZWYtNmJjZGEzNjhjMDVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/hnVXRaAD#fzipS0hwuS8PGQ_Zwa9ml0vqzu0Q6bpUsRJuZULXLtY', 'Episodio 14', 'Tejiendo una historia', 'https://m.media-amazon.com/images/M/MV5BMjg0MzdhMGEtNzJkMS00NGVmLTkyMjgtMDc3YjU3NmVkMWIwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/InV2UIJC#p4ceFYyUw7BKxE1_6WqzQ_kvBCfX8_jz7Gg9XSrqqAA', 'Episodio 15', 'Ansia de besos', 'https://m.media-amazon.com/images/M/MV5BNDQ4OGIxZTQtNjM1Zi00M2ExLTljMjEtMzc3ZDRmZWVlZDM0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/MvsGCLYa#Js0ax7R3m66hlQuoHIRY9YybgsnwQePOaN1o_DgEIE0', 'Episodio 16', 'Al borde de la muerte y después, enfermedad mortal', 'https://m.media-amazon.com/images/M/MV5BYmM0MmIzNWEtZDNjNi00ZTc2LTg2NzMtMDNlMmQ0OTVhNjRiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/tzFiRIra#N8WsU7PJrSJQP8BKKnAQFQk3GxefasM8mz1ub4RTYCY', 'Episodio 17', 'Apto para ser el cuarto elegido', 'https://m.media-amazon.com/images/M/MV5BNWM3ZDVjNzctZjRlZi00MDUwLThjZjAtMWNjNDYxYWJkZWM0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8rUDUQgD#OJe-MQSIS589v1ta2JXVNmDZDn85p_r_-vLrvhn9CXw', 'Episodio 18', 'El juicio de la vida', 'https://m.media-amazon.com/images/M/MV5BNGI1Y2NhMGYtNzgwMC00NTVhLWIxYjItMWFlMjBiNzcxZDZjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/djsyVSDC#0hca1usfcEIOejA4wR3_71M9OHam_4MsQl13ZhTA1rE', 'Episodio 19', 'La lucha de un muchacho', 'https://m.media-amazon.com/images/M/MV5BZjczZDE1YjItODg2MC00NDdkLTgxMmUtMDVjMWNjODgzMGMzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/NjFDiQJD#elGvTlJuy35V77d5kdyHn8c0S-2bxBfyYR4ygsOaYCo', 'Episodio 20', 'La forma de la mente', 'https://m.media-amazon.com/images/M/MV5BYzFlOTM0YzQtMGQ1NS00ZGZhLWIzZTMtMjAwZjM2YTM2MjNkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/IydFXCaJ#7hUBv4cObmeryNf1rq3lzdocxjmXL7cUyt4lLN3ST4o', 'Episodio 21', 'El nacimiento de NERV', 'https://m.media-amazon.com/images/M/MV5BYWFlODcyNDYtZmE5OC00OTE3LTkyMDYtNjc3NTdhZmQ0MzU1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/xjtSTByQ#joOzAeVIV3T3-NRTC0-RYps-CM9bV27FBH2DBBO3_Gs', 'Episodio 22', 'Al menos actúa como un ser humano', 'https://m.media-amazon.com/images/M/MV5BN2NjOTcyOGMtYjRjYy00MTk2LWE4YjctYzgwNDVjNTdkNzIxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/0i1m2Tgb#ETYZj4i5thJsB13vwowWCXktqC-LxG0CFZofkwdtDTw', 'Episodio 23', 'Rei III - Lágrimas', 'https://m.media-amazon.com/images/M/MV5BYjdkNjYzNTEtOTg1MC00NGM3LThhOGYtMjQzYTY0OGNkMWE2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/smEBHKgR#ApOf7lnebmTcYcskRJtnOA8CJtIngNqZaYgkZO1gh8Y', 'Episodio 24', 'El último enviado', 'https://m.media-amazon.com/images/M/MV5BYjVmMGRkYzktZTI4Ny00MmYzLWIzN2EtNzk0MDY5ZmE0ZmE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8mdiXSJa#ioy6DlTR0mHSLwBa-KQue9xfxXvnryhE9lCvWslQXD4', 'Episodio 25', 'Un mundo que se acaba', 'https://m.media-amazon.com/images/M/MV5BYjFhYjMwY2QtZTlkMS00ZWM3LWI0ZDUtYjk5NjE1MGU2NjQ5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Vr9hkYyZ#14igB35E--B5jW-7mXXn_29YSDsPe_8X0WR8i2Za4yY', 'Episodio 26', 'La bestia que pedía amor a gritos desde el centro del mundo', 'https://m.media-amazon.com/images/M/MV5BMmFkZWFkNjktMzk4NS00NDQ1LWFiOTYtY2ViZjk2NmM1MTkyXkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionMovie1Episodes = [
+    ['https://mega.nz/embed/hullFCwY#ZjvgsL-CbyAveV3fMjX2OsNcGxd0nrepvj8YFriv0OU', 'Película 1', 'The End of Evangelion', 'https://m.media-amazon.com/images/M/MV5BYmZkY2I1NzctZjM5NS00MjEyLTg4YjYtZjJlZGZjMjFhN2M1XkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionMovie2Episodes = [
+    ['https://mega.nz/embed/VuE0zLrD#mnsWWVDUvlp43bhYCy1sLPhu9hfYI87-Lh_kgsSk_LY', 'Película 2', '1.11 You Are (Not) Alone', 'https://m.media-amazon.com/images/M/MV5BNmYxNGM2NGItYjI1OS00OTFmLTkzZjEtNDExYTI1NDNhZDRmXkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionMovie3Episodes = [
+    ['https://mega.nz/embed/cmlQkLhT#Q2f-XdLLbxMBnqSJnmtvpmHf5-9bL_ybfva_isi0uuY', 'Película 3', '2.22 You Can (Not) Advance', 'https://m.media-amazon.com/images/M/MV5BMTc0ZWE2NjQtZjJlYS00ZjliLWFkY2ItYjcyMjVjM2FhMjQ4XkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionMovie4Episodes = [
+    ['https://mega.nz/embed/NicAzbDA#KCgxAjpO26HD-UPPuV2f_Hnpzg3EOb-C9ukUN4t2lkg', 'Película 4', '3.33 You Can (Not) Redo', 'https://m.media-amazon.com/images/M/MV5BYmM3MmFmMmUtMzE5Zi00NTljLWIyZGUtNTdiODU3Mzc0ZjA2XkEyXkFqcGc@._V1_QL75_UX388_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const evangelionMovie5Episodes = [
+    ['https://mega.nz/embed/wjsTQSLQ#4UYTH46IkoXeF_G0NSa-BFO8vFGQmNftSe5WsOw2oRg/AuthToken/sTQSLQ/4UYTH46IkoXeF_G0NSa-BFO8vFGQmNftSe5WsOw2oRg/-11', 'Película 5', '3.0 + 1.0 Thrice Upon a Time', 'https://m.media-amazon.com/images/M/MV5BYTdiNWNiMzctMmEwYS00MTllLThhZTQtYjQzMjA3MzIzZmQzXkEyXkFqcGc@._V1_QL75_UX513_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
 const catalogData = {
 	aventuras: {
 		label: 'CATÁLOGO 01', title: 'Mushoku Tensei', description: 'Cuando un autobús atropella a un joven de 34 años que no ha logrado mucho en su vida, su historia no termina ahí. Habiendo reencarnado en un niño, Rudy aprovechará cada oportunidad para vivir la vida que siempre quiso. ¡Con la ayuda de sus amigos, unas habilidades mágicas recién adquiridas, y el coraje para hacer las cosas que siempre ha soñado, se embarca en una aventura épica, con su...',
@@ -5771,6 +5891,23 @@ const catalogData = {
             { title: 'Steins;Gate 0', description: '23 Episodios', cover: 'https://m.media-amazon.com/images/M/MV5BNTgzZWY0YmEtNTNlMy00YzU1LWI4NTUtYzBlNzQ0ODkzNzAwXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', videos: steinsSeason0Episodes }
 		]
 	},
+    darling: {
+		label: 'CATÁLOGO 51', title: 'Darling in the FranXX', description: 'En un futuro distante la humanidad ha creado Plantation, una ciudad fortaleza móvil construida sobre las ruinas del mundo y en la que ha florecido la civilización. En la ciudad hay barracones especiales para pilotos llamados Mistilteinn, aunque popularmente se los conoce como "jaulas de pájaros". Allí es donde viven estos chicos... sin saber nada del mundo exterior, sin poder sentir nunca el...',
+		seasons: [
+			{ title: 'Temporada 1', description: '24 Episodios', cover: 'https://m.media-amazon.com/images/M/MV5BYWNlYzk1NGQtNTZkNi00YzJiLWJkMWUtZTYzNjI3YTc5ZDRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', videos: darlingSeason1Episodes }
+		]
+    },
+    evangelion: {
+		label: 'CATÁLOGO 52', title: 'Evangelion', description: 'Quince años después de un cataclismo, Shinji Ikari entra como piloto en NERV, la organización de su padre que lucha contra seres monstruosos.',
+		seasons: [
+			{ title: 'Temporada 1', description: '26 Episodios', cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFiTUb6shkbXRkSBR-KsczxhpigZdwdNcqPN77zTfMtg&s=10', videos: evangelionSeason1Episodes },
+            { title: 'The End of Evangelion', description: '1 Película', cover: 'https://m.media-amazon.com/images/M/MV5BMGI2Y2RiYTctYWIwZi00NjA2LWFmYzYtZDhkNTk1ZGNmNDVmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg', videos: evangelionMovie1Episodes },
+			{ title: 'Evangelion: 1.11 You Are (Not) Alone', description: '1 Película', cover: 'https://ramenparados.com/wp-content/uploads/2016/01/Evangelion-1.11-you-are-not-alone.-Edicion-DVD_hv_big.jpg?ver=1782692497', videos: evangelionMovie2Episodes },
+			{ title: 'Evangelion: 2.22 You Can (Not) Advance', description: '1 Película', cover: 'https://a.ltrbxd.com/resized/sm/upload/3p/l8/hu/en/odCtbDVJMxaqsTt4fIkM7UHZ8ta-0-600-0-900-crop.jpg?v=2c9c8fd743', videos: evangelionMovie3Episodes },
+            { title: 'Evangelion 3.33 You Can (Not) Redo', description: '1 Película', cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQILO0Zeswv9Hn3ClRU1ucuEEWYB0liOMao0ba5-VugvmEu-gsVqgY7r0E&s=10', videos: evangelionMovie4Episodes },
+            { title: 'Evangelion 3.0 + 1.0 Thrice Upon a Time', description: '1 Película', cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbuyzRxYP5uqT7c09YB4Bb5hR5L1SuIm1v7CATigrAqBYXCiRVEO7G9Mys&s=10', videos: evangelionMovie5Episodes }
+		]
+    },
 };
 
 const genreLabels = {
@@ -5848,7 +5985,9 @@ const animeGenres = {
     oshinoko: ['drama', 'misterio', 'suspense', 'psicologico'],
     rezero: ['isekai', 'fantasia', 'drama', 'suspense'],
     jojos: ['accion', 'aventura', 'sobrenatural', 'comedia'],
-    steins: ['ciencia-ficcion', 'suspense', 'psicologico', 'drama', 'misterio']
+    steins: ['ciencia-ficcion', 'suspense', 'psicologico', 'drama', 'misterio'],
+    darling: ['mecha', 'ciencia-ficcion', 'romance', 'drama'],
+    evangelion:['mecha', 'psicologico', 'ciencia-ficcion', 'drama']
 };
 
 Object.entries(animeGenres).forEach(([catalogKey, genreIds]) => {
