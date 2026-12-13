@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | VIDEON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <meta name="theme-color" content="#0b0b0d">
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="logo" href="index.html">VIDEON</a>
+        <button class="mobile-nav-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+        <div class="navbar-menu">
+            <nav id="primary-nav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="sobre.html">Sobre nosotros</a>
+                <a href="apoyar.html">Apoyar</a>
+                <a href="perfil.html" aria-current="page">Perfil</a>
+            </nav>
+            <div id="auth-status" class="auth-status" aria-live="polite"></div>
+            <button class="auth-button secondary report-trigger" type="button" data-feedback-open>Enviar informe</button>
+        </div>
+    </header>
+
+    <main class="vx-profile-page">
+        <section class="vx-pf-hero" aria-labelledby="pf-name">
+            <div class="vx-pf-top">
+                <div class="vx-avatar" id="pf-avatar" aria-hidden="true">?</div>
+                <div class="vx-pf-id">
+                    <h1 id="pf-name" class="vx-title">Tu perfil</h1>
+                    <p id="pf-handle" class="vx-pf-handle">Inicia sesión para empezar a subir de nivel</p>
+                    <span class="vx-rank" id="pf-rank">Nivel 1 · Novato</span>
+                </div>
+            </div>
+            <div class="vx-xp" aria-label="Experiencia">
+                <div class="vx-xp-row"><b id="pf-level">Nivel 1</b><span id="pf-xp-text">0 / 50 XP</span></div>
+                <div class="vx-xp-bar"><i id="pf-xp-bar" style="width:0%"></i></div>
+            </div>
+            <ul class="vx-counters">
+                <li><b id="pf-eps">0</b><span>Episodios</span></li>
+                <li><b id="pf-series">0</b><span>Series</span></li>
+                <li><b id="pf-done">0</b><span>Terminadas</span></li>
+                <li><b id="pf-favs">0</b><span>Favoritos</span></li>
+            </ul>
+            <div class="vx-pf-actions" id="pf-actions">
+                <button class="auth-button primary" type="button" id="pf-login">Iniciar sesión</button>
+            </div>
+            <form class="vx-pf-edit" id="pf-edit" hidden novalidate>
+                <label for="pf-user-input">Nuevo nombre de usuario</label>
+                <div class="vx-inline">
+                    <input id="pf-user-input" type="text" maxlength="20" autocomplete="username" placeholder="tu_nombre" spellcheck="false">
+                    <button class="auth-button primary" type="submit">Guardar</button>
+                </div>
+                <p class="vx-help">De 3 a 20 caracteres: letras, números o guion bajo.</p>
+                <p class="vx-msg" id="pf-edit-msg" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <a class="vx-sp-row" href="spotter.html" id="sp-row">
+            <img src="img/zorbo-spotter.png" alt="" width="48" height="48">
+            <span class="vx-sp-row-txt"><b>Zorbo Spotter</b><span id="sp-row-status">Sin conectar · Toca para conectar</span></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+
+        <section class="vx-tabs-wrap" aria-label="Detalles del perfil">
+            <div class="vx-tabs" role="tablist">
+                <button role="tab" id="tab-badges" aria-controls="panel-badges" aria-selected="true" type="button">Insignias</button>
+                <button role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" type="button">Historial</button>
+                <button role="tab" id="tab-favs" aria-controls="panel-favs" aria-selected="false" type="button">Favoritos</button>
+            </div>
+            <div role="tabpanel" id="panel-badges" aria-labelledby="tab-badges" class="vx-badges"></div>
+            <div role="tabpanel" id="panel-history" aria-labelledby="tab-history" hidden></div>
+            <div role="tabpanel" id="panel-favs" aria-labelledby="tab-favs" class="vx-favs" hidden></div>
+        </section>
+    </main>
+
+    <div id="auth-modal" class="auth-modal" aria-hidden="true">
+        <div class="auth-modal-content" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <button class="close-modal" type="button" data-auth-close aria-label="Cerrar inicio de sesión">×</button>
+            <p class="hero-subtitle">CUENTA</p>
+            <h3 id="auth-modal-title">Iniciar sesión</h3>
+            <form id="auth-form" data-mode="login">
+                <input id="auth-email" type="email" placeholder="Correo electrónico" required>
+                <input id="auth-password" type="password" placeholder="Contraseña" required>
+                <input type="hidden" id="auth-mode" value="login">
+                <button id="auth-submit" class="auth-button primary" type="submit">Entrar</button>
+            </form>
+            <button class="auth-button secondary google-auth-button" type="button" data-auth-action="google">Continuar con Google</button>
+            <p class="auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+            <button id="auth-toggle" class="auth-toggle" type="button">¿No tienes cuenta?</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 VIDEON</p>
+            <nav class="footer-links" aria-label="Enlaces informativos">
+                <a href="aviso-privacidad.html">Aviso de privacidad</a>
+                <a href="aviso-legal.html">Aviso legal</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="site-ui.js"></script>
+    <script src="ui2.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="feedback.js"></script>
+    <script src="database.js"></script>
+    <script src="progress.js"></script>
+    <script src="script.js"></script>
+    <script src="spotter-link.js"></script>
+    <script src="perfil.js"></script>
+</body>
+
+</html>

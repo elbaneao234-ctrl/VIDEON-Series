@@ -1,0 +1,29 @@
+VIDEON 2.0 · CÓMO SUBIRLO (para Joselu)
+=========================================
+
+1) Descomprime este zip.
+2) Copia TODOS los archivos dentro de tu carpeta de VIDEON (la que tiene "img" y "videos").
+   Si te pregunta, dale a "Reemplazar". No borres nada tuyo.
+3) Arrastra la carpeta entera a Netlify (Sites > Add new site > Deploy manually).
+
+Para que funcione "Continuar con Google" en Netlify (2 minutos, una vez):
+- Entra en supabase.com > tu proyecto de VIDEON > Authentication > URL Configuration.
+- En "Site URL" pon tu dirección de Netlify (por ejemplo https://videon.netlify.app).
+- En "Redirect URLs" añade esa misma dirección con /** al final. Guarda.
+
+QUÉ HAY DE NUEVO
+- Diseño nuevo en rojo y negro, pensado primero para móvil, con barra de abajo
+  (Inicio, Anime, Favoritos, Perfil).
+- Cada cosa en su página: perfil.html, sobre.html y apoyar.html.
+- Perfil: nombre, cambiar usuario, experiencia por episodios vistos, niveles,
+  insignias, historial y favoritos.
+- Página "Conectar con Spotter" (desde el perfil): con tu @usuario de Spotter, los episodios que
+  termines se mandan a tu lista de Spotter.
+- Arreglado: portadas cambiadas en el catálogo, enlaces sin cerrar en el catálogo,
+  un error en la página de temporadas y las banderas (ahora pone Latino/Castellano).
+
+ARCHIVOS NUEVOS: theme.css, ui2.js, perfil.html, perfil.js, spotter-link.js,
+spotter.html, spotter-page.js, img/zorbo-spotter.png,
+sobre.html, apoyar.html
+ARCHIVOS CAMBIADOS: todos los .html y script.js (solo un arreglo pequeño, la
+lista de capítulos no se ha tocado).

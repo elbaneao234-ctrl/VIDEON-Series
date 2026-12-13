@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conectar con Spotter | VIDEON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
+    <meta name="theme-color" content="#0b0b0d">
+</head>
+
+<body>
+    <header class="navbar">
+        <a class="logo" href="index.html">VIDEON</a>
+        <button class="mobile-nav-toggle" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+        <div class="navbar-menu">
+            <nav id="primary-nav" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="catalogo.html">Catálogo</a>
+                <a href="sobre.html">Sobre nosotros</a>
+                <a href="apoyar.html">Apoyar</a>
+                <a href="perfil.html" aria-current="page">Perfil</a>
+            </nav>
+            <div id="auth-status" class="auth-status" aria-live="polite"></div>
+            <button class="auth-button secondary report-trigger" type="button" data-feedback-open>Enviar informe</button>
+        </div>
+    </header>
+
+    <main class="vx-spp">
+        <section class="vx-spp-hero">
+            <div class="vx-spp-logos" aria-hidden="true">
+                <span class="vx-spp-v">V</span>
+                <span class="vx-spp-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-.5.5"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-4 4a3.5 3.5 0 0 0 5 5l.5-.5"/></svg></span>
+                <img src="img/zorbo-spotter.png" alt="" width="72" height="72">
+            </div>
+            <h1 class="vx-title">VIDEON + Spotter</h1>
+            <p>Lo que ves aquí se marca solo en tu lista de Zorbo Spotter.</p>
+        </section>
+
+        <ol class="vx-steps">
+            <li><b>1</b><span>Entra con tu cuenta de Spotter</span></li>
+            <li><b>2</b><span>Ve tus episodios en VIDEON</span></li>
+            <li><b>3</b><span>Abre Spotter y ya están marcados</span></li>
+        </ol>
+
+        <section class="vx-spp-card" id="sp-off" aria-labelledby="sp-form-title">
+            <h2 id="sp-form-title">Conectar cuenta</h2>
+            <form id="sp-form" novalidate>
+                <label for="sp-user">Usuario de Spotter</label>
+                <div class="vx-at"><span aria-hidden="true">@</span><input id="sp-user" type="text" autocomplete="username" placeholder="tu_usuario" spellcheck="false" autocapitalize="none"></div>
+                <label for="sp-pass">Contraseña</label>
+                <input id="sp-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña de Spotter">
+                <button class="auth-button primary" type="submit" id="sp-connect">Conectar</button>
+            </form>
+            <p class="vx-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tu contraseña no se guarda en VIDEON.</p>
+        </section>
+
+        <section class="vx-spp-card vx-spp-on" id="sp-on" hidden aria-labelledby="sp-on-title">
+            <div class="vx-spp-status"><span class="vx-dot"></span><h2 id="sp-on-title">Conectado</h2></div>
+            <p class="vx-spp-who" id="sp-who">@usuario</p>
+            <p class="vx-spp-sub">Tus episodios terminados se envían solos cada vez que entras.</p>
+            <button class="auth-button primary" type="button" id="sp-sync">Enviar ahora</button>
+            <button class="vx-link-btn" type="button" id="sp-out">Desconectar</button>
+        </section>
+        <p class="vx-msg" id="sp-msg" role="status" aria-live="polite"></p>
+        <p class="vx-spp-back"><a href="perfil.html">← Volver a mi perfil</a></p>
+    </main>
+
+    <div id="auth-modal" class="auth-modal" aria-hidden="true">
+        <div class="auth-modal-content" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+            <button class="close-modal" type="button" data-auth-close aria-label="Cerrar inicio de sesión">×</button>
+            <p class="hero-subtitle">CUENTA</p>
+            <h3 id="auth-modal-title">Iniciar sesión</h3>
+            <form id="auth-form" data-mode="login">
+                <input id="auth-email" type="email" placeholder="Correo electrónico" required>
+                <input id="auth-password" type="password" placeholder="Contraseña" required>
+                <input type="hidden" id="auth-mode" value="login">
+                <button id="auth-submit" class="auth-button primary" type="submit">Entrar</button>
+            </form>
+            <button class="auth-button secondary google-auth-button" type="button" data-auth-action="google">Continuar con Google</button>
+            <p class="auth-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+            <button id="auth-toggle" class="auth-toggle" type="button">¿No tienes cuenta?</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 VIDEON</p>
+            <nav class="footer-links" aria-label="Enlaces informativos">
+                <a href="aviso-privacidad.html">Aviso de privacidad</a>
+                <a href="aviso-legal.html">Aviso legal</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="site-ui.js"></script>
+    <script src="ui2.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth.js"></script>
+    <script src="feedback.js"></script>
+    <script src="database.js"></script>
+    <script src="progress.js"></script>
+    <script src="script.js"></script>
+    <script src="spotter-link.js"></script>
+    <script src="spotter-page.js"></script>
+</body>
+
+</html>

@@ -1136,7 +1136,8 @@ const cloverSeason5Episodes = [
     ['https://mega.nz/embed/IJsijCAL#ZtiHZeYaVisE3vqNgTqsNdr51yRKndNkSddYfppzNTU', 'Episodio 177', 'Al no rendirnos', 'https://m.media-amazon.com/images/M/MV5BMGI5NDUwZjctNGUxNy00YWZkLWExNmUtNzFiMTFjN2ZhYzMyXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/YAEyRBwZ#AvNBrIazT-jCl6WCVfnwXTxJ-2evdXEyF0I3uns1-ho', 'Episodio 178', 'El corazón del demonio', 'https://m.media-amazon.com/images/M/MV5BMWFjYzI3MzEtNGNhNS00ZmVmLWI4NjAtM2MzNDg0MWYzNDUxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/IA12VZgK#kjprmKEIWInDcszf53_pytIM33G2KBkbgLpdWlhqTKg', 'Episodio 179', 'Yuno Grinberryall', 'https://m.media-amazon.com/images/M/MV5BMWU3OGQzOTktYWU5ZC00NWZjLWFlOTYtYjUwNWM5MjE0NDA5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
-    ['https://mega.nz/embed/pc9DmajR#yPQWY3fFgYzq-_mRRLwDDnfQwzXQS4CGxdr1zBrNYfw', 'Episodio 180', 'La espada del que no fue elegido', 'https://m.media-amazon.com/images/M/MV5BZmZkZjNhMWMtM2U0Mi00MjdlLTk3NmMtMTMwZjgwOTJmODMzXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/pc9DmajR#yPQWY3fFgYzq-_mRRLwDDnfQwzXQS4CGxdr1zBrNYfw', 'Episodio 180', 'La espada del que no fue elegido', 'https://m.media-amazon.com/images/M/MV5BZmM1NDEzYzAtNzJhMi00NmVmLWI0NGItZTI4NzRmNzcxZDFiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/kBVHVAyZ#0GDPKiMQWeZbppLedoHPJoSp_iCcGBtIJlRqqHj6BCE', 'Episodio 181', 'Compañeros', ''],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -6446,11 +6447,11 @@ const bindFavoriteCatalogCards = () => {
     };
 
     const clearPersonalizedSections = () => {
-        continueSection.hidden = true;
-        continueGrid.replaceChildren();
-        recommendationsSection.hidden = true;
-        recommendationsGrid.replaceChildren();
-        recommendationsEmpty.hidden = true;
+        if (continueSection) continueSection.hidden = true;
+        continueGrid?.replaceChildren();
+        if (recommendationsSection) recommendationsSection.hidden = true;
+        recommendationsGrid?.replaceChildren();
+        if (recommendationsEmpty) recommendationsEmpty.hidden = true;
         originalCards.forEach((card) => animeGrid.appendChild(card));
     };
 
@@ -6541,7 +6542,7 @@ const bindFavoriteCatalogCards = () => {
             return [{ state, episode: resumeEpisode }];
         });
 
-        continueGrid.replaceChildren();
+        continueGrid?.replaceChildren();
         continueItems.forEach(({ state, episode }) => {
             const row = state.progressByEpisode.get(episode.episodeId);
             const duration = Number(row?.duration || 0);
@@ -6574,9 +6575,9 @@ const bindFavoriteCatalogCards = () => {
             progressLabel.textContent = duration > 0 ? `${percentage}% del episodio` : 'Listo para continuar';
             body.append(episodeTitle, progress, progressLabel);
             link.setAttribute('aria-label', `Continuar ${state.anime.title}: ${episode.title}`);
-            continueGrid.appendChild(link);
+            continueGrid?.appendChild(link);
         });
-        continueSection.hidden = continueItems.length === 0;
+        if (continueSection) continueSection.hidden = continueItems.length === 0;
 
         const favoriteStates = [...catalogStates.values()].filter((state) => favoriteAnimeIds.has(state.animeId));
         const favoriteGenreWeights = new Map();
@@ -6636,7 +6637,7 @@ const bindFavoriteCatalogCards = () => {
             });
         }
 
-        recommendationsGrid.replaceChildren();
+        recommendationsGrid?.replaceChildren();
         selectedRecommendations.forEach((state) => {
             const { link, body } = createPersonalCard(
                 state,
@@ -6647,10 +6648,10 @@ const bindFavoriteCatalogCards = () => {
             genres.className = 'catalog-personal-card__genres';
             genres.textContent = state.genres.map((genre) => genreLabels[genre]).filter(Boolean).join(' · ');
             body.appendChild(genres);
-            recommendationsGrid.appendChild(link);
+            recommendationsGrid?.appendChild(link);
         });
-        recommendationsSection.hidden = !activityThresholdReached;
-        recommendationsEmpty.hidden = !activityThresholdReached || selectedRecommendations.length > 0;
+        if (recommendationsSection) recommendationsSection.hidden = !activityThresholdReached;
+        if (recommendationsEmpty) recommendationsEmpty.hidden = !activityThresholdReached || selectedRecommendations.length > 0;
         recommendationsEmpty.textContent = 'Sigue explorando el catálogo para ampliar tus recomendaciones.';
 
         if (!activityThresholdReached) {
