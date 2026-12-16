@@ -87,8 +87,29 @@
     setTimeout(apply, 600);
   };
 
+  /* Sinopsis de la serie: 4 líneas y «Ver más» */
+  const bindSynopsis = () => {
+    const d = document.getElementById('category-description');
+    if (!d || !document.getElementById('video-grid')) return;
+    setTimeout(() => {
+      if (d.scrollHeight <= d.clientHeight + 4) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vx-more';
+      btn.textContent = 'Ver más';
+      const toggle = () => {
+        const open = d.classList.toggle('is-open');
+        btn.textContent = open ? 'Ver menos' : 'Ver más';
+      };
+      btn.addEventListener('click', toggle);
+      d.addEventListener('click', toggle);
+      d.after(btn);
+    }, 50);
+  };
+
   document.addEventListener('DOMContentLoaded', () => {
     styleLogo();
+    bindSynopsis();
     addTabbar();
     bindHeader();
     addPetals();

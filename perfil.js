@@ -145,7 +145,7 @@
     $('panel-favs').innerHTML = favs.length
       ? favs.map(({ id, anime }) => {
         const cover = anime.seasons?.[0]?.cover || '';
-        return `<a class="vx-fav" href="temporadas.html?catalogo=${encodeURIComponent(id)}">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ''}<span>${esc(anime.title)}</span></a>`;
+        return `<a class="vx-fav" href="categoria.html?catalogo=${encodeURIComponent(id)}">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ''}<span>${esc(anime.title)}</span></a>`;
       }).join('')
       : `<p class="vx-empty">${state.user ? 'Pulsa el corazón de una serie en el catálogo para guardarla aquí.' : 'Inicia sesión para ver tus favoritos.'}</p>`;
   };

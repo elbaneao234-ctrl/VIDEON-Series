@@ -1268,7 +1268,7 @@ const VIDEON_PROGRESS = (() => {
         }) || 'aventuras';
 
         const seasonIndex = Object.values(window.catalogData?.[targetCatalog]?.seasons || {}).findIndex((season) => season.title === item.season);
-        const targetUrl = `temporadas.html?catalogo=${targetCatalog}&temporada=${seasonIndex >= 0 ? seasonIndex : 0}`;
+        const targetUrl = `categoria.html?catalogo=${targetCatalog}&temporada=${seasonIndex >= 0 ? seasonIndex : 0}`;
         window.location.href = targetUrl;
       });
     });
