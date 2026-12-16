@@ -1,5 +1,5 @@
-VIDEON 2.0 · CÓMO SUBIRLO (para Joselu)
-=========================================
+VIDEON 2.1 (NAVIDAD) · CÓMO SUBIRLO (para Joselu)
+==================================================
 
 1) Descomprime este zip.
 2) Copia TODOS los archivos dentro de tu carpeta de VIDEON (la que tiene "img" y "videos").
@@ -9,7 +9,17 @@ VIDEON 2.0 · CÓMO SUBIRLO (para Joselu)
 Para que funcione "Continuar con Google" en Netlify (2 minutos, una vez):
 - Entra en supabase.com > tu proyecto de VIDEON > Authentication > URL Configuration.
 - En "Site URL" pon tu dirección de Netlify (por ejemplo https://videon.netlify.app).
-- En "Redirect URLs" añade esa misma dirección con /** al final. Guarda.
+- En "Redirect URLs" añade esa misma dirección con /** al final.
+- Para la app de Android, añade también otra línea en "Redirect URLs":  videon://auth
+  Guarda.
+
+VERSIÓN NAVIDEÑA (temporal)
+- Nieve, luces bajo el menú, etiqueta "Especial Navidad" en la portada y un
+  aviso de "Feliz Navidad" que se puede cerrar.
+- Se enciende sola del 1 de diciembre al 7 de enero y luego se apaga sola.
+  No tienes que hacer nada.
+- Para apagarla antes: abre navidad.js y cambia  MODO = 'auto'  por  MODO = 'no'.
+- Para probarla en otra fecha: abre la web con ?navidad=si al final de la dirección.
 
 QUÉ HAY DE NUEVO
 - Diseño nuevo en rojo y negro, pensado primero para móvil, con barra de abajo
@@ -22,8 +32,8 @@ QUÉ HAY DE NUEVO
 - Arreglado: portadas cambiadas en el catálogo, enlaces sin cerrar en el catálogo,
   un error en la página de temporadas y las banderas (ahora pone Latino/Castellano).
 
-ARCHIVOS NUEVOS: theme.css, ui2.js, perfil.html, perfil.js, spotter-link.js,
+ARCHIVOS NUEVOS: navidad.js, theme.css, ui2.js, perfil.html, perfil.js, spotter-link.js,
 spotter.html, spotter-page.js, img/zorbo-spotter.png,
 sobre.html, apoyar.html
-ARCHIVOS CAMBIADOS: todos los .html y script.js (solo un arreglo pequeño, la
+ARCHIVOS CAMBIADOS: todos los .html, auth.js (Google dentro de la app) y script.js (solo un arreglo pequeño, la
 lista de capítulos no se ha tocado).
