@@ -888,15 +888,21 @@ const VIDEON_AUTH = (() => {
     }
 
     try {
-      const { error } = await client.auth.signInWithOAuth({
+      // Dentro de la app de Android, Google no deja iniciar sesión en la propia app:
+      // se abre el navegador y al terminar vuelve a la app con videon://auth
+      const enApp = !!(window.VIDEONApp && window.VIDEONApp.openExternal);
+      const { data, error } = await client.auth.signInWithOAuth({
         provider: 'google',
-        options: {
-          redirectTo: window.location.href
-        }
+        options: enApp
+          ? { redirectTo: 'videon://auth', skipBrowserRedirect: true }
+          : { redirectTo: window.location.href }
       });
 
       if (error) {
         throw error;
+      }
+      if (enApp && data && data.url) {
+        window.VIDEONApp.openExternal(data.url);
       }
       authSubmitting = false;
       button.disabled = false;
