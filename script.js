@@ -707,6 +707,7 @@ const aoashiSeason2Episodes = [
     ['https://mega.nz/embed/1AMyCBBb#2tlh8OIiqJnFsFYU4pDAmtMMJtxskUIOPjKPvYXtlds', 'Episodio 8', 'Aspira a llegar alto', 'https://m.media-amazon.com/images/M/MV5BMTE5MDU2MDktODUwZC00ZThhLTliMWMtMGVhMjQzYWNkYWE5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/4EtCwKKR#5yNrcJNgeZTe83CxIZsqLFOFms2t9j7t2KVmLz1_lzY', 'Episodio 9', 'Fecha 13 de la Premier League contra el Tokyo VANS', 'https://m.media-amazon.com/images/M/MV5BYzIyNTkzYTQtNjdiYS00NjY4LThmNDgtMGQ1MGI1MTNmMGNhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/hM8mzKiD#p6VMnBwnSEBNAu0ssgVOdvgBQT3Xil3U9r6VHTOt1X0', 'Episodio 10', 'Derrumbe', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/cUcVyBIR#BaE8YmYQB6ocQPqYdIAiaI9xcNSuihnZZU8bBHjDF0c', 'Episodio 11', 'El futuro de un egoista', 'https://m.media-amazon.com/images/M/MV5BZTAwNDJjMGMtZGExNy00ZDZlLTlmYTMtZWNlNDc5MDRlZGVhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -1137,7 +1138,7 @@ const cloverSeason5Episodes = [
     ['https://mega.nz/embed/YAEyRBwZ#AvNBrIazT-jCl6WCVfnwXTxJ-2evdXEyF0I3uns1-ho', 'Episodio 178', 'El corazón del demonio', 'https://m.media-amazon.com/images/M/MV5BMWFjYzI3MzEtNGNhNS00ZmVmLWI4NjAtM2MzNDg0MWYzNDUxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/IA12VZgK#kjprmKEIWInDcszf53_pytIM33G2KBkbgLpdWlhqTKg', 'Episodio 179', 'Yuno Grinberryall', 'https://m.media-amazon.com/images/M/MV5BMWU3OGQzOTktYWU5ZC00NWZjLWFlOTYtYjUwNWM5MjE0NDA5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/pc9DmajR#yPQWY3fFgYzq-_mRRLwDDnfQwzXQS4CGxdr1zBrNYfw', 'Episodio 180', 'La espada del que no fue elegido', 'https://m.media-amazon.com/images/M/MV5BZmM1NDEzYzAtNzJhMi00NmVmLWI0NGItZTI4NzRmNzcxZDFiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
-    ['https://mega.nz/embed/kBVHVAyZ#0GDPKiMQWeZbppLedoHPJoSp_iCcGBtIJlRqqHj6BCE', 'Episodio 181', 'Compañeros', ''],
+    ['https://mega.nz/embed/kBVHVAyZ#0GDPKiMQWeZbppLedoHPJoSp_iCcGBtIJlRqqHj6BCE', 'Episodio 181', 'Compañeros', 'https://m.media-amazon.com/images/M/MV5BY2Y0NTMzMjUtYzI2My00ZjQ1LTg1MzAtM2E5MzhkMWUzMGM2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -2104,7 +2105,7 @@ const quintillizasSeason2Episodes = [
 ]);
 
 const quintillizasMovie1Episodes = [
-    ['https://uqload.is/embed-i1mirjycxfes.html', 'Episodio 1', 'The Quintessential Quintuplets Movie']
+    ['https://mega.nz/embed/hLUwnbbS#qnxZP6SdzW9H76HKLPfofY3Dj66P3nHLKg3RI7QFC7Q', 'Episodio 1', 'The Quintessential Quintuplets Movie']
 ].map(([url, title, description], index) => [
     url,
     title,
@@ -3058,63 +3059,30 @@ const monsterSeason1Episodes = [
 ]);
 
 const akamegakillSeason1Episodes = [
-    ['https://mega.nz/embed/gZkA1abb#VC17UiciWY2LbMYKN0ZSDIFm6s5UF0CczHEIWHsNHwA', 'Episodio 1', 'Mata la oscuridad'],
-    ['https://mega.nz/embed/i9ZQHIJY#PfHVO3OmZISvSEglEw2L8qsEFrvYaGyGJ_YTF_4MrD0', 'Episodio 2', 'Mata la autoridad'],
-    ['https://mega.nz/embed/ZR8WRRLL#Mx4JM_yBJaoH6YaCckkJ94qvb3fKTztZm0bCzB2u-Y8', 'Episodio 3', 'Mata las preocupaciones'],
-    ['https://mega.nz/embed/cQ9RQSpK#Tnivy_9Cf9OUEezo1-Ar6N7kDSxZcOPhHmFxDpWjnNY', 'Episodio 4', 'Mata al portador del arma imperial'],
-    ['https://mega.nz/embed/Rc9wjTyR#lO059Fpyfy72o9wWAJqtwhZdU9OdHXJ7LvEvaPUyAcs', 'Episodio 5', 'Mata el sueño'],
-    ['https://mega.nz/embed/QIsHSbjB#LiQFDjtQCJOCuEI2NrUxukFYyjEhtzkU2b4gaIs9vqA', 'Episodio 6', 'Mata la justicia absoluta'],
-    ['https://mega.nz/embed/EQEgUaTT#L2Qt5_Ttkzt66pKR7PR4OUEQSNWVk4V-XK1R3akb8qA', 'Episodio 7', 'Mata a los tres (Parte 1)'],
-    ['https://mega.nz/embed/gFUFAZqY#kF-7vHQyYF7ifPLLZNJz-LwfWjmVvjiSxhxmcdvZVDs', 'Episodio 8', 'Mata a los tres (Parte 2)'],
-    ['https://mega.nz/embed/lRECVLKQ#p3H3oP9Mg0G-yiBToLa9rTPTAEdwXEBhy0f_EkMawnk', 'Episodio 9', 'Mata a los maníacos de las batallas'],
-    ['https://mega.nz/embed/IIUxnJAB#Pw1b-rnME9EwrSjw5sMPy5L1QQW1SJlCrgVzeyOW8jY', 'Episodio 10', 'Mata a la tentación'],
-    ['https://mega.nz/embed/SpYWWbzb#_ccvFbMSdkHB6fQdq-6mW1PuHMrCFEDdG2jMWCDaXjI', 'Episodio 11', 'Mata al doctor Mad'],
-    ['https://mega.nz/embed/oA0zWYAa#NAKkZ3d8eRTfjD2NQpUgSBVPMGYmYtgEimXz8s1Rar0', 'Episodio 12', 'Mata a los recién llegados'],
-    ['https://mega.nz/embed/H0AjHbrI#c5qPa6P5CTDOLSmON2NIfT_1yQkm10FqVf40TqDXOq0', 'Episodio 13', 'Mata las molestias'],
-    ['https://mega.nz/embed/0QtgXQjL#uoIh7MUdLNYafqmDQay5tR_KthdAAzYcsgOhfaRPq1k', 'Episodio 14', 'Mata a la enorme criatura peligrosa'],
-    ['https://mega.nz/embed/gYV3VJAb#iis6EflOctlpwRoQ2vQvc3JZHevtLa7KDHMn21B_M7U', 'Episodio 15', 'Mata al Shura'],
-    ['https://mega.nz/embed/xNdRhB7I#yPY6_TT-YAW4HXt-78kc-sxw3L5SMlUJH9Mz0O2Y87c', 'Episodio 16', 'Mata a las marionetas'],
-    ['https://mega.nz/embed/28o2kLgQ#iAioADFq3eRlFpQnCxoPVthuWm_X0VsOC70sOJX-5DE', 'Episodio 17', 'Mata la maldición'],
-    ['https://mega.nz/embed/jlZQECbL#J9_M4Slo1l8HaPMVIs2wTDym1Zbu8iox3CuZMT4ai44', 'Episodio 18', 'Mata los demonios'],
-    ['https://mega.nz/embed/wM0wHTIC#G_osMcfE0uaFMaNMQcAarb-e6A4j7VNUgXBhuWoqE5o', 'Episodio 19', 'Mata el destino'],
-    ['https://mega.nz/embed/UNcmQQ4T#_Epw0O215P7caCXZ4eckHPzgZo_2gAaJ9ei2J3JAiUs', 'Episodio 20', 'Mata el eclipse de Shura'],
-    ['https://mega.nz/embed/cd9RDJoS#n91aq7wyRzdj8d6MVrMsokLdic11NOFfk1uyw1B3hrE', 'Episodio 21', 'Mata a la desesperación'],
-    ['https://mega.nz/embed/tAlHRawZ#53KjKEzutQqa9XNJ-OjCOh1HZ8i-9nXoiyDByfEOFa0', 'Episodio 22', 'Mata a la hermana menor'],
-    ['https://mega.nz/embed/314BlbiY#mrGSTN87C2UC4JRLYTb8Ei2zp2ZC7MGOB3M-TVjci1o', 'Episodio 23', 'Mata al Emperador'],
-    ['https://mega.nz/embed/sIkjXC7D#1f-ZRpDwPRd7RNBO84Lvt8ne57906AsNqzr3TwjovWk', 'Episodio 24', 'Akame ga Kill!']
-].map(([url, title, description], index) => [
-    url,
-    title,
-    description,
-    `img/AkameGaKill/Portada-Tmp1-Cap${index + 1}-AkameGaKill.jpg`,
-    'iframe'
-]);
-
-const akamegakillLATSeason1Episodes = [
-    ['https://mega.nz/embed/bRsxTKQL#iZz-awUEPIU8cGNv4RmsVslSZRVGH4pcq-pEowZfgVQ', 'Episodio 1', 'Mata la oscuridad'],
-    ['https://mega.nz/embed/jMtB1LoY#QICbcrb0RG0Javc9PDj_DHvpWIRWLtg169AGZ1BD_lA', 'Episodio 2', 'Mata la autoridad'],
-    ['https://mega.nz/embed/7NtlTAAK#_rlFeE_wGcWmpSeNu4aJtuxuPljptuw7Qv3AP85VMp4', 'Episodio 3', 'Mata las preocupaciones'],
-    ['https://mega.nz/embed/6c8zAJrL#VriTjEbC4_0n7p-oKMSK6Go6TuweyzK8lxOId7xDvSw', 'Episodio 4', 'Mata al portador del arma imperial'],
-    ['https://mega.nz/embed/OENnTZKS#AUnp_s-aTDkt93r-5j8XV-PlZcLcyS7Q368kGap5xCs', 'Episodio 5', 'Mata el sueño'],
-    ['https://mega.nz/embed/3FkDSawT#KyGTjfXdV9_mepPuIEP6AgpDQmcy74d1yISwr0y7WkQ', 'Episodio 6', 'Mata la justicia absoluta'],
-    ['https://mega.nz/embed/TFEknZYL#gkJja0A3OpyJdqUmi4DK8oF2X6JHb08th-Aox2d8NYE', 'Episodio 7', 'Mata a los tres (Parte 1)'],
-    ['https://mega.nz/embed/mN0ChDbI#WdGEHE_ESZ9cPtuTuGul3xIt5bzlwjaskdo-RluTTcI', 'Episodio 8', 'Mata a los tres (Parte 2)'],
-    ['https://mega.nz/embed/WRlTABIB#jvcyVD95SkPG_qcZGT4y7vJvl3P9xREcuRWDjPGb5ZE', 'Episodio 9', 'Mata a los maníacos de las batallas'],
-    ['https://mega.nz/embed/2UcjTAwJ#ULrcylqTbR_CIAV3_4vIMMNOJWupcf7UP8JDM_Fz6Pc', 'Episodio 10', 'Mata a la tentación'],
-    ['https://mega.nz/embed/yZFiWRIA#Zo9rH59ux1jFMDdVAokTbUUk8FXuXwhf8ZVKhKw1kpA', 'Episodio 11', 'Mata al doctor Mad'],
-    ['https://mega.nz/embed/yNEW2bII#mN7r3BZSkhkxtOTmWsZ4M3ln5OlQD60wZ7l0HtqAK4s', 'Episodio 12', 'Mata a los recién llegados'],
-    ['https://mega.nz/embed/GJV1mLqJ#fa3SaCU8MSzkh8nPE8Ha4dBUj4GU0I1oT6P0zkMr3bc', 'Episodio 13', 'Mata las molestias'],
-    ['https://mega.nz/embed/fBcSGT5b#b74Hrkh8NDRtG7tAWWtUOwuvIxajfVnfRKkDjReFJq4', 'Episodio 14', 'Mata a la enorme criatura peligrosa'],
-    ['https://mega.nz/embed/iINUiY7T#Tq2QoQu_UIIfEwmU7xVkoFyXIu86GqbTohdnWWCBKEU', 'Episodio 15', 'Mata al Shura'],
-    ['https://mega.nz/embed/qMl3DDbb#FHPb-NCewPcd2PU2Bhjv0rVEcbUMdQw6bwmutlPbd-Y', 'Episodio 16', 'Mata a las marionetas'],
-    ['https://mega.nz/embed/PdkzmJaZ#BLoSCr__lWL0l_He6oCJ1bOKtKHUlXcn1mAXrub-X34', 'Episodio 17', 'Mata la maldición'],
-    ['https://mega.nz/embed/jY1lhTqD#8pb5hiBoZEKMASpRxpVEaVBEgeSdga4hbzZfRF1MFRQ', 'Episodio 18', 'Mata los demonios'],
-    ['https://mega.nz/embed/LNdnBRLC#KbLBVBhJQgWjEueAMjmB2iubx-rZtb1ET6uvG2LWZFk', 'Episodio 19', 'Mata el destino'],
-    ['https://mega.nz/embed/KAlTzKTI#v3vK-ANoFOt2lFpSqvjy76G1piG8ipQihrHQ9cEQWYc', 'Episodio 20', 'Mata el eclipse de Shura'],
-    ['https://mega.nz/embed/PY1nDbCD#xKIgKMwnWZXm9jo7qYzXRoi_tqMwRfbgtIBW0wlu09s', 'Episodio 21', 'Mata a la desesperación'],
-    ['https://mega.nz/embed/OUFRxA4I#_rHefzhEowdsmEsiN-W7M2C-XjQTmhfR2XViG-9iXlc', 'Episodio 22', 'Mata a la hermana menor'],
-    ['https://mega.nz/embed/3FslxJbb#C9p4e9n88oBTNVBMdp723DZPmyWud7zRvcoYIvFPbBo', 'Episodio 23', 'Mata al Emperador'],
-    ['https://mega.nz/embed/Oc1glQjI#3yO7xZOcxEETjg-xjqtykwd5cgB1PQ8HkGPe8A708Jc', 'Episodio 24', 'Akame ga Kill!']
+    ['https://mega.nz/embed/duN1HRAZ#1fU1rtYB2uYVaKN45eopFaQ0ZvoApS88I4wwrIEM6go', 'Episodio 1', 'Mata la oscuridad'],
+    ['https://mega.nz/embed/Z7ckgSZY#xRkJ4VaKkMlhXjF9y7VuLxS_gh9Cyli9n1stjeJQdJY', 'Episodio 2', 'Mata la autoridad'],
+    ['https://mega.nz/embed/RmkRWLCC#M5mpXkLdrrTlRrplrP4-ytxxqgzWNAVNhyNcZjQedQc', 'Episodio 3', 'Mata las preocupaciones'],
+    ['https://mega.nz/embed/1m9XWQpJ#-vdQgCQ_cT89kQV1uycRX0T5vkwfbH0504sn2j-MmD8', 'Episodio 4', 'Mata al portador del arma imperial'],
+    ['https://mega.nz/embed/h6lEnYqS#Pw401_TprY-8bu0AciVutR0GUgcLKeD0Yv5GRGCVc2w', 'Episodio 5', 'Mata el sueño'],
+    ['https://mega.nz/embed/xzsEARAS#xzjyMhQCXQlUU6N69HKO-JpsjgNKQHptpq83qxHW18Q', 'Episodio 6', 'Mata la justicia absoluta'],
+    ['https://mega.nz/embed/dn1GSZCZ#0de3eqpZtpESi1tm2B6w4ae_Fr6zRg-g1t9dvuIpO6Q', 'Episodio 7', 'Mata a los tres (Parte 1)'],
+    ['https://mega.nz/embed/o68BkC7b#n1cDTUNCyHAGxGtBPkoQHgIM3wxUH7tvE5UxLu1YvnY', 'Episodio 8', 'Mata a los tres (Parte 2)'],
+    ['https://mega.nz/embed/sil2DQgY#YYP8LWlqNXwJ6OuBVsT5qxUhCOLHS6_1DVhM8Sk8mj4', 'Episodio 9', 'Mata a los maníacos de las batallas'],
+    ['https://mega.nz/embed/Fyt0gS6R#BUpTbIoAjwM1BvpmZdrIYhRsEpWSXzc7KrH1m35wCN0', 'Episodio 10', 'Mata a la tentación'],
+    ['https://mega.nz/embed/Vq9GWI6K#nuAO7p5xmWkImH0C4RQTLUdhkWbFmYi5_VjCwI0Go9w', 'Episodio 11', 'Mata al doctor Mad'],
+    ['https://mega.nz/embed/IzdGwJ5J#t7ggjcQjmO4JxPkB6P9Usxw46xy_vnFkomgtjFt-Gys', 'Episodio 12', 'Mata a los recién llegados'],
+    ['https://mega.nz/embed/sjVmSJzJ#DDg7lWtcvpnwq4DbnU3I4fqMetf-uDSYXw8ufWC0mGo', 'Episodio 13', 'Mata las molestias'],
+    ['https://mega.nz/embed/E39W1DSY#v2jJARyG9oHmdsQ5Em0i-_oVGW0MzGEbk80I1b68I_g', 'Episodio 14', 'Mata a la enorme criatura peligrosa'],
+    ['https://mega.nz/embed/dq8nFLbS#wTjcAhxlYu4LratkBmcPEsYIIoa9C-v2jA454J2JydM', 'Episodio 15', 'Mata al Shura'],
+    ['https://mega.nz/embed/Ej1zFBrY#IvyeZYGrqQjgq-xJSb4P9HB9B3OQjvCBZGOp5H_mf4g', 'Episodio 16', 'Mata a las marionetas'],
+    ['https://mega.nz/embed/07dyGBwR#VPXidTMj4OoC25gtyNi1cxNkVRO_sd4lRTSAirCB7KE', 'Episodio 17', 'Mata la maldición'],
+    ['https://mega.nz/embed/1vMG1JBK#bEyhPPy8293bwadS4Rnx7mryqGZ0mO7KsLeMUYuD5X4', 'Episodio 18', 'Mata los demonios'],
+    ['https://mega.nz/embed/AztkkLZS#3B8DzkUOehjMIu6lJxgHan9wHvRKgOPszxHK9QX5DeU', 'Episodio 19', 'Mata el destino'],
+    ['https://mega.nz/embed/JzUx2TDB#VUa0kqzJFvBno_sX7BI9nFDxcJjMtadGz7e7e5W1nGs', 'Episodio 20', 'Mata el eclipse de Shura'],
+    ['https://mega.nz/embed/l7VV2YaL#7-z9YB2WsY_jHHX1mmLLfrYZ1DI_obeSgGutdsiG15Q', 'Episodio 21', 'Mata a la desesperación'],
+    ['https://mega.nz/embed/13ESxKYD#qSBq4nbH0yP83xPzN4lIoMxNiKN5OwuWpI3zIn7WPpw', 'Episodio 22', 'Mata a la hermana menor'],
+    ['https://mega.nz/embed/s2dTVBAb#JObs2MoIdRNL7IRw55zthPkRJx1TP_ZY_063XEHU4fk', 'Episodio 23', 'Mata al Emperador'],
+    ['https://mega.nz/embed/VntHSZDa#f8qlBRgzBTWGBBB6nWNK00Hb0KNNDhwD_tn7cyMQbcc', 'Episodio 24', 'Akame ga Kill!']
 ].map(([url, title, description], index) => [
     url,
     title,
@@ -3471,6 +3439,7 @@ const tokyorevengersSeason4Episodes = [
     ['https://mega.nz/embed/XpYkwD6B#yS76KJK2AKjuNvzxnFmFvE6iQT5BW-fI7HcWioeobhY', 'Episodio 8', 'Devuelve', 'https://m.media-amazon.com/images/M/MV5BOTliZTdmYmItYTg3ZC00NjhjLWI5ZDItZDIwYTZhMTE4MzQ0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
     ['https://mega.nz/embed/aHIW0LSQ#CmBf3ITwDVDQZtKxgqA9QgmRBw9skjqUUvBsjr2uXGk', 'Episodio 9', 'Gangster', 'https://m.media-amazon.com/images/M/MV5BM2YzMWRlZjYtMzNjOS00Nzk5LWFjZTctOTQ1MmVlMjE4YmJiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 	['https://mega.nz/embed/DeIBkYxB#RL6UR7TrzXYIcN127s_HneWIYTsH6c7EOY2XPvIWM30', 'Episodio 10', 'Escalofriante', 'https://m.media-amazon.com/images/M/MV5BNGU3YzdhMWEtMGRkMC00MzY2LThkOGEtMDFmZDE0NGQxYzFjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/X8pzRDKA#VLUZHKJakkHra_kLxzkSx7BOO_eGfQF5T47z939pKaE', 'Episodio 11', 'Hacer aliados', 'https://m.media-amazon.com/images/M/MV5BNGU3YzdhMWEtMGRkMC00MzY2LThkOGEtMDFmZDE0NGQxYzFjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
 ].map(([url, title, description, image]) => [
     url,
     title,
@@ -5611,6 +5580,81 @@ const blueboxSeason2Episodes = [
     'iframe'
 ]);
 
+const mobpsychoSeason1Episodes = [
+    ['https://mega.nz/embed/l7sQmD6B#EMWF1AOVrFzttc5bndNm4x21UEy9OY_Q4S7HHt1Sf54', 'Episodio 1', 'Psíquico autoproclamado: Reigen Arataka ~Y Mob~', 'https://m.media-amazon.com/images/M/MV5BMWZlNGYzZTctYjhhYy00ZWEyLWIzODctMTZiNTQ3NzIzOTQ3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/82EA3TSZ#h8qcC2wYi4gkt_Z9kDa_I9A8vvcqEu7YBlYewZzVZdw', 'Episodio 2', 'Dudas sobre la juventud ~El club de telepatía aparece~', 'https://m.media-amazon.com/images/M/MV5BODY5ODk4NzQtNzg1Yi00NWI4LTk1Y2MtZTY0NzI3N2M3NDkwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/1ykCGQrI#S2k41zgUmpeZ0D1scdHLjEBC_KYWVxj3o_UDmtC84Iw', 'Episodio 3', 'Una invitación a una reunión ~En pocas palabras, sólo quiero ser popular~', 'https://m.media-amazon.com/images/M/MV5BZDVjOWE2ZmEtNmRmYS00NmQzLWI4MTktODljMDdiMDM5NGU5XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=YUlzUkxPcUhweERyaEV2RkZmUWltZ1BGTnE2bnpRWHlNM3hYeHQyckc4Z2EvWnE1WTI3YkhTZU1iWjFBb2ZPditQM0hHQzB6cTFpUUhFMldUVUlJVlE9PTo6TW7U6vNzbFFzlnQpronjig--&t=46f6215956d7c46255d00263c715c9d4&op=MzI0NDg=', 'Episodio 4', 'Evento solo para idiotas ~Kin~', 'https://m.media-amazon.com/images/M/MV5BMTMzYjI5YmUtMjM0OS00NjEwLWJiNDQtMjBmYmIzYjY0OTkxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=OEM1QVpIQmRURy82UWpYOVdWOHpjVWdtY3RDZCt2TitNUGp6Y3dJSTdKNjBKZklCekV0dFhSMjFmd3ZnbmN3aC9HbVZqUHpIRURqK3NxaDRaZDBubnc9PTo6wviDFCMLhJbUKfsUzzNfKg--&t=bf851291196d497a5bd64847085f5603&op=MzI1MDQ=', 'Episodio 5', 'Ochimusha ~Poderes psíquicos y yo~', 'https://m.media-amazon.com/images/M/MV5BMTMwNjY3YjMtYjRiZS00NjFlLWEyNTUtNWFmYjA0ODg1MWE3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=M2h6SlB4ZE5yM3RFM2ZDT3ovUStUc3EyaTVrSzkrSThRbm9obGdRQ1JYMjI3VHdMblB3UlhiYml5TFRZRFRHWkc3N291eml2N1hLZzlMS1gzRm40alE9PTo64jev52J1JZwsz7zl6Of8lw--&t=262e7707a161061c2b75c75215c2c4a9&op=MzI1NTU=', 'Episodio 6', 'Discordia ~Para ser uno~', 'https://m.media-amazon.com/images/M/MV5BMjRkODc1MTYtMGEwZS00NDY2LWJlYWYtNWM4ZTM3ZmM1ZWI2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/oyczmJJJ#LKVsZchFp8MHU-0CfNOIuv85fXUf8bMKBdinkl09vY8/AuthToken/czmJJJ/LKVsZchFp8MHU-0CfNOIuv85fXUf8bMKBdinkl09vY8/-11', 'Episodio 7', 'Exaltación ~Solo he conseguido pérdidas~', 'https://m.media-amazon.com/images/M/MV5BODYzMGZmODItNTlmZS00OTg0LWExZjgtZjU2NGMxNjg3YTEwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/B3dV2SgS#4FkV8A6F6MTbQRjcjsAgRRIS25XNmDviPQDj4y5KmqI', 'Episodio 8', 'El mayor se postra ~Intenciones destructivas~', 'https://m.media-amazon.com/images/M/MV5BMWYzYmJlMDUtZTZjYi00NWJjLWE1ZTAtZjg5MDc2YzBiMmE1XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=RXVFaEVITnVUWDgvaUdrQ1BVZ0ZUbzZxWVZ3R1RhaFB2U3diTVZRNUhHUDBLN2ZqQ3Z1RlhlWTNROU1oU0tBODBvcEUzUCtULzJYckZ6ck1vdmdHL2c9PTo6akNGpi8RHZr7mjkV.6hKFw--&t=4d1167f353e66de571a72c70f36e6af7&op=MzI3MTk=', 'Episodio 9', 'Garra ~Séptima división~', 'https://m.media-amazon.com/images/M/MV5BNTY4OGNlNTgtNmMwMy00NzFhLWEyNzQtYWQ1NzM5MTUwMDUwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=UW05NUdKRSt1dGJBa09hUllFNDk2OE42NEEzVHNFQkNNLyt3MDFrT01rYmp0REhtQ1Nabk9oNUNRRTZXS3pMeE5nZUVFTS9Kc3N6NnVYM29EM3pITEE9PTo6rg2n_Dd0Zn5N5K_oJBzmeA--&t=1f545e75bb38bd91a2d1ecdf4fd579a5&op=MzI3NzM=', 'Episodio 10', 'El aura atroz ~Mente maestra~', 'https://m.media-amazon.com/images/M/MV5BZjQ3NjRmYzYtYWRlNy00YmU3LWI1ZWUtZGE4N2JhMzk3MzhjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=L1NpbVhHM1VsbG5jVTBUREZHVnFlcXBGOTAwa3RzMDNZQWZkV2JxMTRPZjhtSGp3aENvSGl2TUN4TXFrajFKN05jZXBGSlhoWXpaTDdDTjNKcTdaVnc9PTo6OCaNMfAYJj4mmWcnSAlkUg--&t=33410819536ec64f62d77277c4af5c66&op=MzI4MjM=', 'Episodio 11', 'Maestro ~Líder~', 'https://m.media-amazon.com/images/M/MV5BNDJiZjVlYmEtZDc3OS00Y2VmLWE4N2UtOTQ2N2I5MmE4NzMwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://jkanime.net/jkplayer/um?e=UE0vK3JPdnIwRzF5bmZBckpMMDkyK2NUNGtmTFdPbjRRVzJjOUlFbS8vdWNobHN1LzNFVDdsWk5XbGdCak1aZGZXUFdzOUh2a3R6SXpnN0dQL2V2NkE9PTo6jkhVvHw1PWFUJv.DYr28NA--&t=9ffe7d903de2691357188406c25cadf8&op=MzI4ODU=', 'Episodio 12', 'Mob y Reigen ~Un gigante Tsuchinoko aparece~', 'https://m.media-amazon.com/images/M/MV5BNTNiNDRlOTItMGFhNS00YTYxLTgxNTktZGY2Y2EwZTAwZjRhXkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const mobpsychoMovie1Episodes = [
+    ['https://mega.nz/embed/gON1xbAI#VVyXexli4uBwJyhOHfWpqe3gY9ctpMKnJZhU2QlJw_s', 'Especial Recopilatorio', 'Mob Psycho 100 Reigen: The Miraculous Unknown Psychic', 'https://m.media-amazon.com/images/M/MV5BNjk5MDEwODYtMDA0Mi00NTMyLWEzNjYtZTMwZjhiNDJiYjdmXkEyXkFqcGc@._V1_QL75_UX108_.jpg'],
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const mobpsychoSeason2Episodes = [
+    ['https://mega.nz/embed/tmlXjRQZ#pM750Pz7vy74SV8uCzCHU1_W9Vpf1Ln7wOEH5OtEKzM', 'Episodio 1', 'Hecho pedazos ~Hay alguien viendo~', 'https://m.media-amazon.com/images/M/MV5BZGI0MmNjODYtZDkwZi00YjcwLTk2ZmYtZGZiNTllNDJkNTRkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8vsklJqL#a4XRHUUTXh5baJ3x_GDl7apm-MHZJhVQHtMqkVhfltY', 'Episodio 2', 'Leyendas urbanas ~Encontrándose con rumores~', 'https://m.media-amazon.com/images/M/MV5BYzBlMmVlNTYtYzc5Mi00NjcyLWIwMmItOTA5YWEwZDVkMTJmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Fq9AFYpS#3G8RoWP36O22JaymOA0BtGIy2r2eOoTLTkvRVZtBMrY', 'Episodio 3', 'Un peligro tras otro ~Degeneración~', 'https://m.media-amazon.com/images/M/MV5BYjcyNWQ0MzYtNGY1ZC00MGQ5LWEwNDMtMTA3MDYxNGRhMjNmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/QvkFWKKR#GQiUEgsrk9yjB_1KvXmv9ppJo77N5Yznrfxbe5PgzfQ', 'Episodio 4', 'Interior ~Espectro~', 'https://m.media-amazon.com/images/M/MV5BZmU0MjcyYWUtOTdjNS00ZGVlLTk5ZGItNmMyYTA4MDlkZTExXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/8ntkSYbb#UamzbQVQe_wmhpxUTiEinzc0ePe40nG0c82nXCrkDHY', 'Episodio 5', 'Discordia ~Elección~', 'https://m.media-amazon.com/images/M/MV5BODQ2NWU0MjItNzRiZi00YWYzLTkzNmYtYWU2OTdjZTBhYTMxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Z7EFzJbD#ClnkAuuJsdRdHuQfHAWKYXDcimvocz-sGgrM_UbkniA', 'Episodio 6', 'Un día blanco solitario', 'https://m.media-amazon.com/images/M/MV5BYzE2ZTA1ZmQtYjRlZi00NWY1LTk5Y2QtOTNjNmQ4YTkxNTJhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/ovVhAApC#-AAaDNiZpGMcbV9sXn-DiiY4nnpF1HJo7zGgq-2-f84', 'Episodio 7', 'Fase final ~Identidad~', 'https://m.media-amazon.com/images/M/MV5BOGRkNjM4ZjMtOTQ4OC00YzkwLWEzNzctYjQ1MGUxYjVhZmIwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/4jtzwBBQ#XgRGMYDgdzt7L5pJVgtTLhg2vAKiX4vQi2piVU4Ee8w', 'Episodio 8', 'Aun así ~Avanza~', 'https://m.media-amazon.com/images/M/MV5BZmY0MTZjYzAtZTQ3MS00ZjE0LWJkZjYtZWQyYjEyYjBkY2NmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/c3Mz0S7Z#w8jDfVzRQ8hEWRSz7mHvZC0QO7RgQU3vWCxBg_W6tEE', 'Episodio 9', 'Muéstralo ~Reunión~', 'https://m.media-amazon.com/images/M/MV5BMmMzZDI2ZTktMGU5ZS00MGYwLWE0MjQtNGQ4MmI2ZGJjYTYxXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/k7FUAIoS#KZ6X9Ynu4L98n5PvbOl4Rh6FKcjoCgyrrkDIsjmRYpI', 'Episodio 10', 'Colisión ~Potencia~', 'https://m.media-amazon.com/images/M/MV5BZmY5MjcwMzYtN2NjYy00ZGUyLWIzZjItNTdmOGFkMDg2ZWNjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/cysR2Z5Y#5X-bSKolnWdcfJgz8NaQcxCLjVJhImy-LmrTVAniHWo', 'Episodio 11', 'Guía ~Psíquicos perceptivos~', 'https://m.media-amazon.com/images/M/MV5BNjEyOGRlN2EtMTAzZi00N2I2LWFhYzUtMmEzOWU2MjZhYzNmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/k69QVLiS#MDPji4s-Bf11LAnNYjOF85XtcIKusVLd6JS9v_lCoNE', 'Episodio 12', 'Batalla del retorno de la sociedad ~Amistad~', 'https://m.media-amazon.com/images/M/MV5BN2FiM2JlNDUtODQzZS00MDFjLTk0OTUtYzAxNzU3MWJjM2JjXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/oyd02IjA#mmit_Zdyp5cB99ZLwgAJoF8zoHSctqXwOLgG-ultYzk', 'Episodio 13', 'Batalla contra el jefe ~La última luz~', 'https://m.media-amazon.com/images/M/MV5BOTcwZmQ0YzAtZWZkNi00MGIzLWEyYjMtMjU0Yjg1ZjFhZmJkXkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+const mobpsychoSeason3Episodes = [
+    ['https://mega.nz/embed/ZqcnHIII#Qun60b0Y30EocUtmQW-95_pFpUEPfdSOBto7ezZeuow', 'Episodio 1', 'El mañana. ~Planes de futuro~', 'https://m.media-amazon.com/images/M/MV5BMGM1OWVlZGMtNTA5Ny00ZGRlLTgyZDktYmU5MThhODg4MzBlXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/tv1mxR6S#dd5V3e08WsiMq4r7I6mgdBmWM7mnUJM8Nte3nprgh6I', 'Episodio 2', '¡Llega el cazador de yokai Haruaki Amakusa! ~¡El ataque de los cien yokai!~', 'https://m.media-amazon.com/images/M/MV5BNDdmYTM0ZWUtMDQwNC00NmRjLWEzMzgtZTgzYTM5ZTY1ZGFmXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/hPsXHYya#jrDZvi9tiwIxf_RfDzMCE6UraIbD7hLD2hjl3QSUL9E', 'Episodio 3', 'Ser arrogante al ~100 %~', 'https://m.media-amazon.com/images/M/MV5BODc4MGVmYTYtMGQ2Yi00YjE2LWIzMzQtODRjZWJkYzRlMWQ3XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/UK9wxQBB#yDy0amdbgUN7aJi-T_9S-zrepsZJGX6RYWLSHSh3D64', 'Episodio 4', 'Árbol Divino 1 ~Aparece el fundador~', 'https://m.media-amazon.com/images/M/MV5BMjhiNzVjNmEtZGIzMi00YTA5LTlmMGItZTA1YzBmOGY2OGExXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/pX1hiBIZ#X_C4qfringEbrGDTfr-3-uFCNHt4Voqhla9s-3X908k', 'Episodio 5', 'Árbol Divino 2 ~Paz~', 'https://m.media-amazon.com/images/M/MV5BMjY4MDRkNDgtMGE3YS00YTdkLTgyYjAtZmZmOTFjNzMyNjJhXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/9DNgXbyK#KROY-0S3mBYiQuoF0zx-ORQknIJkRLLPGHkRr7b7pqU', 'Episodio 6', 'Árbol Divino 3 ~Hoyuelo~', 'https://m.media-amazon.com/images/M/MV5BZGJjMDMzM2MtNWZhYy00ZDA0LTg3ZTktOTg5MzA1YmU5YmE0XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/UX0ATTBK#PEWveXy5bvWrsw3BllBH4nhgtrrszPfoEpMbPWnQW-U', 'Episodio 7', 'Transmitiendo 1 ~Vacaciones de invierno~', 'https://m.media-amazon.com/images/M/MV5BYmFhNjQwODItYThkNC00YzhkLWFmMDItNzdkNDJkMWFiMTM2XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/oXkQXLwJ#qOPtKOOG7KeERumQ_lqdnv5CqfOTFOkdsVHcZabhGq0', 'Episodio 8', 'Transmitiendo 2 ~Encuentro con lo desconocido~', 'https://m.media-amazon.com/images/M/MV5BMDUzN2E3NjEtMjRmNC00NTE3LTg1ZTUtZTJiODNkNzQ0N2Y4XkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/VqMESZwS#tdI4KvsoeWTRFSK0AnwolU7a17r54vPBseOXCNIZ0oE', 'Episodio 9', 'Mob 1 ~Mudanza~', 'https://m.media-amazon.com/images/M/MV5BZWM4OWYzNDgtZDExZi00YTkyLWE4OTQtODgzNmY3YzBhODhkXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/VTcwHDzQ#txl1DRbRYbYlHnkiYtf6WHtsiUoqmoC_I86xTvbaKlU', 'Episodio 10', 'Mob 2 ~Rival~', 'https://m.media-amazon.com/images/M/MV5BNTEyYmZlNWYtZjQ4Yy00ZTQ1LWI5YTUtODkyMmQ0N2VmOTZiXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/Ra0SlbYC#P5STfvLU0wFA-E2l376MH1KE_heFd6XnHqydNIW-ec0', 'Episodio 11', 'Mob 3 ~Trauma~', 'https://m.media-amazon.com/images/M/MV5BODcyZTgxNDEtMDgzYS00YTc0LThhZWQtNTNkYzQ0MTQzYzYwXkEyXkFqcGc@._V1_QL75_UX800_.jpg'],
+    ['https://mega.nz/embed/wCkmHb5D#32YOB1awroZLcMKPWa_mVbDczbofbI69GwEC_GaYtow', 'Episodio 12', 'Confesión: ~A partir de ahora~', 'https://m.media-amazon.com/images/M/MV5BNTI4YWNiNTgtYTJlMC00NWRjLTgwMDgtZmMyYWUyOTg5MmQ4XkEyXkFqcGc@._V1_QL75_UX800_.jpg']
+].map(([url, title, description, image]) => [
+    url,
+    title,
+    description,
+    image,
+    'iframe'
+]);
+
+
 const catalogData = {
 	aventuras: {
 		label: 'CATÁLOGO 01', title: 'Mushoku Tensei', description: 'Cuando un autobús atropella a un joven de 34 años que no ha logrado mucho en su vida, su historia no termina ahí. Habiendo reencarnado en un niño, Rudy aprovechará cada oportunidad para vivir la vida que siempre quiso. ¡Con la ayuda de sus amigos, unas habilidades mágicas recién adquiridas, y el coraje para hacer las cosas que siempre ha soñado, se embarca en una aventura épica, con su...',
@@ -5914,8 +5958,7 @@ const catalogData = {
 	akamegakill: {
 		label: 'CATÁLOGO 40', title: 'Akame ga Kill!', description: 'Bajo el gobierno de un imperio tirano, Tatsumi, un joven espadachín, parte de su pueblo natal para intentar salvarlo de una pobreza extrema. En su viaje conocerá a Akami, una chica que fue comprada por el imperio, criada y entrenada para convertirse en un aasesina de élite miembro del grupo "Night Raid". Juntos, Tatsumi y Night Raid se enfrentarán a la corrupción del imperio.',
 		seasons: [
-			{ title: 'Temporada 1 (JAP SUB)', description: '24 Episodios', cover: 'img/Temp1-AkameGaKill.jpg', videos:akamegakillSeason1Episodes },
-			{ title: 'Temporada 1 (LAT DOBLADO)', description: '24 Episodios', cover: 'img/Portada-AkameGaKill.jpg', videos:akamegakillLATSeason1Episodes }
+			{ title: 'Temporada 1', description: '24 Episodios', cover: 'img/Temp1-AkameGaKill.jpg', videos:akamegakillSeason1Episodes }
 		]
 	},
 	demonslayer: {
@@ -6047,6 +6090,15 @@ const catalogData = {
 			{ title: 'Temporada 2', description: 'En estreno', cover: 'https://a.storyblok.com/f/178900/707x1000/21769b35e2/blue-box-season-2-teaser-visual.jpg/m/filters:quality(95)format(webp)', videos:blueboxSeason2Episodes }
 		]
 	},
+    mobpsycho: {
+		label: 'CATÁLOGO 55', title: 'Mob Psycho 100', description: 'Kageyama Shigeo, apodado "Mob", es un chico con problemas para expresarse pero que en realidad es un poderoso esper. Mob está decidido a llevar una vida normal y mantiene sus poderes especiales reprimidos, pero cuando sus emociones alcancen el nivel del 100%, ¡le ocurrirá algo terrible! Rodeado por falsos espers, espíritus malignos y misteriosas organizaciones, ¿qué hará Mob? ¿Qué elecciones...',
+		seasons: [
+			{ title: 'Temporada 1', description: '12 Episodios', cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6R1pRswlx7SpK093HC-ntKJRCLImOBr_On0ZwqZCw6Q&s=10', videos: mobpsychoSeason1Episodes },
+            { title: 'Mob Psycho 100 Reigen: The Miraculous Unknown Psychic', description: '1 Especial resumen', cover: 'https://m.media-amazon.com/images/M/MV5BMjAzMjU4NDQtZjFkMi00MTNmLTk5MDUtOWEyZmQzZDliNzFhXkEyXkFqcGc@._V1_.jpg', videos: mobpsychoMovie1Episodes },
+			{ title: 'Temporada 2', description: '13 Episodios', cover: 'https://a.storyblok.com/f/178900/640x960/956549597c/mob-psycho-100-ii.jpg/m/filters:quality(95)format(webp)', videos: mobpsychoSeason2Episodes },
+			{ title: 'Temporada 3', description: '12 Episodios', cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEhwtq_9-8GTdIcurgvasG74rRIyWaRFbRnWBp-rNfaM8sYMdTzaImnV0&s=10', videos: mobpsychoSeason3Episodes }
+		]
+	},
 };
 
 const genreLabels = {
@@ -6129,6 +6181,7 @@ const animeGenres = {
     evangelion: ['mecha', 'psicologico', 'ciencia-ficcion', 'drama'],
     yokai: ['comedia', 'sobrenatural', 'fantasia', 'recuentos-de-la-vida'],
     bluebox: ['romance', 'deportes', 'escolar', 'drama'],
+    mobpsycho: ['accion', 'comedia', 'sobrenatural', 'recuentos-de-la-vida']
 };
 
 Object.entries(animeGenres).forEach(([catalogKey, genreIds]) => {
