@@ -6641,7 +6641,7 @@ const bindFavoriteCatalogCards = () => {
         selectedRecommendations.forEach((state) => {
             const { link, body } = createPersonalCard(
                 state,
-                `temporadas.html?catalogo=${encodeURIComponent(state.animeId)}`,
+                `categoria.html?catalogo=${encodeURIComponent(state.animeId)}`,
                 'catalog-recommendation-card'
             );
             const genres = document.createElement('p');
@@ -6966,7 +6966,11 @@ if (videoGrid) {
 	document.querySelector('#category-title').textContent = selectedCatalog.title;
 	document.querySelector('#category-description').textContent = selectedCatalog.description;
 
-	const rawSeasonIndex = Number(new URLSearchParams(window.location.search).get('temporada'));
+	// Sin ?temporada= se abre la última temporada que miraste de esta serie
+	const seasonParam = new URLSearchParams(window.location.search).get('temporada');
+	let savedSeason = null;
+	try { savedSeason = localStorage.getItem(`videon-temporada-${catalogKey}`); } catch (error) { savedSeason = null; }
+	const rawSeasonIndex = Number(seasonParam !== null ? seasonParam : (savedSeason ?? 0));
 	const seasonIndex = Number.isInteger(rawSeasonIndex)
 		&& rawSeasonIndex >= 0
 		&& rawSeasonIndex < selectedCatalog.seasons.length
@@ -6974,21 +6978,26 @@ if (videoGrid) {
 		: 0;
 	const selectedSeason = selectedCatalog.seasons[seasonIndex];
 	const currentCatalogKey = catalogKey;
-	const seasonUrl = `temporadas.html?catalogo=${encodeURIComponent(currentCatalogKey)}`;
-	document.querySelector('.back-link').href = seasonUrl;
-	document.querySelector('#category-label').textContent = `${selectedCatalog.label} · ${selectedSeason.title}`;
+	const seasonUrl = `categoria.html?catalogo=${encodeURIComponent(currentCatalogKey)}`;
+	try { localStorage.setItem(`videon-temporada-${currentCatalogKey}`, String(seasonIndex)); } catch (error) { /* sin almacenamiento */ }
+	const backLink = document.querySelector('.back-link');
+	backLink.href = 'catalogo.html';
+	backLink.textContent = '← Volver al catálogo';
+	document.querySelector('#category-label').textContent = selectedCatalog.seasons.length > 1
+		? `${selectedSeason.title} · ${selectedSeason.description}`
+		: selectedSeason.description;
 	const categoryLabel = document.querySelector('#category-label');
 	const categoryTags = createContentTags(selectedSeason.tags);
 	if (categoryTags) {
 		categoryLabel.appendChild(categoryTags);
 	}
 	document.querySelector('#category-title').textContent = selectedCatalog.title;
-	document.querySelector('#category-description').textContent = selectedSeason.description;
+	document.querySelector('#category-description').textContent = selectedCatalog.description || '';
+	document.title = `${selectedCatalog.title} | VIDEON`;
 	renderBreadcrumbs([
 		{ label: 'Inicio', href: 'index.html' },
 		{ label: 'Catálogo', href: 'catalogo.html' },
-		{ label: selectedCatalog.title, href: seasonUrl },
-		{ label: selectedSeason.title, href: `categoria.html?catalogo=${encodeURIComponent(currentCatalogKey)}&temporada=${seasonIndex}` }
+		{ label: selectedCatalog.title, href: seasonUrl }
 	]);
 
 	const seasonSwitcher = document.querySelector('#season-switcher');
@@ -7038,6 +7047,8 @@ if (videoGrid) {
 		thumbnailContainer.className = 'thumbnail';
 		const coverImage = document.createElement('img');
 		coverImage.src = thumbnail;
+		coverImage.loading = episodeIndex < 4 ? 'eager' : 'lazy';
+		coverImage.decoding = 'async';
 		coverImage.alt = `Portada de ${displayTitle}`;
 		const playButton = document.createElement('span');
 		playButton.className = 'play-button';
@@ -7075,7 +7086,7 @@ if (featuredAnimeGrid) {
 
 		const link = document.createElement('a');
 		link.className = 'catalog-card featured-anime-card';
-		link.href = `temporadas.html?catalogo=${encodeURIComponent(key)}`;
+		link.href = `categoria.html?catalogo=${encodeURIComponent(key)}`;
 		const cover = document.createElement('div');
 		cover.className = 'catalog-cover';
 		const image = document.createElement('img');
@@ -7103,6 +7114,15 @@ const videoError = document.querySelector('#video-error');
 const closeModalButton = document.querySelector('#video-modal .close-modal');
 const nextEpisodeButton = document.querySelector('#next-episode-button');
 const videoActionMessage = document.querySelector('#video-action-message');
+const videoNowTitle = (() => {
+	const content = document.querySelector('#video-modal .video-modal-content');
+	if (!content) return null;
+	const element = document.createElement('p');
+	element.className = 'video-now-title';
+	element.setAttribute('aria-live', 'polite');
+	content.prepend(element);
+	return element;
+})();
 let activeVideoEpisode = null;
 
 const createEpisodeMetadata = (catalogKey, seasonIndex, episodeIndex) => {
@@ -7181,6 +7201,10 @@ function openVideo(cardOrEpisode) {
 	}
 	activeVideoEpisode = episode;
 	window.VIDEON_PROGRESS?.activateEpisode(episode);
+	if (videoNowTitle) {
+		const name = episode.description && !/^episodio\s*\d+$/i.test(episode.description.trim()) ? ` · ${episode.description}` : '';
+		videoNowTitle.textContent = `${episode.series} · ${episode.season} · ${episode.title}${name}`;
+	}
 	if (videoActionMessage) {
 		videoActionMessage.textContent = '';
 		document.body.classList.add('video-is-open');
@@ -7277,6 +7301,14 @@ if (videoModal) {
 			}
 
 			const result = await window.VIDEON_PROGRESS?.markActiveEpisodeCompleted();
+			// Sin sesión no se guarda el progreso, pero se puede seguir viendo
+			if (!result?.success && result?.reason === 'unauthenticated' && nextEpisode) {
+				openVideo(nextEpisode);
+				if (videoActionMessage) {
+					videoActionMessage.textContent = 'Inicia sesión para guardar por dónde vas.';
+				}
+				return;
+			}
 			if (!result?.success) {
 				nextEpisodeButton.disabled = false;
 				nextEpisodeButton.textContent = nextEpisode ? 'Siguiente episodio' : 'Marcar como visto';

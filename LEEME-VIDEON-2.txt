@@ -37,3 +37,12 @@ spotter.html, spotter-page.js, img/zorbo-spotter.png,
 sobre.html, apoyar.html
 ARCHIVOS CAMBIADOS: todos los .html, auth.js (Google dentro de la app) y script.js (solo un arreglo pequeño, la
 lista de capítulos no se ha tocado).
+
+NOVEDADES 2.2
+- Cada serie en una sola página (categoria.html): sinopsis, temporadas en pestañas
+  y los capítulos a la vista. temporadas.html solo redirige allí (los enlaces viejos siguen valiendo).
+  Para series nuevas en catalogo.html usa:  href="categoria.html?catalogo=CLAVE"
+- Se recuerda la última temporada que viste de cada serie.
+- El reproductor muestra qué capítulo estás viendo, y «Siguiente episodio» funciona sin iniciar sesión.
+- Imágenes más ligeras (mismo nombre y misma imagen, la mitad de peso). Las miniaturas cargan al llegar a ellas.
+- El aviso de Navidad solo sale en la portada.

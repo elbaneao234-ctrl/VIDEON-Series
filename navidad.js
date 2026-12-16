@@ -114,7 +114,7 @@
     const hoy = new Date().toDateString();
     let visto = null;
     try { visto = localStorage.getItem(clave); } catch (e) {}
-    if (visto !== hoy) {
+    if (visto !== hoy && document.querySelector('.hero')) {  // solo en la portada
       const t = document.createElement('div');
       t.className = 'vx-xmas-toast';
       t.setAttribute('role', 'status');
@@ -125,7 +125,7 @@
         t.remove();
       });
       document.body.appendChild(t);
-      setTimeout(() => { if (t.isConnected) t.remove(); }, 9000);
+      setTimeout(() => { if (t.isConnected) t.remove(); }, 6000);
     }
 
     if (!quieto) nieve();
