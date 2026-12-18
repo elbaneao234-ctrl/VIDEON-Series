@@ -1,0 +1,208 @@
+/* VIDEON · único archivo de estilos. Sin fuentes externas. */
+:root {
+  --bg: #0b0b0d;
+  --panel: #15151a;
+  --panel-2: #1d1d24;
+  --text: #f4f4f6;
+  --muted: #a3a3ad;
+  --accent: #e3122c;
+  --accent-2: #ff3b4f;
+  --line: rgba(255, 255, 255, .1);
+  --radius: 12px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--font); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+[hidden] { display: none !important; }
+
+/* Foco visible en todo lo que se puede usar con teclado */
+:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+main:focus, [tabindex="-1"]:focus { outline: none; }
+
+.skip {
+  position: absolute; left: 12px; top: -60px; z-index: 10;
+  background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* Cabecera */
+.top {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  height: 60px; padding: 0 clamp(16px, 4vw, 40px);
+  background: rgba(11, 11, 13, .94); border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 900; font-size: 24px; letter-spacing: .04em; text-decoration: none; }
+.logo span { color: var(--accent); }
+.dl {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px;
+  border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none;
+}
+.dl:hover { background: var(--accent-2); }
+
+main { max-width: 1240px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 64px; }
+
+/* Títulos de sección */
+.h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.1; letter-spacing: -.01em; }
+.h2 { font-size: 20px; font-weight: 800; margin: 32px 0 14px; }
+.sub { color: var(--muted); margin-top: 6px; }
+
+/* Rejilla de series */
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.card { display: block; text-decoration: none; border-radius: var(--radius); }
+.card__img {
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover;
+  border-radius: var(--radius); background: var(--panel-2);
+  transition: transform .2s ease;
+}
+.card:hover .card__img, .card:focus-visible .card__img { transform: translateY(-3px); }
+.card__title { margin-top: 8px; font-weight: 700; font-size: 15px; line-height: 1.3; }
+
+/* Fila "Seguir viendo" */
+.row {
+  list-style: none; margin: 0; padding: 0 0 8px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 14px;
+  overflow-x: auto; scroll-snap-type: x proximity;
+}
+.row > li { scroll-snap-align: start; }
+.resume { display: block; text-decoration: none; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
+.resume__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel-2); }
+.resume__body { padding: 10px 12px 12px; }
+.resume__title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume__meta { color: var(--muted); font-size: 13px; }
+.bar { height: 4px; background: var(--line); }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+
+/* Vista de episodio */
+.back { display: inline-block; margin-bottom: 14px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.back:hover { color: var(--text); }
+.watch { display: grid; gap: 24px; }
+.player {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #000; border-radius: var(--radius); overflow: hidden;
+}
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ep-head { margin-top: 14px; }
+.nav { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel-2); text-decoration: none; font-weight: 700; cursor: pointer;
+}
+.btn:hover { border-color: rgba(255, 255, 255, .3); }
+.btn--main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn--main:hover { background: var(--accent-2); }
+.btn[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+
+/* Lista de episodios de la temporada */
+.eps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ep {
+  display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: center;
+  padding: 8px; border-radius: var(--radius); text-decoration: none; background: var(--panel);
+}
+.ep:hover { background: var(--panel-2); }
+.ep[aria-current="page"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ep__img { width: 128px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--panel-2); }
+.ep__num { color: var(--accent-2); font-size: 13px; font-weight: 800; }
+.ep__title { font-weight: 600; line-height: 1.3; }
+
+@media (min-width: 960px) {
+  .watch { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .side { max-height: calc(100vh - 100px); overflow-y: auto; position: sticky; top: 80px; padding-right: 4px; }
+  .side .h2 { margin-top: 0; }
+}
+
+/* Estados: cargando, vacío y errores. Nunca página en blanco. */
+.state {
+  display: grid; gap: 10px; justify-items: center; text-align: center;
+  padding: 64px 16px; color: var(--muted);
+}
+.state__title { color: var(--text); font-size: 22px; font-weight: 800; }
+.state .btn { margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Ficha del anime ---------- */
+.card__meta { color: var(--muted); font-size: 13px; }
+.btn--big { min-height: 50px; padding: 0 24px; font-size: 16px; margin-top: 18px; }
+
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: end;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 40px)); padding: 48px clamp(16px, 4vw, 40px) 24px;
+}
+.hero__bg {
+  position: absolute; inset: 0; z-index: -1;
+  background-size: cover; background-position: center; filter: blur(18px) brightness(.45); transform: scale(1.15);
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(11, 11, 13, .2) 0%, var(--bg) 100%);
+}
+.hero__poster { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 16px 40px rgba(0, 0, 0, .55); background: var(--panel-2); }
+.hero__kicker { font-weight: 800; color: #fff; }
+.hero__type { color: var(--accent-2); }
+.chips { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, .1); font-size: 13px; font-weight: 600; }
+.langs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; }
+.langs__label { color: var(--muted); font-weight: 700; }
+.lang-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; }
+
+.synopsis { margin-top: 8px; padding: 14px 16px; background: var(--panel); border-radius: var(--radius); }
+.synopsis__text { color: #cfcfd6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.synopsis__text.is-open { display: block; }
+.synopsis__more { margin-top: 6px; padding: 4px 0; border: 0; background: none; color: var(--accent-2); font-weight: 700; cursor: pointer; }
+
+.facts { margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.facts > div { padding: 12px; background: var(--panel); border-radius: var(--radius); text-align: center; }
+.facts dt { color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.facts dd { margin: 2px 0 0; font-weight: 800; }
+
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; }
+.tab { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 14px; }
+.tab[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.tile { display: block; height: 100%; text-decoration: none; background: var(--panel); border-radius: var(--radius); overflow: hidden; }
+.tile:hover { background: var(--panel-2); }
+.tile__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel-2); }
+.tile__body { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px 2px; }
+.tile__num { font-weight: 800; }
+.tile__title { display: block; padding: 0 10px 10px; color: var(--muted); font-size: 13px; line-height: 1.3; }
+
+@media (min-width: 720px) {
+  .hero { grid-template-columns: 200px 1fr; gap: 28px; padding-top: 72px; }
+  .hero__poster { width: 200px; }
+}
+
+/* Banderas hechas con CSS */
+.flags { display: inline-flex; gap: 3px; }
+.flag { display: inline-block; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); flex: none; }
+.flag--sub { background: radial-gradient(circle at 50% 50%, #bc002d 0 28%, #fff 30%); }
+.flag--lat { background: radial-gradient(circle at 50% 50%, #8c5a2b 0 14%, transparent 16%), linear-gradient(90deg, #006847 0 33.3%, #fff 33.3% 66.6%, #ce1126 66.6%); }
+.flag--cas { background: linear-gradient(180deg, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%); }
+.ep .flags { margin-top: 4px; margin-left: 6px; vertical-align: middle; }
+
+/* Elegir idioma en el episodio */
+.langpick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.langpick__btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border-radius: 10px; border: 2px solid var(--line); background: var(--panel); font-weight: 700; cursor: pointer;
+}
+.langpick__btn:hover { border-color: rgba(255, 255, 255, .3); }
+.langpick__btn[aria-pressed="true"].langpick__btn--sub { border-color: #4aa8ff; }
+.langpick__btn[aria-pressed="true"].langpick__btn--lat { border-color: #1fbf6a; }
+.langpick__btn[aria-pressed="true"].langpick__btn--cas { border-color: #ffb020; }
+.langpick__btn[aria-pressed="true"] { background: var(--panel-2); }
