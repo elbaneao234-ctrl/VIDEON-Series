@@ -2,7 +2,8 @@ import { listarSeries, buscarSerie, listarEpisodios, listarTodosEpisodios } from
 import { alCambiarRuta } from './router.js';
 import { listarSeguirViendo, escucharReproductor, ultimoDe } from './historial.js';
 import { idiomaPara, guardarIdioma } from './idiomas.js';
-import { vistaCargando, vistaError, vistaInicio, vistaFicha, vistaEpisodio } from './vistas.js';
+import { vistaCargando, vistaError, vistaInicio, vistaFicha, vistaEpisodio, vistaAjustes } from './vistas.js';
+import { saltarRelleno, guardarSaltarRelleno } from './ajustes.js';
 
 const main = document.getElementById('main');
 let viendo = null;   // { ventana, episodio } del iframe que se está reproduciendo
@@ -65,7 +66,7 @@ async function mostrarEpisodio(mio, { slug, temporada, numero }) {
       guardarIdioma(nuevo.id);
       montar(nuevo);
       main.querySelector('.langpick__btn[aria-pressed="true"]')?.focus();
-    });
+    }, saltarRelleno());
     pintar(nodos, `${serie.titulo} T${temporada}E${numero}`);
     viendo = {
       ventana: iframe.contentWindow,
@@ -84,6 +85,7 @@ async function mostrar(ruta) {
     if (ruta.vista === 'inicio') await mostrarInicio(mio);
     else if (ruta.vista === 'anime') await mostrarFicha(mio, ruta);
     else if (ruta.vista === 'ver') await mostrarEpisodio(mio, ruta);
+    else if (ruta.vista === 'ajustes') pintar(vistaAjustes(saltarRelleno(), guardarSaltarRelleno), 'Ajustes');
     else if (ruta.vista === 'episodio-inexistente') pintar(vistaError('Episodio no encontrado', 'La dirección de este episodio no es válida.'));
     else pintar(vistaError('Página no encontrada', 'Esta dirección no existe en VIDEON.'));
   } catch {
