@@ -66,6 +66,13 @@ function filaSeguirViendo(items) {
   );
 }
 
+// Misma tarjeta que el catálogo de la web de siempre: portada y título debajo.
+function tarjetaSerie(serie) {
+  return h('a', { class: 'card', href: enlaceAnime(serie.slug) },
+    h('span', { class: 'card__cover' }, imagen(serie.portada, `Portada de ${serie.titulo}`, 300, 450, 'card__img')),
+    h('span', { class: 'card__title', text: serie.titulo }));
+}
+
 export function vistaInicio(series, seguirViendo) {
   return [
     h('h1', { class: 'h1', text: 'Series' }),
@@ -75,12 +82,7 @@ export function vistaInicio(series, seguirViendo) {
       series.length
         ? h('ul', { class: 'grid' }, series.map((serie) =>
             h('li', {},
-              h('a', { class: 'card', href: enlaceAnime(serie.slug) },
-                imagen(serie.portada, `Portada de ${serie.titulo}`, 300, 450, 'card__img'),
-                h('p', { class: 'card__title', text: serie.titulo }),
-                serie.tipo || serie.anio
-                  ? h('p', { class: 'card__meta', text: [serie.tipo, serie.anio].filter(Boolean).join(' · ') })
-                  : null))))
+              tarjetaSerie(serie))))
         : h('div', { class: 'state' }, h('p', { class: 'state__title', text: 'Aún no hay series' })))
   ];
 }

@@ -23,7 +23,7 @@ const eq = (valor) => `eq.${encodeURIComponent(valor)}`;
 const CAMPOS_EPISODIO = 'id,temporada,numero,titulo,miniatura,url,url_latino,url_castellano,relleno';
 
 export function listarSeries() {
-  return consultar('series?select=slug,titulo,portada,tipo,anio&order=titulo.asc');
+  return consultar('series?select=slug,titulo,portada&order=titulo.asc');
 }
 
 export async function buscarSerie(slug) {
