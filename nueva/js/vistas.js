@@ -27,6 +27,8 @@ const banderas = (lista) => lista.length
   ? h('span', { class: 'flags', role: 'img', 'aria-label': `Idiomas: ${lista.map((i) => i.nombre).join(', ')}` }, lista.map(bandera))
   : null;
 
+const marcaRelleno = (ep) => ep.relleno ? h('span', { class: 'tag-relleno', text: 'Relleno' }) : null;
+
 export function vistaCargando() {
   return h('div', { class: 'state', role: 'status' }, h('p', { class: 'state__title', text: 'Cargando…' }));
 }
@@ -111,7 +113,7 @@ export function vistaFicha(serie, episodios, temporada, ultimo) {
   const empezar = ultimo
     ? h('a', { class: 'btn btn--main btn--big', href: enlaceEpisodio(serie.slug, ultimo.temporada, ultimo.numero), text: `▶ Seguir · T${ultimo.temporada} E${ultimo.numero}` })
     : primero
-      ? h('a', { class: 'btn btn--main btn--big', href: enlaceEpisodio(serie.slug, primero.temporada, primero.numero), text: '▶ Ver episodio 1' })
+      ? h('a', { class: 'btn btn--main btn--big', href: enlaceEpisodio(serie.slug, primero.temporada, primero.numero), text: `▶ Ver episodio ${primero.numero}` })
       : null;
 
   const datos = [
@@ -153,11 +155,12 @@ export function vistaFicha(serie, episodios, temporada, ultimo) {
               h('a', {
                 class: 'tile',
                 href: enlaceEpisodio(serie.slug, ep.temporada, ep.numero),
-                'aria-label': `Episodio ${ep.numero}${ep.titulo ? `: ${ep.titulo}` : ''}`
+                'aria-label': `Episodio ${ep.numero}${ep.relleno ? ' (relleno)' : ''}${ep.titulo ? `: ${ep.titulo}` : ''}`
               },
                 imagen(ep.miniatura, '', 320, 180, 'tile__img'),
                 h('span', { class: 'tile__body' },
                   h('span', { class: 'tile__num', text: `Ep. ${ep.numero}` }),
+                  marcaRelleno(ep),
                   banderas(idiomasDe(ep))),
                 ep.titulo ? h('span', { class: 'tile__title', text: ep.titulo }) : null))))
         : h('div', { class: 'state' }, h('p', { class: 'state__title', text: 'Sin episodios todavía' })))
@@ -166,10 +169,10 @@ export function vistaFicha(serie, episodios, temporada, ultimo) {
 
 /* ---------- Episodio ---------- */
 
-export function vistaEpisodio(serie, temporada, episodios, actual, idioma, alCambiarIdioma) {
+export function vistaEpisodio(serie, temporada, episodios, actual, idioma, alCambiarIdioma, sinRelleno = false) {
   const indice = episodios.indexOf(actual);
   const anterior = episodios[indice - 1];
-  const siguiente = episodios[indice + 1];
+  const siguiente = episodios.slice(indice + 1).find((ep) => !(sinRelleno && ep.relleno));
   const titulo = actual.titulo || `Episodio ${actual.numero}`;
   const subtitulo = `Temporada ${temporada} · Episodio ${actual.numero}${actual.titulo ? ` · ${actual.titulo}` : ''}`;
   const disponibles = idiomasDe(actual);
@@ -208,7 +211,8 @@ export function vistaEpisodio(serie, temporada, episodios, actual, idioma, alCam
           selector,
           h('div', { class: 'ep-head' },
             h('h1', { class: 'h1', id: 'titulo-ep', text: serie.titulo }),
-            h('p', { class: 'sub', text: subtitulo })),
+            h('p', { class: 'sub', text: subtitulo }),
+          actual.relleno ? h('p', { class: 'sub' }, h('span', { class: 'tag-relleno', text: 'Relleno' })) : null),
           h('nav', { class: 'nav', 'aria-label': 'Episodios' },
             boton(anterior, '← Anterior', false),
             boton(siguiente, 'Siguiente →', true))),
@@ -224,9 +228,34 @@ export function vistaEpisodio(serie, temporada, episodios, actual, idioma, alCam
                 imagen(ep.miniatura, '', 128, 72, 'ep__img'),
                 h('span', {},
                   h('span', { class: 'ep__num', text: `Episodio ${ep.numero}` }),
+                  marcaRelleno(ep),
                   ep.titulo ? h('br') : null,
                   ep.titulo ? h('span', { class: 'ep__title', text: ep.titulo }) : null,
                   banderas(idiomasDe(ep)))))))))
     ]
   };
+}
+
+/* ---------- Ajustes ---------- */
+
+export function vistaAjustes(sinRelleno, alCambiar) {
+  const casilla = h('input', {
+    type: 'checkbox',
+    id: 'saltar-relleno',
+    class: 'switch__input',
+    role: 'switch',
+    onchange: (evento) => alCambiar(evento.target.checked)
+  });
+  casilla.checked = sinRelleno;
+  return [
+    h('h1', { class: 'h1', text: 'Ajustes' }),
+    h('div', { class: 'ajuste' },
+      h('label', { class: 'switch', for: 'saltar-relleno' },
+        casilla,
+        h('span', { class: 'switch__track', 'aria-hidden': 'true' }),
+        h('span', { class: 'switch__text' },
+          h('strong', { text: 'Saltar relleno' }),
+          h('span', { text: 'El botón «Siguiente» se salta los capítulos de relleno. Siguen saliendo en la lista, marcados.' })))),
+    h('p', { class: 'sub', text: 'Se guarda en este navegador.' })
+  ];
 }

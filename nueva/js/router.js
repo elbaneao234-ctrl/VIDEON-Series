@@ -2,10 +2,11 @@
 //   #/                                 → inicio
 //   #/anime/<slug>[/<temporada>]       → ficha del anime
 //   #/ver/<slug>/<temporada>/<numero>  → episodio
+//   #/ajustes                          → ajustes
 
-const entero = (valor, porDefecto) => {
+const entero = (valor, porDefecto, minimo = 1) => {
   const n = Number(valor ?? porDefecto);
-  return Number.isInteger(n) && n > 0 ? n : null;
+  return Number.isInteger(n) && n >= minimo ? n : null;
 };
 
 export function leerRuta(hash = location.hash) {
@@ -16,6 +17,7 @@ export function leerRuta(hash = location.hash) {
     return { vista: 'no-encontrada' };
   }
   if (partes.length === 0) return { vista: 'inicio' };
+  if (partes[0] === 'ajustes' && partes.length === 1) return { vista: 'ajustes' };
 
   if (partes[0] === 'anime' && partes[1]) {
     const temporada = partes[2] === undefined ? null : entero(partes[2]);
@@ -25,8 +27,8 @@ export function leerRuta(hash = location.hash) {
 
   if (partes[0] === 'ver' && partes[1]) {
     const temporada = entero(partes[2], 1);
-    const numero = entero(partes[3], 1);
-    if (temporada && numero) return { vista: 'ver', slug: partes[1], temporada, numero };
+    const numero = entero(partes[3], 1, 0);   // el episodio 0 existe (p. ej. Mushoku Tensei)
+    if (temporada !== null && numero !== null) return { vista: 'ver', slug: partes[1], temporada, numero };
     return { vista: 'episodio-inexistente', slug: partes[1] };
   }
 
