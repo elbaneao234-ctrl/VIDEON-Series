@@ -876,6 +876,7 @@ async function cargarCatalogo() {
 <script>
 (async () => {
 const REAL = true;
+const EN_APP = /VIDEONApp/.test(navigator.userAgent); // la APK de VIDEON añade «VIDEONApp/x.y» al navegador
 const D = await cargarCatalogo();
 const by = Object.fromEntries(D.map(s => [s.slug, s]));
 const $ = id => document.getElementById(id);
@@ -1533,7 +1534,7 @@ function startWatch(slug, t, e) {
 /* Aviso en la web: mejor con la app (en la app no sale) */
 function appBanner() {
   let off = false; try { off = sessionStorage.getItem('vx-ban-off'); } catch {}
-  if (off || ST.enApp) { document.querySelector('.appban')?.remove(); document.body.classList.remove('has-ban'); return; }
+  if (off || ST.enApp || EN_APP) { document.querySelector('.appban')?.remove(); document.body.classList.remove('has-ban'); return; }
   if (document.querySelector('.appban')) return;
   const b = document.createElement('div'); b.className = 'appban';
   b.innerHTML = '<span><b>Mejor con la app.</b> Para la mejor experiencia, descarga la app de VIDEON para Android.</span><button class="b b-red" id="ban-dl">Descargar</button><button class="x2" id="ban-x" aria-label="Cerrar aviso">×</button>';
@@ -1823,7 +1824,7 @@ addEventListener('claude:export', e => e.detail.setRows('#sres', D.map(s => ({Se
 
 intro(); premios(); drawFixed(); drawAvatars(); drawLevel(); route(); applyXmas(); drawSysSet(); appBanner(); onScroll(); drawRelleno();
 if (window.VX_OFFLINE) toast('Sin conexión: se muestra lo último guardado');
-if (/; wv\)/.test(navigator.userAgent) && !ST.registrado) appSim('inicio');
+if (EN_APP && !ST.registrado) appSim('inicio');
 })();
 </script>
 <script src="avatar.js" defer onload="window.vxAvatarReady&&vxAvatarReady()"></script>
