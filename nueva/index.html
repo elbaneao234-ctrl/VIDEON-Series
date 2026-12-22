@@ -878,7 +878,7 @@ async function cargarCatalogo() {
 const REAL = true;
 const EN_APP = /VIDEONApp/.test(navigator.userAgent); // la APK de VIDEON añade «VIDEONApp/x.y» al navegador
 const D = await cargarCatalogo();
-const by = Object.fromEntries(D.map(s => [s.slug, s]));
+const by = Object.assign(Object.create(null), Object.fromEntries(D.map(s => [s.slug, s])));
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LOCALIMG = new Set(FALLBACK.map(s => s.slug));
@@ -1549,9 +1549,9 @@ function appSim(step) {
     <button class="b b-red" data-sim="registro" style="justify-content:center">Crear cuenta</button><button class="b b-gl" data-sim="login" style="justify-content:center">Ya tengo cuenta</button>
     <p class="tag">Al actualizar la app no sale esta pantalla: solo la primera vez.</p></div>`;
   if (step === 'registro') o.innerHTML = `<div class="phone"><button class="simskip" data-sim="cerrar">Ahora no</button><h2 style="font-family:var(--title);font-weight:400;font-size:40px;margin:0">Crear cuenta</h2>
-    <input id="sim-u" maxlength="20" placeholder="Nombre de usuario" autocomplete="off"><input type="password" placeholder="Contraseña" id="sim-p"><button class="b b-red" data-sim="avatar" style="justify-content:center">Siguiente: tu avatar</button><p class="tag">Tu perfil se guarda en este móvil.</p></div>`;
+    <input id="sim-u" maxlength="20" placeholder="Nombre de usuario" autocomplete="off"><button class="b b-red" data-sim="avatar" style="justify-content:center">Siguiente: tu avatar</button><p class="tag">Tu perfil se guarda en este móvil.</p></div>`;
   if (step === 'login') o.innerHTML = `<div class="phone"><button class="simskip" data-sim="cerrar">Ahora no</button><h2 style="font-family:var(--title);font-weight:400;font-size:40px;margin:0">Iniciar sesión</h2>
-    <input id="sim-u" maxlength="20" placeholder="Usuario" value="${esc(nombreJ())}"><input type="password" placeholder="Contraseña"><button class="b b-red" data-sim="bienvenida" style="justify-content:center">Entrar</button></div>`;
+    <input id="sim-u" maxlength="20" placeholder="Usuario" value="${esc(nombreJ())}"><button class="b b-red" data-sim="bienvenida" style="justify-content:center">Entrar</button></div>`;
 }
 function typeSys(el, text, done) { clearInterval(typeT); let i = 0; el.textContent = ''; typeT = setInterval(() => { el.textContent = text.slice(0, ++i); if (i % 3 === 0) sonidoTic(); if (i >= text.length) { clearInterval(typeT); el.classList.remove('typed'); done && done(); } }, 28); }
 function sonidoTic() { if (ST.sonido === false) return; try { const A = window._ac || (window._ac = new (window.AudioContext || window.webkitAudioContext)()); const o = A.createOscillator(), g = A.createGain(); o.frequency.value = 1800; o.type = 'square'; g.gain.value = .015; o.connect(g); g.connect(A.destination); o.start(); o.stop(A.currentTime + .015); } catch {} }
