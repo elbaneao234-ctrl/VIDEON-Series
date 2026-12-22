@@ -10,6 +10,9 @@ window.VIDEON_SUPABASE.client = window.supabase
       window.VIDEON_CONFIG.supabaseAnonKey,
       {
         auth: {
+          // PKCE: la vuelta del inicio de sesión solo vale en el navegador que lo empezó.
+          // Así nadie puede meterte en otra cuenta con un enlace trucado.
+          flowType: 'pkce',
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true

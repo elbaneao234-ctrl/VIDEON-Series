@@ -161,6 +161,9 @@ const VIDEON_PROGRESS = (() => {
     return cache[episodeId] || null;
   };
 
+  // Convierte cualquier texto en texto normal: nunca se interpreta como código de la página
+  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
   const getEpisodeDetails = (episodeId) => {
     for (const catalog of Object.values(window.catalogData || {})) {
       for (const season of catalog.seasons || []) {
@@ -1233,13 +1236,13 @@ const VIDEON_PROGRESS = (() => {
       const percentage = Math.min(100, Math.max(0, Number(item.percentage || 0)));
       return `
         <article class="continue-card">
-          <img src="${item.cover}" alt="${item.series}" />
+          <img src="${esc(item.cover)}" alt="${esc(item.series)}" />
           <div class="continue-card__body">
             <div class="continue-card__meta">
-              <span>${item.series}</span>
-              <span>${item.season}</span>
+              <span>${esc(item.series)}</span>
+              <span>${esc(item.season)}</span>
             </div>
-            <h3>${item.episode}</h3>
+            <h3>${esc(item.episode)}</h3>
             <div class="progress-bar"><span style="width:${percentage}%"></span></div>
             <div class="continue-card__footer">
               <small>${Math.round(percentage)}%</small>
@@ -1440,12 +1443,12 @@ const VIDEON_PROGRESS = (() => {
         </div>
         <div class="profile-box">
           <span class="mini-label">Último episodio</span>
-          <h3>${mappedProgress[0]?.episode || 'Sin registros'}</h3>
+          <h3>${esc(mappedProgress[0]?.episode || 'Sin registros')}</h3>
         </div>
       </div>
       <div class="profile-list">
         <h4>Episodios vistos</h4>
-        ${seen.length ? seen.map((item) => `<div class="profile-row"><span>${item.series}</span><strong>${item.episode}</strong><small>${Math.round(item.percentage || 100)}%</small></div>`).join('') : '<p class="empty-state">Todavía no has marcado episodios como vistos.</p>'}
+        ${seen.length ? seen.map((item) => `<div class="profile-row"><span>${esc(item.series)}</span><strong>${esc(item.episode)}</strong><small>${Math.round(item.percentage || 100)}%</small></div>`).join('') : '<p class="empty-state">Todavía no has marcado episodios como vistos.</p>'}
       </div>
     `;
 
