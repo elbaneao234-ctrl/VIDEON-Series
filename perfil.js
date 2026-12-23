@@ -151,6 +151,7 @@
   };
 
   const renderAll = () => {
+    $('pf-danger').hidden = !state.user;
     const stats = computeStats();
     renderHeader(stats);
     renderBadges(stats);
@@ -206,6 +207,34 @@
     });
   };
 
+  /* ---- Borrar la cuenta (función borrar_mi_cuenta de Supabase: solo borra la de quien la llama) ---- */
+  const bindDelete = () => {
+    $('pf-del-open').addEventListener('click', () => {
+      $('pf-del').hidden = !$('pf-del').hidden;
+      if (!$('pf-del').hidden) $('pf-del-input').focus();
+    });
+    $('pf-del').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const msg = $('pf-del-msg');
+      if ($('pf-del-input').value.trim().toUpperCase() !== 'BORRAR') { msg.textContent = 'Escribe BORRAR para confirmar.'; return; }
+      const button = event.currentTarget.querySelector('button');
+      button.disabled = true;
+      msg.textContent = 'Borrando…';
+      try {
+        const client = window.VIDEON_AUTH.getClient();
+        const { error } = await client.rpc('borrar_mi_cuenta');
+        if (error) throw error;
+        await client.auth.signOut({ scope: 'local' });
+        Object.keys(localStorage).filter((k) => /^(videon|vx-)/.test(k)).forEach((k) => localStorage.removeItem(k));
+        msg.textContent = 'Tu cuenta se ha borrado.';
+        window.location.replace('index.html');
+      } catch (error) {
+        msg.textContent = 'No se pudo borrar la cuenta. Inténtalo otra vez o escribe a videonseries@gmail.com.';
+        button.disabled = false;
+      }
+    });
+  };
+
   /* ---- Spotter (la conexión está en spotter.html) ---- */
   const renderSpotter = () => {
     const status = $('sp-row-status');
@@ -238,6 +267,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     bindEdit();
+    bindDelete();
     bindTabs();
     renderAll();
     load();
