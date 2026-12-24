@@ -635,6 +635,36 @@ a.chip:hover{border-color:var(--red)}
 .dres span{color:var(--mute);font-size:14px}
 .first{display:inline-block;background:linear-gradient(90deg,#ffcf5a,#ff8a3d);color:#000;font-weight:900;padding:6px 12px;border-radius:999px;animation:pop .5s ease}
 @media(max-width:600px){.dop .pct{font-size:44px}}
+/* ===== Manga ===== */
+.mgl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding:22px max(4vw,16px) 10px}
+.mgc{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:left;color:inherit;transition:transform .2s,border-color .2s}
+.mgc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.mgc img{width:78px;aspect-ratio:2/3;object-fit:cover;border-radius:10px}
+.mgc b{font-size:16px;display:block}.mgc small{color:var(--mut);font-size:12.5px;display:block;margin-top:2px}
+.mgt{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(227,18,44,.18);color:#ffb3bd}
+.mgt.ok{background:rgba(31,191,106,.16);color:#8ef0b8}.mgt.or{background:rgba(255,255,255,.1);color:#ddd}.mgt.cb{background:rgba(255,190,60,.16);color:#ffd27a}
+.mgf{padding:0 max(4vw,16px) 40px;max-width:980px}
+.mgh{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:end;margin-top:10px}
+.mgh img{width:120px;aspect-ratio:2/3;object-fit:cover;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.mgh h1{margin:4px 0}.mgh p{margin:0;color:var(--mut)}
+.mgs{margin-top:26px}.mgs h2{font-size:18px;margin:0 0 10px}
+.mgrow{display:grid;gap:10px}
+.mgr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.mgr b{display:block}.mgr span{color:var(--mut);font-size:13.5px}
+.mgr.nx{border-color:rgba(227,18,44,.6);background:linear-gradient(135deg,rgba(227,18,44,.22),var(--panel) 75%)}
+.mgr.dud{border-style:dashed}
+.mgb{display:flex;flex-wrap:wrap;gap:10px}
+.mga{display:grid;gap:3px;padding:12px 16px;border-radius:14px;background:#fff;color:#000;font-weight:800;min-width:220px;max-width:100%}
+.mga small{font-weight:500;color:#444;font-size:12px;max-width:340px}
+.mga.st{background:var(--panel);color:#fff;border:1px solid var(--line)}.mga.st small{color:var(--mut)}
+.mgbox{margin:16px 0 4px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.mgbox svg{width:26px;height:26px;color:#ffcf5a}.mgbox b{display:block}.mgbox span{color:var(--mut);font-size:13.5px}
+.mgbox a{padding:9px 14px;border-radius:999px;background:#fff;color:#000;font-weight:800;font-size:13px;white-space:nowrap}
+.pmg{position:absolute;right:18px;bottom:86px;z-index:5;width:min(380px,calc(100% - 36px));padding:16px;border-radius:16px;background:rgba(12,12,14,.92);border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;animation:mgIn .5s ease both}@keyframes mgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pmg.on{display:grid;gap:8px}.pmg small{color:#ffcf5a;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px}.pmg b{font-size:18px}.pmg span{color:#bbb;font-size:13.5px}
+.pmg .row{display:flex;gap:8px;margin-top:4px}.pmg a,.pmg button{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:800;font-size:13.5px}.pmg a{background:#fff;color:#000}.pmg button{background:rgba(255,255,255,.1);color:#fff;border:0}
+.mgnote{margin-top:22px;font-size:12.5px;color:var(--mut)}
+@media(max-width:600px){.mgh{grid-template-columns:92px 1fr}.mgh img{width:92px}.mgbox{grid-template-columns:auto 1fr}.mgbox a{grid-column:1/-1;text-align:center}.mga{min-width:0;width:100%}}
 /* ===== Navidad (se enciende sola del 1/12 al 7/1) ===== */
 .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:39}
 .lights{position:absolute;left:0;right:0;bottom:-10px;height:16px;pointer-events:none;display:flex;justify-content:space-around;padding:0 8px}
@@ -657,7 +687,7 @@ a.chip:hover{border-color:var(--red)}
 <header class="top gut" id="top">
   <a class="logo" href="#inicio" aria-label="VIDEON, inicio"><img src="img/logo.webp" width="118" height="38" alt="VIDEON"></a>
   <nav class="nav" aria-label="Principal">
-    <a href="#inicio" data-nav="inicio">Inicio</a><a href="#top10" data-nav="top10">Top 10</a><a href="#novedades" data-nav="novedades">Novedades</a><a href="#calendario" data-nav="calendario">Calendario</a><a href="#peliculas" data-nav="peliculas">Películas</a><a href="#generos" data-nav="generos">Géneros</a><a href="#milista" data-nav="milista">Mi lista</a><a href="#parati" data-nav="parati">Para ti</a>
+    <a href="#inicio" data-nav="inicio">Inicio</a><a href="#top10" data-nav="top10">Top 10</a><a href="#novedades" data-nav="novedades">Novedades</a><a href="#calendario" data-nav="calendario">Calendario</a><a href="#peliculas" data-nav="peliculas">Películas</a><a href="#manga" data-nav="manga">Manga</a><a href="#generos" data-nav="generos">Géneros</a><a href="#milista" data-nav="milista">Mi lista</a><a href="#parati" data-nav="parati">Para ti</a>
   </nav>
   <div class="tools">
     <a class="ib" href="#azar" aria-label="Anime al azar" title="Anime al azar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="15" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15" r="1.3" fill="currentColor"/></svg></a>
@@ -781,9 +811,15 @@ a.chip:hover{border-color:var(--red)}
   <div class="duel" id="duel"></div>
   
 </div>
+<div class="page" id="p-manga">
+  <div class="phd gut"><a class="back" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Inicio</a><span class="kick">¿Te has quedado con ganas?</span><h1>Manga</h1><p>Por qué capítulo sigue la historia después de cada temporada.</p></div>
+  <div class="mgl" id="mgl"></div>
+  <p class="note gut">Cada número está comprobado en al menos dos fuentes; si no está claro, no lo ponemos.</p>
+</div>
+<div class="page" id="p-mangaf"><div class="phd gut"><a class="back" href="#manga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Manga</a></div><div class="mgf" id="mgf"></div></div>
 <div class="page" id="p-explorar">
   <div class="phd gut"><a class="back" href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Inicio</a><span class="kick">Todo VIDEON</span><h1>Explorar</h1><p>Todo lo demás, ordenado.</p></div>
-  <div class="exg"><h2>Descubrir</h2><div class="exgrid"><a class="exc" href="#queveo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><b>¿Qué veo hoy?</b><span>Dime cómo estás y te saco 3</span></a><a class="exc" href="#peliculas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><b>Películas</b><span>Para verlas del tirón</span></a><a class="exc" href="#calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Calendario</b><span>Qué sale cada día</span></a></div>
+  <div class="exg"><h2>Descubrir</h2><div class="exgrid"><a class="exc" href="#queveo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg><b>¿Qué veo hoy?</b><span>Dime cómo estás y te saco 3</span></a><a class="exc" href="#manga"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z"/></svg><b>Manga</b><span>Por qué capítulo sigue cada anime</span></a><a class="exc" href="#peliculas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><b>Películas</b><span>Para verlas del tirón</span></a><a class="exc" href="#calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Calendario</b><span>Qué sale cada día</span></a></div>
   <h2>Participar</h2><div class="exgrid"><a class="exc" href="#retos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>Misiones semanales</b><span>Gana XP y piezas de avatar</span></a><a class="exc" href="#pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><b>Pide un anime</b><span>Vota qué se sube después</span></a></div></div>
 </div>
 <div class="page" id="p-perfil">
@@ -816,7 +852,7 @@ a.chip:hover{border-color:var(--red)}
   <div class="pv"><div class="bgx" id="pbg"></div>
     <div class="pfr" id="pfr"></div><span class="wpill" id="wpill"></span><div class="ph"><button class="ib" id="pback" aria-label="Cerrar reproductor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b id="pt"></b><span id="ps"></span></div></div>
     <button class="big" aria-label="Reproducir"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></button>
-    <div class="next" id="pnext"><img id="pni" alt=""><div><small>Siguiente episodio en 5 s</small><b id="pnt"></b></div></div>
+    <div class="pmg" id="pmg" role="status"></div><div class="next" id="pnext"><img id="pni" alt=""><div><small>Siguiente episodio en 5 s</small><b id="pnt"></b></div></div>
   </div>
   <div class="pc"><div class="track" aria-hidden="true"><span class="op"></span><i></i></div>
     <div class="pcs">
@@ -843,6 +879,19 @@ async function vxPedir(ruta) {
   const c = new AbortController(), r = setTimeout(() => c.abort(), 12000);
   try { const x = await fetch(`${VX_SUPA.url}/rest/v1/${ruta}`, {headers: {apikey: VX_SUPA.key, Authorization: `Bearer ${VX_SUPA.key}`}, signal: c.signal});
     if (!x.ok) throw new Error('HTTP ' + x.status); return await x.json(); } finally { clearTimeout(r); }
+}
+/* Manga: dónde acaba cada temporada y por dónde seguir (tablas manga_obras y manga_continuacion).
+   Si las tablas aún no existen o falla la red, la sección no aparece. */
+async function cargarManga() {
+  const TIPO = {manga: 'Manga', manhwa: 'Manhwa (cómic coreano)', novela_ligera: 'Novela ligera', novela: 'Novela', anime_original: 'Anime original', pelicula_original: 'Película original'};
+  try {
+    const [O, C] = await Promise.all([vxPedir('manga_obras?select=serie,tipo,autor,estado,aviso,unidad'), vxPedir('manga_continuacion?select=serie,temporada,ultimo_episodio,desde,hasta,sigue_capitulo,sigue_tomo,texto,nota,fuente1&order=temporada.asc')]);
+    const M = Object.create(null);
+    O.forEach(o => { M[o.serie] = {tipo: TIPO[o.tipo] || o.tipo, autor: o.autor || '', estado: o.estado || '—', aviso: o.aviso, unidad: o.unidad === 'volumen' ? 'volumen' : '', tramos: [], fuentes: []}; });
+    C.forEach(c => { const m = M[c.serie]; if (!m) return; if (c.fuente1) m.fuentes = [1];
+      m.tramos.push({t: c.temporada, de: c.desde, a: c.hasta, sigue: c.sigue_capitulo, tomo: c.sigue_tomo, texto: c.texto || '', nota: c.nota || '', ult: c.ultimo_episodio}); });
+    return M;
+  } catch (e) { return Object.create(null); }
 }
 async function cargarCatalogo() {
   const FB = Object.fromEntries(FALLBACK.map(s => [s.slug, s]));
@@ -1651,6 +1700,53 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pr
   document.addEventListener('pointerout', e => { const c = e.target.closest?.('.card .cv'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
 }
 
+/* Manga: por qué capítulo sigue cada temporada (de Supabase; cada número con 2 fuentes) */
+const MG = await cargarManga();
+if (!Object.keys(MG).length) document.querySelectorAll('a[href="#manga"]').forEach(a => a.remove());
+const MGI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z"/></svg>';
+const MGT = {sigue: ['Sigue en el manga', ''], novela: ['Sigue en la novela', ''], completo: ['El anime lo cuenta entero', 'ok'], cambia: ['El anime cambia el final', 'cb'], original: ['Anime original', 'or']};
+const mgU = m => m.unidad || 'capítulo';
+const mgUs = m => m.unidad ? 'volúmenes' : 'capítulos';
+const mgTn = (s, i) => (s.temporadas[i] && s.temporadas[i].tnum) || i + 1;
+const mgTr = (slug, tn) => (MG[slug] && MG[slug].tramos.find(x => x.t === tn)) || null;
+const mgTomo = x => x.tomo ? `, tomo ${x.tomo}` : '';
+const mgUlt = slug => { const m = MG[slug]; const r = m.tramos.filter(x => x.sigue && !x.duda); return r[r.length - 1]; };
+function mgFrase(slug, x) {
+  const m = MG[slug];
+  if (x.texto) return x.texto;
+  if (!x.sigue) return x.nota || '';
+  return `Sigue en el ${mgU(m)} ${x.sigue}${mgTomo(x)}${x.nota ? '. ' + x.nota : ''}`;
+}
+function drawManga() {
+  $('mgl').innerHTML = Object.keys(MG).filter(k => by[k]).map(k => { const m = MG[k], s = by[k], u = mgUlt(k), [lb, cl] = MGT[m.aviso];
+    return `<a class="mgc" href="#manga/${k}"><img src="${img(s)}" alt="" loading="lazy"><div><b>${esc(s.titulo)}</b><small>${esc(m.tipo)}</small><span class="mgt ${cl}">${u ? esc(lb) + ': ' + mgU(m) + ' ' + u.sigue : esc(lb)}</span></div></a>`; }).join('');
+}
+function drawMangaF(slug) {
+  const m = MG[slug], s = by[slug], T = s.temporadas;
+  const filas = m.tramos.map(x => { const tt = T.find(z => (z.tnum || 0) === x.t), tn = tt ? tt.t : 'Temporada ' + x.t;
+    const rango = x.de && x.a ? `${mgUs(m)} ${x.de} a ${x.a}` : x.a ? `hasta el ${mgU(m)} ${x.a}` : '';
+    return `<div class="mgr${x.sigue && !x.duda ? ' nx' : ''}${x.duda ? ' dud' : ''}"><div><b>${esc(tn)}${rango ? ' · ' + rango : ''}</b><span>${esc(mgFrase(slug, x))}</span></div>${x.sigue ? `<span class="mgt">${mgU(m)} ${x.sigue}</span>` : ''}</div>`; }).join('');
+  $('mgf').innerHTML = `<div class="mgh"><img src="${img(s)}" alt="Portada de ${esc(s.titulo)}"><div><span class="kick">${esc(m.tipo)}</span><h1 class="h2">${esc(s.titulo)}</h1><p>${esc(m.autor)}${m.estado !== '—' ? ' · ' + esc(m.estado) : ''}</p><span class="mgt ${MGT[m.aviso][1]}">${esc(MGT[m.aviso][0])}</span></div></div>
+   <section class="mgs"><h2>Del anime al ${m.unidad ? 'libro' : 'manga'}</h2><div class="mgrow">${filas}</div></section>
+   <section class="mgs"><a class="b b-red" href="#serie/${slug}">${IC.play} Ver el anime</a></section>
+   <p class="mgnote">${m.fuentes.length ? 'Números comprobados en dos fuentes o más.' : ''}</p>`;
+}
+function mgBox(slug, t) {
+  const x = mgTr(slug, mgTn(by[slug], t)); if (!x || x.duda) return '';
+  return `<div class="mgbox">${MGI}<div><b>${x.sigue ? '¿Te quedas con ganas? Sigue en el ' + mgU(MG[slug]) + ' ' + x.sigue + mgTomo(x) : esc(MGT[MG[slug].aviso][0])}</b><span>${esc(x.sigue ? (x.nota || '') : (x.texto && x.texto !== MGT[MG[slug].aviso][0] ? x.texto : x.nota || ''))}</span></div><a href="#manga/${slug}">Ver manga</a></div>`;
+}
+function mgAviso(slug, t, e) {
+  const box = $('pmg'); box.classList.remove('on');
+  const s = by[slug], T = s.temporadas.find(z => z.tnum === +t), x = mgTr(slug, +t);
+  if (!T || !x || !x.sigue) return false;
+  const ult = x.ult || (T.nums && T.nums.length ? Math.max(...T.nums) : T.n || 1);
+  if (+e < ult) return false;
+  const m = MG[slug];
+  box.innerHTML = `<small>Fin de ${esc(T.t.toLowerCase())}</small><b>¿Te has quedado con ganas? Sigue en el ${mgU(m)} ${x.sigue}${mgTomo(x)}</b><span>${esc(x.nota || '')}</span><div class="row"><a href="#manga/${slug}">Ver el manga</a><button data-mgx>Cerrar</button></div>`;
+  setTimeout(() => box.classList.add('on'), 1500); return true;
+}
+
+
 /* Ficha */
 let cur = null, lang = 'sub', season = 0;
 try { lang = localStorage.getItem('vx-idioma') || 'sub'; } catch {}
@@ -1668,7 +1764,7 @@ function drawSheet() {
     <div class="btns" style="margin-top:18px"><button class="b b-red" data-play="${s.slug}" data-t="${tmp.tnum}" data-e="${numsDe(tmp)[0] ?? 1}">${IC.play} Ver ${esc(tmp.t.startsWith('Temp') ? 'T' + tmp.tnum + ' · E' + (numsDe(tmp)[0] ?? 1) : 'ahora')}</button><button class="b b-gl${inMine(s.slug) ? ' on' : ''}" data-mine="${s.slug}" data-lbl="1">${inMine(s.slug) ? IC.ok : IC.plus} Mi lista</button><button class="b b-gl" id="addl-t" aria-expanded="${addOpen}">Añadir a una lista</button></div></div></div>
    <div class="sh-body">${addListHtml(s)}<p class="syn2">${esc(s.sinopsis)}</p>${rateHtml(s)}${vkHtml(s)}
     <div class="lang" role="group" aria-label="Idioma">${langs(s).map(l => `<button class="lg" data-lang="${l}" aria-pressed="${l === lang}"><span class="fl f-${l}"></span>${LN[l]}</button>`).join('')}</div>
-    <div class="tabs" role="tablist">${T.map((t, k) => `<button class="tab" role="tab" aria-selected="${k === season}" data-season="${k}">${esc(t.t)}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${T.map((t, k) => `<button class="tab" role="tab" aria-selected="${k === season}" data-season="${k}">${esc(t.t)}</button>`).join('')}</div>${mgBox(s.slug, season)}
     ${s.real ? '' : '<p class="empty" style="padding:0 0 12px">Esta serie aún se está pasando a la web nueva: sus capítulos se abren en la web de siempre.</p>'}
     <div class="eps">${numsDe(tmp).map(num => { const ep = s.ep[`${tmp.tnum}|${num}`]; return `<button class="epc" data-play="${s.slug}" data-t="${tmp.tnum}" data-e="${num}"><span class="cv"><img src="${ep?.miniatura ? esc(ep.miniatura) : img(s)}" alt="" loading="lazy"><span class="num">${num}</span>${slug2seen(s, num)}${ep?.relleno ? '<span class="rel-tag">Relleno</span>' : ''}</span><b>${ep?.titulo ? esc(ep.titulo) : tmp.n > 1 ? 'Episodio ' + num : esc(tmp.t)}</b></button>`; }).join('')}</div></div>`;
 }
@@ -1691,9 +1787,9 @@ function play(slug, t = 1, e = 1) {
   $('pnt').textContent = `T${t} · E${+e + 1}`; $('pni').src = img(s);
   $('pnext').style.display = 'none';
   $('pl').classList.add('open'); document.body.style.overflow = 'hidden'; $('pback').focus();
-  clearTimeout(ptimer); ptimer = setTimeout(() => { $('pnext').style.display = 'flex'; }, 4000);
+  clearTimeout(ptimer); if (!mgAviso(slug, +t, +e)) ptimer = setTimeout(() => { $('pnext').style.display = 'flex'; }, 4000);
 }
-function closePlayer() { clearInterval(wTimer); $('pfr').innerHTML = ''; $('pl').classList.remove('open'); clearTimeout(ptimer); document.body.style.overflow = ''; }
+function closePlayer() { $('pmg').classList.remove('on'); clearInterval(wTimer); $('pfr').innerHTML = ''; $('pl').classList.remove('open'); clearTimeout(ptimer); document.body.style.overflow = ''; }
 
 /* Buscador */
 function search(q) {
@@ -1714,6 +1810,8 @@ function route() {
   if (name === 'serie' && by[a]) openSerie(a);
   else if (name === 'genero' && a) drawGenre(a);
   else if (name === 'lista' && a) drawShared(a, b);
+  else if (name === 'manga' && a && MG[a] && by[a]) { page = 'mangaf'; drawMangaF(a); }
+  else if (name === 'manga' && !Object.keys(MG).length) page = 'inicio';
   else if (!$('p-' + name) || name === 'calendario' || name === 'spotter') page = 'inicio';
   if (page === 'milista') drawMine();
   if (page === 'parati') drawRecs();
@@ -1724,6 +1822,7 @@ function route() {
   if (page === 'calendario') drawCal();
   if (page === 'spotter') drawSpotter();
   if (page === 'top10') drawTop();
+  if (page === 'manga') drawManga();
   if (page === 'retos') drawRetos();
   if (page === 'listas') { shareOpen = -1; drawListas(); }
   if (page === 'queveo') drawQV();
@@ -1734,7 +1833,7 @@ function route() {
   if (page === 'inicio') drawCW();
   if (page === 'buscar') { search($('q').value); setTimeout(() => $('q').focus(), 30); }
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + page));
-  const navKey = page === 'genero' ? 'generos' : ['avatar','logros','tuano','spotter','retos','lista'].includes(page) ? 'perfil' : page === 'listas' ? 'milista' : page;
+  const navKey = page === 'mangaf' ? 'manga' : page === 'genero' ? 'generos' : ['avatar','logros','tuano','spotter','retos','lista'].includes(page) ? 'perfil' : page === 'listas' ? 'milista' : page;
   document.querySelectorAll('[data-nav]').forEach(n => { const on = n.dataset.nav === navKey; n.classList.toggle('on', on); on ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'); });
   clearTimeout(htimer); if (page === 'inicio') drawHero(hi);
   routeFx(page);
@@ -1751,6 +1850,7 @@ document.addEventListener('click', ev => {
   if (ev.target.closest('[data-legreset]')) { SOB = []; LGT = []; PREV_H = 0; saveLeg(); drawLevel(); return; }
   const hp = ev.target.closest('[data-hprev]'); if (hp) { PREV_H = +hp.dataset.hprev / 12; hitoAnim(+hp.dataset.hprev); return; }
   const vt = ev.target.closest('[data-vktit]'); if (vt) { ST.titulo = vt.dataset.vktit; saveLog(); drawLevel(); return; }
+  if (ev.target.closest('[data-mgx]')) { $('pmg').classList.remove('on'); return; }
   const back = ev.target.closest('[data-back]');
   if (back) { ev.preventDefault(); if (history.length > 1 && prevFrom) history.back(); else go('inicio'); return; }
   const t = ev.target.closest('button'); if (!t) return;
